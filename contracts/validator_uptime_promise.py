@@ -643,7 +643,7 @@ class ValidatorUptimePromise(gl.Contract):
         if not whole(day, int(self.first_known), 10 ** 9):
             raise gl.vm.UserError(f"C_DAY: this contract knows network days from {int(self.first_known)} on")
         if self.networks.get(str(day), ""):
-            raise gl.vm.UserError(f"C_KNOWN: network day {day} was read before; it never changes")
+            return self._network(day)  # read before: the stored record never changes
         near = day
         while not self.starts.get(str(near), ""):
             near -= 1
@@ -668,7 +668,7 @@ class ValidatorUptimePromise(gl.Contract):
             raise gl.vm.UserError(f"C_DAY: this contract judges days from {int(self.first_known) + 1} on")
         key = v + " " + str(day)
         if self.days.get(key, ""):
-            raise gl.vm.UserError("C_KNOWN: this day was read before; it never changes")
+            return json.loads(self.days[key])  # read before: the stored record never changes
         rec = dict(agreed(read_validator, v, day, self._network(day), self._network(day - 1)))
         rec.update({"validator": v, "day": day, "shares": str(rec["shares"]), "read_at": iso(self._now())})
         self.days[key] = json.dumps(rec, sort_keys=True)

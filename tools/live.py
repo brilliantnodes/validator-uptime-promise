@@ -38,10 +38,11 @@ def call(copy, who, fn, args, gen=0):
 
 if __name__ == "__main__":
     if sys.argv[1] == "deploy":
-        role("maker")
+        who = {"real": "maker", "rehearsal": "maker2"}.get(sys.argv[2] if len(sys.argv) == 3 else "", "maker")  # two accounts can deploy at the same time
+        role(who)
         b = book()
         for name, args in ((n, START[n]) for n in sys.argv[2:] or START):
-            tx, address, r = S.deploy("maker", CODE, args)
+            tx, address, r = S.deploy(who, CODE, args)
             print(name, address, tx, r["status"], r["execution"], r["result"] if r["execution"] != "SUCCESS" else "")
             b = {**book(), name: address}
             BOOK.write_text(json.dumps(b, indent=1))

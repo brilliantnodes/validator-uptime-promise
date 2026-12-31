@@ -1,6 +1,6 @@
 // The two live copies on GenLayer Studio, the chain they read, and links.
-export const REAL = "0xe4ad22a83f20Fc8abE2746E655ADAE900039E106";
-export const REHEARSAL = "0xdcD00Dd836CA546bf35568c51B743aBF7fc626A5";
+export const REAL = "0x455c93240795b3Ec2797c4E841A288Ab365A04E2";
+export const REHEARSAL = "0xF249E8a32529cE49BBdB6F8731474E258c3a3386";
 export const EXAMPLE = 1; // the finished rehearsal promise shown on the page
 export const EXPLORER = "https://explorer-studio.genlayer.com";
 export const REPO = "https://github.com/brilliantnodes/validator-uptime-promise";

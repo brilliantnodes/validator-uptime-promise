@@ -8,10 +8,23 @@ Brilliant Nodes, December 2026. GenLayer Studio, test GEN only. The chain that i
 
 | Copy | Address on Studio | What it accepts |
 |---|---|---|
-| Real | `0xe4ad22a83f20Fc8abE2746E655ADAE900039E106` | Only the validator's own operator or owner, only days that have not begun |
-| Rehearsal | `0xdcD00Dd836CA546bf35568c51B743aBF7fc626A5` | Anybody, for any validator, also days that are over. Short waiting times. For showing how it works |
+| Real | `0x455c93240795b3Ec2797c4E841A288Ab365A04E2` | Only the validator's own operator or owner, only days that have not begun |
+| Rehearsal | `0xF249E8a32529cE49BBdB6F8731474E258c3a3386` | Anybody, for any validator, also days that are over. Short waiting times. For showing how it works |
 
 Both copies run the same code. The records are real in both. The deposits are test GEN.
+
+## Try it first
+
+On the rehearsal copy, from any account. These are real days of Clarke in December 2026.
+
+| Call | Answer |
+|---|---|
+| `read_network_day(18)` | 85 active validators, 8 of them missed duties, not excused |
+| `read_validator_day("0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24", 18)` | SUSPENDED, 3 missed duties |
+| `read_validator_day("0x492f7bc85627b710740fae21e717479c4d0896a1", 18)` | MISSED, 1 missed duty |
+| `read_validator_day("0x0ff444c2316222e30d1390207e0b40a5a4889637", 18)` | SERVED |
+| `get_promise(1)` | A finished rehearsal promise: 4 days, two of them suspended, two parts of 10 test GEN for the stakers |
+| `next_step(1)` | An empty call: this promise has ended |
 
 ## Why GenLayer
 
@@ -57,8 +70,8 @@ day has finished too. The results are tried in this order:
 | `fund()` with test GEN | Anyone | Adds to the caller's own balance in the contract |
 | `withdraw()` | Anyone | Sends the caller its whole balance |
 | `open_promise(validator, deposit, first_day, number_of_days, free_missed_days, missed_percent, suspended_percent, penalty_percent)` | Operator or owner | Locks the deposit from the caller's balance. 2 to 30 days, 0 to 5 free missed days, starts within 7 days |
-| `read_network_day(day)` | Anyone | Stores when a day began and ended, and how many validators were active and missed duties |
-| `read_validator_day(validator, day)` | Anyone | Stores one validator's result for one day |
+| `read_network_day(day)` | Anyone | Stores when a day began and ended, and how many validators were active and missed duties. A day that was read before is not read again: the call gives back the stored record |
+| `read_validator_day(validator, day)` | Anyone | Stores one validator's result for one day, in the same way. The network's records of that day and of the day before must be read first |
 | `settle(promise)` | Anyone | Applies the days that were read, in order |
 | `check_penalties(promise)` | Anyone | The last look, then gives back the rest |
 | `collect(promise, day, staker)` | Anyone | Credits one staker its share of one bad day |

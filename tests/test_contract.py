@@ -78,7 +78,8 @@ def test_nothing_is_stored_when_the_chain_is_silent(desk):
     refused(lambda: desk.c.read_validator_day(desk.v, 30), "C_READ_FIRST")
     desk.c.read_network_day(30)
     refused(lambda: desk.c.read_validator_day(desk.v, 30), "C_READ_FIRST")  # the day before is needed too
-    refused(lambda: desk.c.read_network_day(30), "C_KNOWN")
+    n, first = desk.chain.requests, desk.c.get_network_day(30)
+    assert desk.c.read_network_day(30) == first and desk.chain.requests == n  # not read again
     refused(lambda: desk.c.read_network_day(39), "S_NOT_YET")
     for d in (9, True, "30", None, -1):
         refused(lambda: desk.c.read_network_day(d), "C_DAY")
@@ -341,3 +342,13 @@ def test_the_validator_is_not_paid_from_its_own_deposit(desk):
     finish(desk, 31, 33)
     refused(lambda: desk.c.collect(1, 31, addr(desk.op)), "C_OWN")
     assert desk.c.collect(1, 31, addr(desk.s1))["collected"] == str(10 * GEN)
+
+
+def test_a_day_is_read_only_once(desk):
+    c = desk.chain
+    c.today = 40
+    first = desk.read(31)[0]
+    c.strike(desk.v, 31, 3)
+    n = c.requests
+    assert desk.c.read_validator_day(desk.v, 31) == first and c.requests == n
+    assert desk.c.track_record(desk.v, 0, 10)["total"] == 1
