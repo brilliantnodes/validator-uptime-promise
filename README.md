@@ -8,8 +8,8 @@ Brilliant Nodes, December 2026. GenLayer Studio, test GEN only. The chain that i
 
 | Copy | Address on Studio | What it accepts |
 |---|---|---|
-| Real | `0x38C75d5F837CC9Cc1473402B62624b00A427a22B` | Only the validator's own operator or owner, only days that have not begun |
-| Rehearsal | `0x62907Fe8A95a77621Ea354E6977dbe06Ef8cFebd` | Anybody, for any validator, also days that are over. Short waiting times. For showing how it works |
+| Real | `0x0f4900631Cb631D00ba6E19C4AF4ab5ca398492f` | Only the validator's own operator or owner, only days that have not begun |
+| Rehearsal | `0x299C56F84Cb1e07ACf05163cDeFAD66e20bF0089` | Anybody, for any validator, also days that are over. Short waiting times. For showing how it works |
 
 Both copies run the same code. The records are real in both. The deposits are test GEN.
 
