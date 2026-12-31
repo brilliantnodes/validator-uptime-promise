@@ -41,16 +41,16 @@ day has finished too. The results are tried in this order:
 | Order | Result | What the chain shows | Cost |
 |---|---|---|---|
 | 1 | EXCUSED | At least one third of the active validators missed duties that day | Nothing |
-| 2 | SUSPENDED | Three or more missed duties that day | The agreed part |
-| 3 | SUSPENDED | Three or more missed duties the day before: Clarke suspends for the rest of that day and the next one. If the day before was excused, this day is EXCUSED | The agreed part |
-| 4 | MISSED | One or two missed duties | Free up to the agreed number of days, then the agreed part |
+| 2 | SUSPENDED | Three or more missed duties that day | `suspended_percent` |
+| 3 | SUSPENDED | Three or more missed duties the day before: Clarke suspends for the rest of that day and the next one. If the day before was excused, this day is EXCUSED | `suspended_percent` |
+| 4 | MISSED | One or two missed duties | Free up to the agreed number of days, then `missed_percent` |
 | 5 | SERVED | No missed duty, and on the list of active validators when the day began | Nothing |
-| 6 | ABSENT | No missed duty, and not on the list of active validators when the day began | The agreed part |
+| 6 | ABSENT | No missed duty, and not on the list of active validators when the day began | `suspended_percent`, the same as a suspended day |
 
 - **Active** means on the chain's own list (`selectableValidators`) after the first block of the day.
 - Several missed duties of one validator count once towards the third. Only active validators count.
 - Missed duties are counted by the chain's own counter for that day, read after the first block of the day two days later.
-- SERVED means that nothing was missed. On a quiet day the network may give a validator little to do.
+- SERVED means that the chain's counter shows no missed duty for that day. On a quiet day the network may give a validator little to do.
 - Only addresses that Clarke itself called a validator when the day began get a record.
 
 ## The money
@@ -89,7 +89,7 @@ as much as a missed day. The first day is at most 7 days ahead.
 
 The contract asks `https://rpc.testnet-chain.genlayer.com`, the public address of the chain. It puts many questions in one web
 request, because the address limits quick requests. A validator's day is usually one
-request, and two when stakers have to be paid. A network day takes a few. A question that is turned away as
+request, and two when the day was missed, suspended or absent. A network day takes a few. A question that is turned away as
 too quick is asked again after a pause that gets longer, 12 times in all at most.
 
 The questions and contract addresses are built by code. Every answer is checked: right size, right day, and for the list
@@ -104,7 +104,7 @@ If the chain is busy, silent or answers in another form, nothing is stored and t
 
 For every validator day the contract also asks for Clarke's rule: three missed duties, and suspended for that day and the next. It asks
 twice, as the chain stood at the start of the day and at the start of the day two days later. If either answer is different, nothing is
-stored. A change that is taken back between these two moments is not seen.
+stored. The contract asks at no other moment. A change that was taken back between the two is not seen, and neither is another rule on the day before.
 
 ## Limits
 
@@ -113,6 +113,10 @@ stored. A change that is taken back between these two moments is not seen.
 - The contract cannot know whether another staker belongs to the validator. Such a staker would get part of its own deposit back.
 - Everything comes from one public address of the chain. While it is down, nothing is decided. If it gave
   every GenLayer validator the same wrong number, the contract could not know.
+- Clarke's own team can change Clarke: exchange its programs, or set a validator's counter of missed duties back to zero. The contract
+  believes what the chain then shows.
+- Days are settled in order. One day that cannot be judged stops the whole promise there. Later bad days are then not paid, and after 60
+  days the validator can take back what is still locked.
 - If nobody sends the readings, nothing is decided. After 60 days without a settled day the validator can take back what is still locked. Anyone can send the readings.
 - Few validators on Clarke have outside stakers so far.
 - Test GEN only. Not reviewed by an outside security firm.
