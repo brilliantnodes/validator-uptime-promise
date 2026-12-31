@@ -9,7 +9,6 @@ from eth_hash.auto import keccak
 STAKING = "0x711d111510af2bb35c3929b709677a1e9f8ffce2"
 IDLENESS = "0x86e53f1775bdc173468d4fa2d87154dbbb0889f2"
 SLASH = "0x06aa1ca3cffdf648a4f4fa8a32db0304e9d98f03"
-CONSENSUS = "0xa44222e0bedab12329557499ae6e555b1c9d02ee"
 
 
 def fp(text):
@@ -17,9 +16,8 @@ def fp(text):
 
 
 F = {fp(s)[:8]: s for s in ("epoch()", "isValidator(address)", "operator()", "owner()", "strikesMax()", "banPeriod()", "strikesPerEpoch(address,uint256)",
-                            "slashPerValidator(address,uint256)", "validatorView(address)", "selectableValidators()", "sharesOf(address,address)")}
-EV = {s.split("(")[0]: "0x" + fp(s) for s in ("EpochAdvance(uint256)", "ValidatorReceivedStrike(bytes32,address,uint256)",
-                                              "VoteRevealed(bytes32,address,uint8,bool,uint8)", "SlashedFromIdleness(address,bytes32,uint256,uint256,uint8)")}
+                            "slashPerValidator(address,uint256)", "slashPercentages()", "validatorView(address)", "selectableValidators()", "sharesOf(address,address)")}
+EV = {"EpochAdvance": "0x" + fp("EpochAdvance(uint256)")}
 w = lambda n: format(int(n, 16) if isinstance(n, str) else int(n), "064x")  # noqa: E731
 
 
@@ -35,9 +33,10 @@ class FakeChain:
         self.active = {}  # day -> list, else self.everyone
         self.everyone = ["0x" + format(0xA0 + i, "040x") for i in range(12)]
         self.people = {v: ("0x" + format(0xB000 + i, "040x"), "0x" + format(0xC000 + i, "040x")) for i, v in enumerate(self.everyone)}
-        self.strikes, self.votes, self.idle, self.extra = [], [], [], []
+        self.strikes, self.idle, self.extra = [], [], []
         self.shares = {}  # (validator, staker) -> [(from day, shares)]
         self.rule = (3, 2)
+        self.each = {}  # day -> size of an ordinary penalty, else 100
         self.log, self.break_with, self.dead, self.busy = [], None, set(), 0
         self.busy_questions = self.requests = 0
 
@@ -46,9 +45,6 @@ class FakeChain:
         for i in range(n):
             self.strikes.append((self.block[day] + at + i, v))
             self.idle.append((self.block[day] + at + i, v, penalty_day or day, 100))
-
-    def vote(self, v, day, n=1, at=100):
-        self.votes += [(self.block[day] + at + i, v) for i in range(n)]
 
     def stake(self, v, who, shares, day=0):
         self.shares.setdefault((v, who), []).append((day, shares))
@@ -91,9 +87,11 @@ class FakeChain:
         if to == SLASH and name == "slashPerValidator(address,uint256)":
             d = int(a[1], 16)
             return w(sum(p for x, v, e, p in self.idle + self.extra if v == ad(0) and e == d and x <= b))
+        if to == SLASH and name == "slashPercentages()":
+            return w(self.each.get(self.day_at(b), 100)) + w(100) + w(500) + w(1000)
         if to in self.people and name in ("operator()", "owner()"):
             return w(self.people[to][name == "owner()"])
-        if to not in (STAKING, IDLENESS, SLASH, CONSENSUS) and to not in self.people:
+        if to not in (STAKING, IDLENESS, SLASH) and to not in self.people:
             return ""  # an address without a program: the call works and says nothing
         raise Refuse()
 
@@ -137,10 +135,7 @@ class FakeChain:
         if last > self.head() or first > last:
             raise Refuse()
         tx = "0x" + "11" * 32
-        rows = {STAKING: [(self.block[d], ["0x" + fp("EpochAdvance(uint256)")], w(d)) for d in self.block if d <= self.today],
-                IDLENESS: [(b, [EV["ValidatorReceivedStrike"], tx], w(v) + w(1)) for b, v in self.strikes],
-                CONSENSUS: [(b, [EV["VoteRevealed"], tx, "0x" + w(v)], w(1) + w(0) + w(1)) for b, v in self.votes],
-                SLASH: [(b, [EV["SlashedFromIdleness"], "0x" + w(v)], tx[2:] + w(e) + w(p) + w(3)) for b, v, e, p in self.idle]}[q["address"]]
+        rows = [(self.block[d], [EV["EpochAdvance"]], w(d)) for d in self.block if d <= self.today] if q["address"] == STAKING else []
         out = []
         for i, (b, topics, data) in enumerate(sorted(rows, key=lambda r: r[0])):
             if first <= b <= last and all(t is None or (k < len(topics) and topics[k] == t) for k, t in enumerate(q["topics"])):

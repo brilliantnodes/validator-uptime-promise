@@ -11,7 +11,7 @@ deposit for every bad day. Code decides every result. No AI model is asked, and 
 - fund, withdraw: put test GEN in, take your own test GEN out.
 - open_promise: the operator or the owner of a Clarke validator locks a deposit for 2 to 30 coming network days.
 - read_network_day: reads when a finished day began and ended, and how many validators missed duties on it.
-- read_validator_day: reads one validator's finished day and gives it one of six results.
+- read_validator_day: reads one validator's finished day and gives it one of five results.
 - settle: walks through the days that were read, in order, and sets the agreed part aside for each bad day.
 - check_penalties: after the last day, reads the penalties that are more than missed duties, and closes the promise.
 - collect: gives one staker its share of one bad day. Anyone may call it; the money goes to the staker only.
@@ -29,7 +29,6 @@ RPC = "https://rpc.testnet-chain.genlayer.com"  # the public address of the chai
 STAKING = "0x711d111510af2bb35c3929b709677a1e9f8ffce2"
 IDLENESS = "0x86e53f1775bdc173468d4fa2d87154dbbb0889f2"
 SLASH = "0x06aa1ca3cffdf648a4f4fa8a32db0304e9d98f03"
-CONSENSUS = "0xa44222e0bedab12329557499ae6e555b1c9d02ee"
 
 # the first four bytes of a function's fingerprint, and the full fingerprint of an event (tests check them)
 F_EPOCH = "900cf0cf"  # epoch()
@@ -40,21 +39,20 @@ F_STRIKES_MAX = "85b835b2"  # strikesMax()
 F_BAN_PERIOD = "3cd58c76"  # banPeriod()
 F_STRIKES = "d8a4f66f"  # strikesPerEpoch(address,uint256)
 F_PENALTY = "b81aa850"  # slashPerValidator(address,uint256)
+F_PERCENTAGES = "ce920748"  # slashPercentages()
 F_VALIDATOR = "b83f5b39"  # validatorView(address)
 F_ACTIVE = "2d2f135d"  # selectableValidators()
 F_SHARES = "0a7292f5"  # sharesOf(address,address)
 E_DAY = "0x98f021e0ecab7c38e92fb55a25d5d8d422d82e26b170cee83568d7d6221353af"  # EpochAdvance(uint256)
-E_STRIKE = "0x011db660736422079063bdb3ac138f72b65c93af71a43f774eb2ab9dc9b69adc"  # ValidatorReceivedStrike(bytes32,address,uint256)
-E_VOTE = "0x14d4bda97d7d28622aa0ad6e4d069bb9215b9e2346ecbdf2313b04121da0b68a"  # VoteRevealed(bytes32,address,uint8,bool,uint8)
-E_IDLE = "0x8bff456eb52695ca4babf087dfbced7da0eb81279f28380481066de4f2ebd4e1"  # SlashedFromIdleness(address,bytes32,uint256,uint256,uint8)
 
 HEX = "0123456789abcdef"
 DAY_SECONDS = 86400
 STRIKES_MAX = 3  # Clarke's own rule: three missed duties in one day suspend a validator
 BAN_PERIOD = 2  # for the rest of that day and the whole next day
-SCAN = 100000  # blocks searched for the start of a day in one request
-PENALTY_CHUNK = 8  # days of penalties asked for in one request
+SCAN = 75000  # blocks searched for the start of a day in one request
+WINDOWS = 6  # such requests at most, one after another
 GROUP = 100  # active validators asked about in one question
+PAUSE = 3000000  # empty steps, about half a second, before a refused question is asked again; the next pauses are longer
 TRIES = 12  # the public address limits quick requests; a refused request is asked again this many times
 MIN_DAYS, MAX_DAYS = 2, 30
 MAX_AHEAD = 7  # a promise starts at most this many days ahead
@@ -65,7 +63,7 @@ MAX_NOTES = 3
 MAX_PAGE = 10
 MAX_ACTIVE = 5000
 
-RESULTS = ("SERVED", "NO_DUTY", "MISSED", "SUSPENDED", "ABSENT", "EXCUSED")
+RESULTS = ("SERVED", "MISSED", "SUSPENDED", "ABSENT", "EXCUSED")
 CAUSES = ("NETWORK_PROVIDER", "SERVER", "SOFTWARE", "PLANNED_WORK", "OTHER")
 
 # Why a reading stored nothing. The words are returned to the caller; nothing is ever guessed.
@@ -191,6 +189,12 @@ def active_list(answer) -> list:
     return out
 
 
+def pause(turn: int) -> None:
+    """GenVM has no sleep, so a pause is counted in empty steps."""
+    for _ in range(PAUSE * min(turn, 5)):
+        pass
+
+
 class Chain:
     """Asks the chain. post(body) -> (status, text) is one web request."""
 
@@ -198,12 +202,15 @@ class Chain:
         self.post = post
 
     def batch(self, asks: list) -> list:
-        """Sends all questions, [(method, params)], in ONE web request: the address counts requests, not questions.
+        """Sends all questions, [(method, params)], in one web request, because the address limits quick requests.
 
-        Each answer is {"result": ...} or {"refused": True}. A question that was turned away as too quick is asked again.
+        Each answer is {"result": ...} or {"refused": True}. A question that was turned away as too quick is asked again,
+        after a pause that gets longer.
         """
         out = [None] * len(asks)
-        for _ in range(TRIES):
+        for turn in range(TRIES):
+            if turn:
+                pause(turn)
             left = [i for i in range(len(asks)) if out[i] is None]
             body = json.dumps([{"jsonrpc": "2.0", "id": i, "method": asks[i][0], "params": asks[i][1]} for i in left])
             try:
@@ -240,41 +247,26 @@ def active_at(block: int) -> tuple:
     return "eth_call", [{"to": STAKING, "data": "0x" + F_ACTIVE}, hex(block)]
 
 
-def events_of(contract: str, topics: list, first: int, last: int) -> list:
-    """Three questions for one event list: all of it, and its two halves. Read the answers with events_in()."""
-    middle = (first + last) // 2
-    spans = [(first, last), (first, middle), (min(middle + 1, last), last)]
-    return [("eth_getLogs", [{"address": contract, "topics": topics, "fromBlock": hex(a), "toBlock": hex(b)}]) for a, b in spans]
-
-
-def events_in(answers: list, contract: str, event: str, first: int, last: int) -> list:
-    """The rows of a list, only when the whole and the two halves show exactly the same rows. An empty or cut list
-    looks like good news, so one answer alone is not believed."""
-    whole_list, one, two = (rows_of(a, contract, event, first, last) for a in answers)
-    if first < last and any(x["place"] in {y["place"] for y in one} for x in two):
-        raise Problem("S_ANSWER")
-    parts = {x["place"]: x for x in one + two}
-    if parts != {x["place"]: x for x in whole_list}:
-        raise Problem("S_ANSWER")
-    return whole_list
-
-
 # ---- the readings. Every validator runs these itself; they return only finished facts.
 
 
 def read_starts(chain: Chain, near_block: int, day: int) -> dict:
     """The first block and the time of this day and of the next two. near_block is a known block at or before the day."""
-    q = {"address": STAKING, "topics": [E_DAY], "fromBlock": hex(near_block), "toBlock": hex(near_block + SCAN)}
-    a, live = chain.batch([("eth_getLogs", [q])])[0], False
-    if "result" not in a:  # the chain refuses a range that ends after its newest block
-        q["toBlock"], live = "latest", True
-        a = {"result": chain.ask([("eth_getLogs", [q])])[0]}
-    found = {}
-    for r in rows_of(a["result"], STAKING, E_DAY, near_block, 1 << 62):
-        if len(r["data"]) != 1 or r["topics"] or r["data"][0] in found:
-            raise Problem("S_ANSWER")
-        found[r["data"][0]] = [r["block"], number(r["time"])]
-    out = {str(d): found[d] for d in (day, day + 1, day + 2) if d in found}
+    out, live, at = {}, False, near_block
+    for _ in range(WINDOWS):
+        q = {"address": STAKING, "topics": [E_DAY], "fromBlock": hex(at), "toBlock": hex(at + SCAN - 1)}
+        a = chain.batch([("eth_getLogs", [q])])[0]
+        if "result" not in a:  # the chain refuses a range that ends after its newest block
+            q["toBlock"], live = "latest", True
+            a = {"result": chain.ask([("eth_getLogs", [q])])[0]}
+        for r in rows_of(a["result"], STAKING, E_DAY, at, 1 << 62):
+            if len(r["data"]) != 1 or r["topics"] or str(r["data"][0]) in out:
+                raise Problem("S_ANSWER")
+            out[str(r["data"][0])] = [r["block"], number(r["time"])]
+        at += SCAN
+        if live or str(day + 2) in out:
+            break
+    out = {str(d): out[str(d)] for d in (day, day + 1, day + 2) if str(d) in out}
     if len(out) < 3:
         raise Problem("S_NOT_YET" if live else "S_FAR")
     a, b, c = (out[str(d)] for d in (day, day + 1, day + 2))
@@ -310,7 +302,7 @@ def read_network(chain: Chain, near_block: int, day: int) -> dict:
     return {"starts": starts, "active": len(active), "struck": struck, "missed_duties": sum(counts), "excused": excused(struck, len(active))}
 
 
-def day_result(strikes: int, strikes_before: int, excused_day: bool, excused_before: bool, votes: int, active: bool) -> str:
+def day_result(strikes: int, strikes_before: int, excused_day: bool, excused_before: bool, active: bool) -> str:
     """One of RESULTS. The order of these lines is the rule."""
     if excused_day:
         return "EXCUSED"
@@ -320,95 +312,87 @@ def day_result(strikes: int, strikes_before: int, excused_day: bool, excused_bef
         return "EXCUSED" if excused_before else "SUSPENDED"
     if strikes > 0:
         return "MISSED"
-    if votes > 0:
-        return "SERVED"
-    return "NO_DUTY" if active else "ABSENT"
+    return "SERVED" if active else "ABSENT"
 
 
 def holder_calls(validator: str) -> list:
     return [(STAKING, F_EPOCH, [], 1), (STAKING, F_VALIDATOR, [validator], 9), (validator, F_OPERATOR, [], 1), (validator, F_OWNER, [], 1)]
 
 
-def outside_shares(chain: Chain, answer, validator: str, day: int, block: int) -> dict:
-    """The shares all outside stakers held when a day began. answer: holder_calls(validator) after the day's first block.
+def outside_shares(chain: Chain, validator: str, held: list) -> list:
+    """For each (answer, day, block): the shares all outside stakers held when that day began, and the validator's own accounts.
 
-    The validator's own operator and owner can stake with it like anybody else. Their shares are taken out, so a
-    validator is not paid from its own deposit through these two accounts.
+    answer: holder_calls(validator) after the day's first block. The validator's operator and owner can stake with it
+    like anybody else. Their shares are taken out, so a validator is not paid from its own deposit through these two accounts.
     """
-    now, view, operator, owner = unpacked(answer, holder_calls(validator))
-    if now[0] != day:
-        raise Problem("S_ANSWER")
-    own = sorted({address_of(operator[0]), address_of(owner[0])})
-    if view[5] == 0:
-        return {"shares": 0, "own": own}
-    calls = [(STAKING, F_SHARES, [a, validator], 1) for a in own]
-    theirs = sum(x[0] for x in unpacked(chain.ask([view_of(calls, block)])[0], calls))
-    if theirs > view[5]:
-        raise Problem("S_ANSWER")
-    return {"shares": view[5] - theirs, "own": own}
+    out, asks = [], []
+    for answer, day, block in held:
+        now, view, operator, owner = unpacked(answer, holder_calls(validator))
+        if now[0] != day:
+            raise Problem("S_ANSWER")
+        own = sorted({address_of(operator[0]), address_of(owner[0])})
+        out.append({"shares": view[5], "own": own})
+        asks.append(([(STAKING, F_SHARES, [a, validator], 1) for a in own], block))
+    if any(x["shares"] for x in out):
+        for x, (calls, _), answer in zip(out, asks, chain.ask([view_of(calls, block) for calls, block in asks])):
+            theirs = sum(n[0] for n in unpacked(answer, calls))
+            if theirs > x["shares"]:
+                raise Problem("S_ANSWER")
+            x["shares"] -= theirs
+    return out
 
 
 def read_validator(chain: Chain, validator: str, day: int, net: dict, before: dict) -> dict:
     """net and before are the network records of this day and of the day before."""
     calls = [(STAKING, F_EPOCH, [], 1), (IDLENESS, F_STRIKES_MAX, [], 1), (IDLENESS, F_BAN_PERIOD, [], 1),
              (IDLENESS, F_STRIKES, [validator, day], 1), (IDLENESS, F_STRIKES, [validator, day - 1], 1)]
-    first, last = net["start_block"], net["end_block"] - 1
-    known = [(STAKING, F_IS_VALIDATOR, [validator], 1)]
-    k, a, b1, b2, b3, c, d = chain.ask([
-        view_of(known, first),
-        view_of(calls, net["ready_block"]),
-        *events_of(CONSENSUS, [E_VOTE, None, "0x" + word(validator)], first, last),
-        active_at(first),
-        view_of(holder_calls(validator), first),
-    ])
-    if unpacked(k, known)[0][0] != 1:  # Clarke keeps saying 1 for a validator that has left
-        raise Problem("S_NO_VALIDATOR")
+    known, first = [(STAKING, F_EPOCH, [], 1), (STAKING, F_IS_VALIDATOR, [validator], 1)], net["start_block"]
+    a, b, c, d = chain.ask([view_of(calls, net["ready_block"]), view_of(known, first), active_at(first), view_of(holder_calls(validator), first)])
+    then, is_validator = (x[0] for x in unpacked(b, known))
     now, most, ban, s, sb = (x[0] for x in unpacked(a, calls))
-    if now != day + 2:
+    if now != day + 2 or then != day:
         raise Problem("S_ANSWER")
+    if is_validator != 1:  # Clarke keeps saying 1 for a validator that has left
+        raise Problem("S_NO_VALIDATOR")
     if most != STRIKES_MAX or ban != BAN_PERIOD:
         raise Problem("S_RULES")
-    votes = 0
-    for r in events_in([b1, b2, b3], CONSENSUS, E_VOTE, first, last):
-        if len(r["topics"]) != 2 or address_of(r["topics"][1]) != validator:
-            raise Problem("S_ANSWER")
-        votes += 1
-    result = day_result(s, sb, net["excused"], before["excused"], votes, validator in active_list(c))
-    held = outside_shares(chain, d, validator, day, first) if result in ("MISSED", "SUSPENDED", "ABSENT") else {"shares": 0, "own": []}
-    return {"result": result, "strikes": s, "strikes_before": sb, "votes": votes, **held}
+    result = day_result(s, sb, net["excused"], before["excused"], validator in active_list(c))
+    held = outside_shares(chain, validator, [(d, day, first)])[0] if result in ("MISSED", "SUSPENDED", "ABSENT") else {"shares": 0, "own": []}
+    return {"result": result, "strikes": s, "strikes_before": sb, **held}
+
+
+def extra_penalty(total: int, strikes: int, total_after: int, strikes_after: int, each: int) -> int:
+    """The part of a day's penalty that missed duties do not explain, in parts of 10,000.
+
+    Clarke books a penalty of the same size for every missed duty. It can book the penalty for a duty missed in the
+    first seconds of a day on the day before. That shows as a shortfall on the later day.
+    """
+    shortfall = max(0, each * strikes_after - total_after)
+    return max(0, total - each * strikes - shortfall)
 
 
 def read_penalties(chain: Chain, validator: str, first: int, last: int, starts: dict) -> dict:
-    """Days with a penalty that is more than its missed duties. starts: first block of every day from first to last + 3."""
-    days = list(range(first, last + 1))
+    """Days with a penalty that is more than their missed duties explain. starts: first block of every day from first to last + 3."""
+    days = list(range(first, last + 2))
+    size = [(SLASH, F_PERCENTAGES, [], 4)]
     calls = [(STAKING, F_EPOCH, [], 1)] + [(SLASH, F_PENALTY, [validator, d], 1) for d in days] + [(IDLENESS, F_STRIKES, [validator, d], 1) for d in days]
-    spans = [(starts[a], starts[min(a + PENALTY_CHUNK, last + 3)] - 1) for a in range(first, last + 3, PENALTY_CHUNK)]
-    answers = chain.ask([view_of(calls, starts[last + 3])] + [q for a, b in spans for q in events_of(SLASH, [E_IDLE, "0x" + word(validator)], a, b)])
-    now, *got = (x[0] for x in unpacked(answers[0], calls))
+    a, b, c = chain.ask([view_of(calls, starts[last + 3]), view_of(size, starts[first]), view_of(size, starts[last + 3])])
+    now, *got = (x[0] for x in unpacked(a, calls))
+    each, after = unpacked(b, size)[0][0], unpacked(c, size)[0][0]
     if now != last + 3:
         raise Problem("S_ANSWER")
-    totals, missed = got[:len(days)], sum(got[len(days):])
-    listed, rows = {d: 0 for d in days}, 0
-    for i, (a, b) in enumerate(spans):
-        for r in events_in(answers[1 + 3 * i:4 + 3 * i], SLASH, E_IDLE, a, b):
-            if len(r["topics"]) != 1 or address_of(r["topics"][0]) != validator or len(r["data"]) != 4:
-                raise Problem("S_ANSWER")
-            if r["data"][1] in listed:  # data: transaction, day, parts of 10,000, stage
-                listed[r["data"][1]] += r["data"][2]
-            rows += first - 1 <= r["data"][1] <= last
+    if each != after:
+        raise Problem("S_RULES")
+    total, strikes = dict(zip(days, got)), dict(zip(days, got[len(days):]))
     out = []
-    for d, total in zip(days, totals):
-        if total < listed[d]:
-            raise Problem("S_CONFLICT")
-        if total > listed[d]:
-            out.append({"day": d, "extra": total - listed[d]})
-    # Clarke lists one penalty for every missed duty, booked on its day or the day before. A shorter list would make
-    # ordinary penalties look serious.
-    if out and rows < missed:
-        raise Problem("S_ANSWER")
+    for d in days[:-1]:
+        extra = extra_penalty(total[d], strikes[d], total[d + 1], strikes[d + 1], each)
+        if extra > 0:
+            out.append({"day": d, "extra": extra})
     if out:
         held = chain.ask([view_of(holder_calls(validator), starts[x["day"]]) for x in out])
-        out = [{**x, **outside_shares(chain, h, validator, x["day"], starts[x["day"]])} for x, h in zip(out, held)]
+        shares = outside_shares(chain, validator, [(h, x["day"], starts[x["day"]]) for x, h in zip(out, held)])
+        out = [{**x, **y} for x, y in zip(out, shares)]
     return {"serious": out}
 
 
@@ -514,15 +498,15 @@ RULES = {
         "EXCUSED": "at least one third of the active validators missed duties that day, or the validator was still suspended because of such a day",
         "SUSPENDED": "three or more missed duties that day, or three or more the day before (Clarke suspends for the rest of that day and the next day)",
         "MISSED": "one or two missed duties",
-        "SERVED": "no missed duty and at least one vote",
-        "NO_DUTY": "active, no missed duty and no vote: the network gave it nothing to do",
-        "ABSENT": "no missed duty, no vote, and not on the chain's list of active validators when the day began",
+        "SERVED": "no missed duty, and on the chain's list of active validators when the day began. On a quiet day the network may give a validator little to do",
+        "ABSENT": "no missed duty, and not on the chain's list of active validators when the day began",
     },
-    "order": "The results are tried in this order: excused day, suspended today, suspended from the day before, missed, served, no duty, absent.",
+    "order": "The results are tried in this order: excused day, suspended today, suspended from the day before, missed, served, absent.",
     "money": "MISSED costs the agreed part once the free missed days are used up, in the order of the days. SUSPENDED and ABSENT "
-             "each cost the agreed part. EXCUSED, NO_DUTY and SERVED cost nothing. Every part is a percentage of the whole deposit, never more than what is left.",
-    "penalties": "When the third day after the last day has begun, the contract compares the chain's total penalty for each day with the penalties the chain lists "
-                 "for missed duties. If the total is higher, that day also costs the agreed part for a serious penalty, even on an excused day.",
+             "each cost the agreed part. EXCUSED and SERVED cost nothing. Every part is a percentage of the whole deposit, never more than what is left.",
+    "penalties": "When the third day after the last day has begun, the contract compares the chain's total penalty for each day with the ordinary penalty for "
+                 "the missed duties of that day. Clarke can book the penalty for a duty missed in the first seconds of a day on the day before, so what the "
+                 "next day falls short is taken off first. If the total is still higher, that day also costs the agreed part for a serious penalty, even on an excused day.",
     "stakers": "A bad day's part is split by the shares each outside staker held when that day began, rounded down. The validator's own stake, and "
                "what its operator and owner of that day staked with it, do not count. If nobody was staked, the part stays in the deposit. The contract cannot know whether another staker belongs to the validator.",
     "unclaimed": "What no staker has collected goes back to the validator only if it asks, after the waiting time in settings().",
@@ -850,7 +834,7 @@ class ValidatorUptimePromise(gl.Contract):
         p = self._promise(promise_number)
         self._mine(p)
         x = self.promise_days.get(f"{promise_number} {day}", "") if type(day) is int else ""
-        if not x or (json.loads(x)["result"] in ("SERVED", "NO_DUTY") and [day, "PENALTY"] not in p["pots"]):
+        if not x or (json.loads(x)["result"] == "SERVED" and [day, "PENALTY"] not in p["pots"]):
             raise gl.vm.UserError("C_NO_BAD_DAY: notes are only for a settled day of this promise that was not served")
         a, b, now = minute_of(start), minute_of(end), self._now()
         if a < 0 or b < a or b > now:

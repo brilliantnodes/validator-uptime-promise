@@ -18,7 +18,6 @@ def test_from_promise_to_payment(desk):
     c.stake(desk.v, addr(desk.s2), 10)
     p = desk.open(free=1)
     assert (p["first_day"], p["last_day"], p["checked"], p["state"], desk.balance(desk.op)) == (31, 33, True, "RUNNING", 0)
-    c.vote(desk.v, 31, 5)
     c.strike(desk.v, 32, 3)
     c.extra = [(c.block[31] + 5, desk.v, 31, 500)]
     s, p = finish(desk, 31, 33)
@@ -185,7 +184,6 @@ def test_notice(desk):
 
 def test_the_validators_own_notes(desk):
     desk.chain.strike(desk.v, 32, 3)
-    desk.chain.vote(desk.v, 31)
     desk.open()
     finish(desk, 31, 33)
     desk.vm.warp("2027-06-01T00:00:00Z")
@@ -251,8 +249,6 @@ def test_the_rehearsal_copy(old, direct_deploy=None):
 
 def test_lists(desk):
     desk.chain.today = 45
-    for d in range(31, 43):
-        desk.chain.vote(desk.v, d)
     desk.chain.strike(desk.v, 35)
     desk.read(*range(31, 43))
     t = desk.c.track_record(desk.v, 0, 5)
@@ -282,7 +278,6 @@ def test_no_coin_is_lost_or_made(desk, seed):
     for d in range(30, 31 + days):
         k = r.choice((0, 0, 0, 1, 2, 3, 5))
         c.strike(desk.v, d, k)
-        c.vote(desk.v, d, r.choice((0, 3)))
         if r.random() < .15:
             c.active[d] = c.everyone[1:]
         if r.random() < .1:

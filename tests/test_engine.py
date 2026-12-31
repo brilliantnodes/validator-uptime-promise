@@ -27,23 +27,21 @@ def problem(fn, code):
 def test_fingerprints():
     ours = {getattr(E, k): k for k in vars(E) if k.startswith("F_")}
     assert set(ours) == set(F)
-    assert {E.E_DAY, E.E_STRIKE, E.E_VOTE, E.E_IDLE} == set(EV.values())
+    assert {E.E_DAY} == set(EV.values())
 
 
-@pytest.mark.parametrize("today,before,votes,active,result", [
-    (0, 0, 1, True, "SERVED"), (0, 0, 0, True, "NO_DUTY"), (0, 0, 0, False, "ABSENT"), (0, 0, 1, False, "SERVED"), (1, 0, 9, True, "MISSED"),
-    (2, 2, 0, True, "MISSED"), (3, 0, 9, True, "SUSPENDED"), (4, 0, 0, True, "SUSPENDED"), (0, 3, 0, False, "SUSPENDED"), (1, 3, 5, True, "SUSPENDED"),
-    (0, 2, 0, False, "ABSENT"), (1, 0, 0, False, "MISSED")])
-def test_results(today, before, votes, active, result):
+@pytest.mark.parametrize("today,before,active,result", [
+    (0, 0, True, "SERVED"), (0, 0, False, "ABSENT"), (1, 0, True, "MISSED"), (2, 2, True, "MISSED"), (3, 0, True, "SUSPENDED"), (4, 0, True, "SUSPENDED"),
+    (0, 3, False, "SUSPENDED"), (0, 3, True, "SUSPENDED"), (1, 3, True, "SUSPENDED"), (0, 2, False, "ABSENT"), (0, 2, True, "SERVED"), (1, 0, False, "MISSED")])
+def test_results(today, before, active, result):
     c = FakeChain()
     c.strike(V, 20, today)
     c.strike(V, 19, before)
-    c.vote(V, 20, votes)
     if not active:
         c.active[20] = c.everyone[1:]
     c.stake(V, "0x" + "55" * 20, 7)
     r = judge(c, V, 20)
-    assert (r["result"], r["strikes"], r["strikes_before"], r["votes"]) == (result, today, before, votes)
+    assert (r["result"], r["strikes"], r["strikes_before"]) == (result, today, before)
     assert r["shares"] == (7 if result in ("MISSED", "SUSPENDED", "ABSENT") else 0)
 
 
@@ -67,7 +65,7 @@ def test_suspension_from_an_excused_day_is_excused():
     c = FakeChain()
     for v in c.everyone[:4]:
         c.strike(v, 19, 3)
-    assert judge(c, V, 19)["result"] == "EXCUSED" and judge(c, V, 20)["result"] == "EXCUSED" and judge(c, V, 21)["result"] == "NO_DUTY"
+    assert judge(c, V, 19)["result"] == "EXCUSED" and judge(c, V, 20)["result"] == "EXCUSED" and judge(c, V, 21)["result"] == "SERVED"
     c.strike(V, 20, 3)  # new missed duties on the next day are its own
     assert judge(c, V, 20)["result"] == "SUSPENDED"
 
@@ -76,10 +74,8 @@ def test_edges_of_a_day():
     c = FakeChain()
     c.strike(V, 20, 1, at=0)
     c.strike(V, 20, 1, at=999)
-    c.vote(V, 21, 1, at=0)
-    c.vote(V, 19, 1, at=999)
     r = judge(c, V, 20)
-    assert (r["result"], r["strikes"], r["votes"]) == ("MISSED", 2, 0)
+    assert (r["result"], r["strikes"]) == ("MISSED", 2)
     assert (judge(c, V, 21)["result"], judge(c, V, 19)["result"]) == ("SERVED", "SERVED")
 
 
@@ -90,9 +86,9 @@ def test_a_day_waits_for_the_next_one():
     problem(lambda: net(k, c, 20), "S_NOT_YET")
     c.today = 22
     assert net(k, c, 20)["ready_block"] == c.block[22]
-    far = FakeChain(days=300, size=1000)
-    far.today = 290
-    problem(lambda: E.read_network(E.Chain(far.post), far.block[10], 200), "S_FAR")
+    far = FakeChain(days=700, size=1000)
+    far.today = 690
+    problem(lambda: E.read_network(E.Chain(far.post), far.block[10], 600), "S_FAR")
     assert E.read_network(E.Chain(far.post), far.block[10], 100)["active"] == 12
 
 
@@ -110,7 +106,6 @@ def test_a_failed_question_is_never_a_zero():
 
 def test_busy_and_broken_answers():
     c = FakeChain()
-    c.vote(V, 20)
     c.busy = E.TRIES - 1
     assert judge(c, V, 20)["result"] == "SERVED"
     c.busy = E.TRIES
@@ -161,7 +156,7 @@ def test_the_block_must_belong_to_the_day():
     k = E.Chain(c.post)
     n, b = net(k, c, 20), net(k, c, 19)
     problem(lambda: E.read_validator(k, V, 20, {**n, "ready_block": c.block[23]}, b), "S_ANSWER")
-    problem(lambda: E.outside_shares(k, k.ask([E.view_of(E.holder_calls(V), c.block[21])])[0], V, 20, c.block[21]), "S_ANSWER")
+    problem(lambda: E.outside_shares(k, V, [(k.ask([E.view_of(E.holder_calls(V), c.block[21])])[0], 20, c.block[21])]), "S_ANSWER")
 
 
 def test_penalties():
@@ -169,27 +164,33 @@ def test_penalties():
     starts = {d: c.block[d] for d in c.block}
     k = E.Chain(c.post)
     c.stake(V, "0x" + "55" * 20, 7)
-    look = lambda a, b: E.read_penalties(k, V, a, b, starts)["serious"]  # noqa: E731
+    look = lambda a, b: [(x["day"], x["extra"], x["shares"]) for x in E.read_penalties(k, V, a, b, starts)["serious"]]  # noqa: E731
     c.strike(V, 15, 4)
     # a duty missed in the first seconds of day 17 whose penalty belongs to day 16 (seen twice on Clarke)
     c.strike(V, 17, 1, at=3, penalty_day=16)
-    assert look(15, 17) == [] and look(12, 14) == []
-    c.extra = [(c.block[16] + 9, V, 16, 500), (c.block[18] + 9, V, 17, 100), (c.block[21], V, 17, 100), (c.block[15], c.everyone[1], 15, 500)]
-    own = sorted(c.people[V])
-    assert look(15, 17) == [{"day": 16, "extra": 500, "shares": 7, "own": own}, {"day": 17, "extra": 100, "shares": 7, "own": own}]
-    assert look(16, 16) == [{"day": 16, "extra": 500, "shares": 7, "own": own}]
-    c.idle.append((c.block[15] + 1, V, 15, 100))
-    c.extra.append((c.block[15] + 1, V, 15, -100))
-    problem(lambda: look(15, 17), "S_CONFLICT")
+    assert look(15, 17) == [] and look(12, 14) == [] and look(16, 16) == [] and look(17, 18) == []
+    c.extra = [(c.block[16] + 9, V, 16, 500), (c.block[18] + 9, V, 18, 100), (c.block[19], V, 15, 100), (c.block[21], V, 17, 700), (c.block[15], c.everyone[1], 15, 500)]
+    assert look(15, 16) == [(15, 100, 7), (16, 500, 7)]  # booked at the start of the last look's day or later: too late
+    assert look(16, 16) == [(16, 500, 7)] and look(18, 18) == [(18, 100, 7)]
+    c.extra = [(c.block[15], V, 15, 1)]
+    assert look(15, 15) == [(15, 1, 7)] and look(14, 17) == [(15, 1, 7)]
 
 
-def test_long_promises_ask_in_steps():
+def test_a_changed_size_of_the_ordinary_penalty_judges_nothing():
+    c = FakeChain()
+    starts = {d: c.block[d] for d in c.block}
+    c.each = {17: 200, 18: 200, 19: 200}
+    problem(lambda: E.read_penalties(E.Chain(c.post), V, 14, 16, starts), "S_RULES")
+    assert E.read_penalties(E.Chain(c.post), V, 13, 13, starts)["serious"] == []
+
+
+def test_the_longest_promise_is_still_one_small_request():
     c = FakeChain()
     c.today = 50
     for d in range(12, 42):
         c.strike(V, d, 2)
     assert E.read_penalties(E.Chain(c.post), V, 12, 41, c.block)["serious"] == []
-    assert sum(q["method"] == "eth_getLogs" for q in c.log) == 4 * 3
+    assert c.requests == 1 and not any(q["method"] == "eth_getLogs" for q in c.log)
 
 
 def test_how_many_requests_a_reading_needs():
@@ -212,57 +213,22 @@ def test_how_many_requests_a_reading_needs():
     c.stake(V, c.everyone[1], 5)
     c.strike(V, 20, 1)
     assert cost(lambda: E.read_validator(k, V, 20, n, b)) == 2
+    c.extra = [(c.block[d], V, d, 100) for d in (14, 15, 16)]
+    assert cost(lambda: E.read_penalties(k, V, 12, 20, starts)) == 3
 
 
-def lists(change, which=None):
-    """Spoils the event lists of one contract, for the n-th list question of a reading or for all of them."""
-    seen = []
-
-    def spoil(q, r):
-        if not isinstance(r, list) or q["params"][0]["address"] == STAKING:
-            return r
-        seen.append(1)
-        return change(r) if which is None or len(seen) - 1 == which else r
-
-    return spoil
+def test_days_with_very_many_blocks():
+    c = FakeChain(days=30, size=130000)
+    c.today = 30
+    assert net(E.Chain(c.post), c, 20)["ready_block"] == c.block[22]
 
 
-def test_an_empty_or_cut_list_is_not_believed():
+def test_a_cut_list_of_days_stores_nothing():
     c = FakeChain()
-    c.vote(V, 20, 4, at=100)
-    c.vote(V, 20, 3, at=800)
-    ok = judge(c, V, 20)
-    assert (ok["result"], ok["votes"]) == ("SERVED", 7)
-    for change in (lambda r: [], lambda r: r[1:], lambda r: r[:-1], lambda r: r + r[-1:]):
-        for which in range(3):
-            c.break_with = lists(change, which)
-            problem(lambda: judge(c, V, 20), "S_ANSWER")
-    c.break_with = None
-
-
-def test_a_short_list_of_penalties_makes_nothing_serious():
-    c = FakeChain()
-    starts = {d: c.block[d] for d in c.block}
-    k = E.Chain(c.post)
-    c.strike(V, 15, 2)
-    c.strike(V, 17, 1, at=3, penalty_day=16)
-    look = lambda a, b: E.read_penalties(k, V, a, b, starts)["serious"]  # noqa: E731
-    assert look(14, 17) == []
-    for change in (lambda r: [], lambda r: r[1:], lambda r: r[:-1]):
-        c.break_with = lists(change)
-        problem(lambda: look(14, 17), "S_ANSWER")
-    c.break_with = None
-    c.extra = [(c.block[16] + 9, V, 16, 500)]
-    assert [x["extra"] for x in look(14, 17)] == [500]
-
-
-def test_the_counter_and_not_the_list_says_who_missed_duties():
-    c = FakeChain()
-    for v in c.everyone[:4]:
-        c.strike(v, 20, 1)
-    c.break_with = lists(lambda r: [])
-    n = net(E.Chain(c.post), c, 20)
-    assert (n["struck"], n["missed_duties"], n["excused"]) == (4, 4, True)
+    for cut in (lambda r: [], lambda r: r[1:], lambda r: r[:1], lambda r: r[:1] + r[2:]):
+        c.break_with = lambda q, r, cut=cut: cut(r) if isinstance(r, list) else r
+        with pytest.raises(E.Problem):
+            E.read_network(E.Chain(c.post), c.block[20], 20)
 
 
 def test_many_active_validators():
@@ -278,7 +244,7 @@ def test_many_active_validators():
 def test_money_and_dates():
     p = {"missed_days": 0, "free_missed": 1, "missed_percent": 5, "suspended_percent": 10}
     assert E.charge_for("MISSED", p) == (0, 1) and E.charge_for("MISSED", {**p, "missed_days": 1}) == (5, 2)
-    assert [E.charge_for(r, p)[0] for r in ("SUSPENDED", "ABSENT", "EXCUSED", "NO_DUTY", "SERVED")] == [10, 10, 0, 0, 0]
+    assert [E.charge_for(r, p)[0] for r in ("SUSPENDED", "ABSENT", "EXCUSED", "SERVED")] == [10, 10, 0, 0]
     assert E.part(101, 50, 1000) == 50 and E.part(100, 50, 20) == 20 and E.part(100, 50, 0) == 0
     from datetime import datetime, timezone
     r = random.Random(1)

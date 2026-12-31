@@ -44,23 +44,26 @@ day has finished too. The results are tried in this order:
 | 2 | SUSPENDED | Three or more missed duties that day | The agreed part |
 | 3 | SUSPENDED | Three or more missed duties the day before: Clarke suspends for the rest of that day and the next one. If the day before was excused, this day is EXCUSED | The agreed part |
 | 4 | MISSED | One or two missed duties | Free up to the agreed number of days, then the agreed part |
-| 5 | SERVED | No missed duty, at least one vote | Nothing |
-| 6 | NO_DUTY | No missed duty, no vote, but active: the network gave it nothing to do | Nothing |
-| 7 | ABSENT | No missed duty, no vote, not on the list of active validators when the day began | The agreed part |
+| 5 | SERVED | No missed duty, and on the list of active validators when the day began | Nothing |
+| 6 | ABSENT | No missed duty, and not on the list of active validators when the day began | The agreed part |
 
 - **Active** means on the chain's own list (`selectableValidators`) after the first block of the day.
 - Several missed duties of one validator count once towards the third. Only active validators count.
 - Missed duties are counted by the chain's own counter for that day, read after the first block of the day two days later.
-- Votes are counted by the block they are in, also when the duty was given the day before.
+- SERVED means that nothing was missed. On a quiet day the network may give a validator little to do.
+- Only addresses that Clarke itself called a validator when the day began get a record.
 
 ## The money
 
 - Every part is a whole percentage of the whole deposit, and never more than what is left of it.
 - A part is split by the shares each outside staker held after the first block of the bad day, rounded down. The validator's own
   stake does not count, and neither does what its operator or owner of that day staked with it. If nobody was staked, the part stays in the deposit.
-- **A serious penalty** is any penalty for a day that is more than the penalties the chain lists for missed duties. It is
-  looked up once, at the end, as the chain shows it when the third day after the last day begins. It costs its own agreed part, on
-  top of the day's part, even on an excused day.
+- **A serious penalty** is a penalty that missed duties do not explain. For each day the contract takes the chain's total
+  penalty and subtracts the ordinary penalty (now 1%) for each missed duty of that day. Clarke can book the penalty for a duty
+  missed in the first seconds of a day on the day before, so what the next day's total falls short of its own missed duties is subtracted too.
+  If anything is left, the day has a serious penalty.
+- The contract looks for serious penalties once, at the end, as the chain shows them after the first block of the third day after the last
+  day. Such a day costs its own agreed part, on top of the day's part, even when it was excused.
 - What is left goes back to the validator after that last look.
 
 ## The calls
@@ -91,39 +94,33 @@ as much as a missed day, and a serious penalty at least as much as a suspended d
 ## How it reads
 
 The contract asks `https://rpc.testnet-chain.genlayer.com`, the public address of the chain. It puts many questions in one web
-request, so a reading needs only a few:
+request, because the address limits quick requests. A validator's day or the last look at a whole promise is usually one
+request; it takes more when stakers have to be paid. A network day takes a few. A question that is turned away as
+too quick is asked again after a pause that gets longer, 12 times in all at most.
 
-| Reading | Web requests |
-|---|---|
-| A network day | 3, or 4 when it is close to the newest block |
-| A validator's day | 1, or 2 when the day costs something and anybody has staked |
-| The last look for serious penalties | 1, or up to 3 when one is found |
-| Opening a promise, giving notice, paying a staker | 1 |
+The questions and contract addresses are built by code. Every answer is checked: right size, right day, and for the list
+of day starts also right contract, right event and right blocks.
 
-A request that the address turns away as too quick is sent again, 12 times in all at most.
-
-The questions, contract addresses and event names are built by code. Every answer is checked: right contract, right event,
-right blocks, right size, right day.
-
-- **Missed duties** come from the chain's own counter, one number for each active validator. A question that failed on the
-  chain comes back marked as failed, so it can never look like a zero.
-- **Votes and penalties for missed duties** come from event lists. Each list is asked for as a whole and in two halves. If the whole
-  and the halves differ, nothing is stored.
-- **A serious penalty** counts only when the chain's list has at least as many penalties as there were missed duties. A shorter
-  list decides nothing.
+- **Missed duties, penalties, shares and the list of active validators** come straight from the chain's own contracts, as they stood
+  after a fixed past block. A question that failed on the chain comes back marked as failed, so it can never look like a zero.
+- **The start of a day** comes from the chain's list of day starts. If the day or one of the two days after it is missing from
+  the answer, nothing is stored.
 
 If the chain is busy, silent or answers in another form, nothing is stored and the call can be sent again.
 
-If Clarke changes its rule of three missed duties, the contract stops judging instead of guessing.
+If Clarke changes its rule of three missed duties, or the size of the ordinary penalty during a promise, the contract stops judging
+instead of guessing.
 
 ## Limits
 
 - The records count duties, not minutes. A short outage can go unseen on a quiet day.
 - The records do not show why a duty was missed. If the validator's own internet provider fails, the day still counts.
 - The contract cannot know whether another staker belongs to the validator. Such a staker would get part of its own deposit back.
-- Everything comes from one public address of the chain. While it is down, nothing is decided. If it answered every question with the
-  same wrong records, the contract could not know.
+- Everything comes from one public address of the chain. While it is down, nothing is decided. If it gave
+  every GenLayer validator the same wrong number, the contract could not know.
 - If nobody sends the readings, nothing is decided. After 60 days without a settled day the validator can take back what is still locked. Anyone can send the readings.
+- If a duty missed in the first seconds of a day and a serious penalty for that same day come together, the penalty can be placed
+  on the day before, or on both days.
 - No serious penalty has happened on Clarke so far. That path is tested only with made-up records.
 - Few validators on Clarke have outside stakers so far.
 - Test GEN only. Not reviewed by an outside security firm.

@@ -34,14 +34,13 @@ async function read(address, functionName, args = []) {
 $("repo-link").href = C.REPO; $("board-link").href = C.BOARD;
 for (const [id, a] of [["real", C.REAL], ["rehearsal", C.REHEARSAL]]) { $(`${id}-addr`).textContent = a; $(`${id}-link`).href = `${C.EXPLORER}/address/${a}`; }
 const RESULT = {
-  SERVED: ["yes", "SERVED"], NO_DUTY: ["grey", "NOTHING TO DO"], EXCUSED: ["grey", "EXCUSED"], MISSED: ["unclear", "MISSED DUTY"], SUSPENDED: ["no", "SUSPENDED"], ABSENT: ["no", "ABSENT"],
+  SERVED: ["yes", "SERVED"], EXCUSED: ["grey", "EXCUSED"], MISSED: ["unclear", "MISSED DUTY"], SUSPENDED: ["no", "SUSPENDED"], ABSENT: ["no", "ABSENT"],
 };
 for (const [what, key, cost] of [
-  ["No missed duty, and at least one vote", "SERVED", "Nothing"],
+  ["No missed duty, and on the list of active validators", "SERVED", "Nothing"],
   ["One or two missed duties", "MISSED", "Free up to the agreed number of days, then the agreed part"],
   ["Three or more missed duties, or three or more the day before", "SUSPENDED", "The agreed part"],
-  ["No vote, no missed duty, and not on the list of active validators", "ABSENT", "The agreed part"],
-  ["Active, but the network gave it nothing to do", "NO_DUTY", "Nothing"],
+  ["No missed duty, but not on the list of active validators", "ABSENT", "The agreed part"],
   ["At least one third of all active validators missed duties, or the suspension comes from such a day", "EXCUSED", "Nothing"],
 ]) { const tr = el("tr"), a = el("td"); a.append(pill(RESULT[key])); tr.append(el("td", null, what), a, el("td", null, cost)); $("results-table").append(tr); }
 for (const [label, validator, day] of C.EXAMPLES) {
@@ -207,7 +206,7 @@ function facts(rows) { const dl = el("dl", "facts"); for (const [k, v] of rows) 
 function table(rows) { const t = el("table"), box = el("div", "scroll"); rows.forEach((cells, i) => { const tr = el("tr"); for (const x of cells) { const d = el(i ? "td" : "th"); d.append(x); tr.append(d); } t.append(tr); }); box.append(t); return box; }
 function why(r) {
   if (r.result === "SUSPENDED" && r.strikes < 3) return `${r.strikes_before} missed duties the day before, so Clarke kept it suspended`;
-  return `${r.strikes} missed ${r.strikes === 1 ? "duty" : "duties"}, ${r.votes} ${r.votes === 1 ? "vote" : "votes"}`;
+  return r.result === "ABSENT" ? "Not on the list of active validators" : r.strikes ? `${r.strikes} missed ${r.strikes === 1 ? "duty" : "duties"}` : "No missed duty";
 }
 function dayCard(r, note) {
   const c = el("div", "check"), h = el("div", "check-head"); h.append(el("strong", null, `Day ${r.day}`), pill(RESULT[r.result])); c.append(h);

@@ -16,6 +16,7 @@ def engine():
     src = Path(CONTRACT).read_text()
     ns = {}
     exec(compile(src[src.index("# ==== engine: begin"):src.index("# ==== engine: end")], "engine", "exec"), ns)
+    ns["PAUSE"] = 1  # the tests need no real pause
     return types.SimpleNamespace(**ns)
 
 
