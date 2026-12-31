@@ -12,6 +12,31 @@ def finish(desk, first, last):
     return s, desk.c.check_penalties(1)
 
 
+def test_two_moved_penalties_cost_only_the_missed_duties(desk):
+    """The payment that was wrong in the third attack."""
+    c = desk.chain
+    c.stake(desk.v, addr(desk.s1), 30)
+    desk.open(free=0)  # days 31 to 33
+    c.strike(desk.v, 32, 1, at=3, penalty_day=31)
+    c.strike(desk.v, 33, 1, at=3, penalty_day=32)
+    s, p = finish(desk, 31, 33)
+    assert [x["result"] for x in s["settled"]] == ["SERVED", "MISSED", "MISSED"]
+    assert p["serious"] == [] and p["to_stakers"] == str(2 * desk_part(p)) and int(p["given_back"]) == int(p["deposit"]) - 2 * desk_part(p)
+
+
+def desk_part(p):
+    return int(p["deposit"]) * p["missed_percent"] // 100
+
+
+def test_two_serious_penalties_cost_the_part_once(desk):
+    c = desk.chain
+    c.stake(desk.v, addr(desk.s1), 30)
+    desk.open(free=0)
+    c.extra = [(c.block[31] + 5, desk.v, 31, 500), (c.block[33] + 5, desk.v, 33, 1000)]
+    _, p = finish(desk, 31, 33)
+    assert p["serious"] == [{"day": 33, "extra": 1500, "to_stakers": str(int(p["deposit"]) * p["penalty_percent"] // 100), "nobody_staked": False}]
+
+
 def test_from_promise_to_payment(desk):
     c = desk.chain
     c.stake(desk.v, addr(desk.s1), 30)

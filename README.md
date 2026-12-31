@@ -58,12 +58,15 @@ day has finished too. The results are tried in this order:
 - Every part is a whole percentage of the whole deposit, and never more than what is left of it.
 - A part is split by the shares each outside staker held after the first block of the bad day, rounded down. The validator's own
   stake does not count, and neither does what its operator or owner of that day staked with it. If nobody was staked, the part stays in the deposit.
-- **A serious penalty** is a penalty that missed duties do not explain. For each day the contract takes the chain's total
-  penalty and subtracts the ordinary penalty (now 1%) for each missed duty of that day. Clarke can book the penalty for a duty
-  missed in the first seconds of a day on the day before, so what the next day's total falls short of its own missed duties is subtracted too.
-  If anything is left, the day has a serious penalty.
-- The contract looks for serious penalties once, at the end, as the chain shows them after the first block of the third day after the last
-  day. Such a day costs its own agreed part, on top of the day's part, even when it was excused.
+- **A serious penalty** is a penalty that missed duties do not explain. The contract looks for it once, at the end, over the whole promise:
+  it adds up the chain's penalties for all days of the promise, and takes off the ordinary penalty (now 1%) for every duty missed
+  from the first day to the day after the last day. If anything is left, the promise had a serious penalty.
+- The day after the last day counts because Clarke can book the penalty for a duty missed in the first minutes of a day on the day
+  before. Because everything is added up, such a move can never look like a serious penalty.
+- A serious penalty costs its own agreed part **once per promise**, on top of the parts of the days. It goes to the stakers of
+  one day, even when that day was excused. To find the day, the contract goes back from the day after the last day: each day's penalties
+  first cover its own missed duties and what the day after was short of. The day with the largest rest is taken (the earliest, if two are equal).
+- The last look uses the records as the chain shows them after the first block of the third day after the last day.
 - What is left goes back to the validator after that last look.
 
 ## The calls
@@ -119,8 +122,11 @@ instead of guessing.
 - Everything comes from one public address of the chain. While it is down, nothing is decided. If it gave
   every GenLayer validator the same wrong number, the contract could not know.
 - If nobody sends the readings, nothing is decided. After 60 days without a settled day the validator can take back what is still locked. Anyone can send the readings.
-- If a duty missed in the first seconds of a day and a serious penalty for that same day come together, the penalty can be placed
-  on the day before, or on both days.
+- A serious penalty can go unseen. This happens when it is no larger than the ordinary penalties that are taken off but were not booked inside
+  the promise: for duties missed on the day after the last day, or in the first minutes of the first day. Then the validator keeps that part.
+- Two serious penalties in one promise cost the agreed part once.
+- If a duty missed in the first minutes of a day and a serious penalty come close together, the part for the serious penalty can go to the
+  stakers of a neighbouring day. The amount is the same.
 - No serious penalty has happened on Clarke so far. That path is tested only with made-up records.
 - Few validators on Clarke have outside stakers so far.
 - Test GEN only. Not reviewed by an outside security firm.

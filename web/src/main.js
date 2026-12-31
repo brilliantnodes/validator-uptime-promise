@@ -136,7 +136,7 @@ async function send(who, address, what, functionName, args, value = 0n) {
   drawSteps("SENT", false);
   let last = "SENT", fin = null; const start = Date.now();
   while (Date.now() - start < 10 * 60 * 1000) {
-    $("life-note").textContent = `Sent ${Math.round((Date.now() - start) / 1000)} seconds ago. This usually takes less than a minute.`;
+    $("life-note").textContent = `Sent ${Math.round((Date.now() - start) / 1000)} seconds ago. This can take a few minutes.`;
     await new Promise((r) => setTimeout(r, 4000));
     let tx; try { tx = await reader.getTransaction({ hash }); } catch { continue; }
     const st = statusOf(tx); if (st && st !== last && ORDER.includes(st)) { last = st; drawSteps(st, false); }
@@ -216,7 +216,7 @@ function dayCard(r, note) {
 }
 const CAUSE = { NETWORK_PROVIDER: "network provider", SERVER: "server", SOFTWARE: "software", PLANNED_WORK: "planned work", OTHER: "other" };
 const STATE = { RUNNING: ["unclear", "RUNNING"], CLOSED: ["yes", "FINISHED"], UNFINISHED: ["grey", "ENDED WITHOUT ALL READINGS"], TAKEN_BACK: ["grey", "CLOSED"] };
-const STEP = { read_network_day: "Reading the network's day", read_validator_day: "Reading the validator's day", settle: "Applying the days that were read", check_penalties: "Looking for heavier penalties, then giving back the rest" };
+const STEP = { read_network_day: "Reading the network's day", read_validator_day: "Reading the validator's day", settle: "Applying the days that were read", check_penalties: "Looking for a heavier penalty, then giving back the rest" };
 function promiseCard(p, address, live = true) {
   const c = el("div", "check"), h = el("div", "check-head"); h.append(el("strong", null, `Promise ${p.promise}`), pill(STATE[p.state])); c.append(h);
   if (address === C.REHEARSAL) c.append(el("p", "small", "Rehearsal copy: this validator did not make this promise. The records are real."));

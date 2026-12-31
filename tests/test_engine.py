@@ -166,14 +166,58 @@ def test_penalties():
     c.stake(V, "0x" + "55" * 20, 7)
     look = lambda a, b: [(x["day"], x["extra"], x["shares"]) for x in E.read_penalties(k, V, a, b, starts)["serious"]]  # noqa: E731
     c.strike(V, 15, 4)
-    # a duty missed in the first seconds of day 17 whose penalty belongs to day 16 (seen twice on Clarke)
+    # a duty missed in the first minutes of day 17 whose penalty belongs to day 16 (seen twice on Clarke)
     c.strike(V, 17, 1, at=3, penalty_day=16)
     assert look(15, 17) == [] and look(12, 14) == [] and look(16, 16) == [] and look(17, 18) == []
     c.extra = [(c.block[16] + 9, V, 16, 500), (c.block[18] + 9, V, 18, 100), (c.block[19], V, 15, 100), (c.block[21], V, 17, 700), (c.block[15], c.everyone[1], 15, 500)]
-    assert look(15, 16) == [(15, 100, 7), (16, 500, 7)]  # booked at the start of the last look's day or later: too late
-    assert look(16, 16) == [(16, 500, 7)] and look(18, 18) == [(18, 100, 7)]
+    assert look(15, 16) == [(16, 600, 7)]  # one for the whole promise
+    assert look(15, 15) == [] and look(16, 16) == [(16, 500, 7)] and look(18, 18) == [(18, 100, 7)]
+    c.extra = [(c.block[21], V, 17, 700)]
+    assert look(17, 17) == [] and look(17, 18) == [(17, 600, 7)]  # booked after the last look's block: too late; in that block: counted
     c.extra = [(c.block[15], V, 15, 1)]
-    assert look(15, 15) == [(15, 1, 7)] and look(14, 17) == [(15, 1, 7)]
+    assert look(15, 15) == [(15, 1, 7)] and look(14, 16) == [(15, 1, 7)]
+
+
+def test_penalties_that_move_two_days_running_are_not_serious():
+    """The case that failed in the third attack: one missed duty on day 19 booked on day 18, one of day 20 booked on day 19."""
+    c = FakeChain()
+    starts = {d: c.block[d] for d in c.block}
+    c.strike(V, 19, 1, at=3, penalty_day=18)
+    c.strike(V, 20, 1, at=3, penalty_day=19)
+    for a in range(14, 20):
+        for b in range(a, 20):
+            assert E.read_penalties(E.Chain(c.post), V, a, b, starts)["serious"] == [], (a, b)
+
+
+def test_moved_penalties_never_look_serious_and_a_large_one_is_found():
+    r = random.Random(11)
+    for _ in range(4000):
+        a = 10
+        b = a + r.randrange(0, 30)
+        total, strikes = {d: 0 for d in range(a - 2, b + 5)}, {d: 0 for d in range(a - 2, b + 5)}
+        for d in range(a - 1, b + 4):
+            for _ in range(r.choice((0, 0, 0, 1, 2, 3, 4))):
+                strikes[d] += 1
+                total[d - (r.random() < .5)] += 100
+        assert E.serious_penalty(total, strikes, a, b, 100) == (0, 0)
+        hidden = 100 * sum(strikes[d] for d in range(a, b + 2)) - sum(total[d] for d in range(a, b + 1))
+        day = r.randrange(a, b + 1)
+        alone = {d: 100 * strikes[d] for d in strikes}  # nothing moved: the day is exact
+        assert E.serious_penalty({**alone, day: alone[day] + 100 * strikes[b + 1] + 100}, strikes, a, b, 100) == (day, 100)
+        for size in (hidden, hidden + 1, hidden + 500):
+            got = E.serious_penalty({**total, day: total[day] + size}, strikes, a, b, 100)
+            assert got[1] == size - hidden and (got[1] == 0 or a <= got[0] <= b)
+        assert E.serious_penalty({**total, day: total[day] + 5000}, strikes, a, b, 100)[0] == day
+
+
+def test_the_day_that_gets_a_serious_penalty():
+    f = lambda t, s: E.serious_penalty(dict(enumerate(t, 5)), dict(enumerate(s, 5)), 5, 7, 100)  # noqa: E731
+    assert f([100, 100, 0, 0], [0, 0, 0, 0]) == (5, 200)  # equal: the earliest
+    assert f([100, 300, 0, 0], [1, 1, 0, 0]) == (6, 200)
+    assert f([0, 500, 0, 900], [0, 0, 0, 2]) == (6, 300)  # the day after the promise: its duties are taken off, its penalties do not count
+    assert f([0, 200, 0, 0], [0, 0, 0, 2]) == (0, 0)
+    assert f([100, 100, 100, 0], [0, 0, 1, 1]) == (5, 100)  # day 8 was booked on day 7, day 7 on day 6
+    assert f([100, 0, 500, 0], [0, 1, 0, 0]) == (7, 500)
 
 
 def test_a_changed_size_of_the_ordinary_penalty_judges_nothing():

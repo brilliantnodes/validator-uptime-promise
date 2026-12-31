@@ -13,7 +13,7 @@ deposit for every bad day. Code decides every result. No AI model is asked, and 
 - read_network_day: reads when a finished day began and ended, and how many validators missed duties on it.
 - read_validator_day: reads one validator's finished day and gives it one of five results.
 - settle: walks through the days that were read, in order, and sets the agreed part aside for each bad day.
-- check_penalties: after the last day, reads the penalties that are more than missed duties, and closes the promise.
+- check_penalties: after the last day, looks once for a penalty that missed duties do not explain, and closes the promise.
 - collect: gives one staker its share of one bad day. Anyone may call it; the money goes to the staker only.
 - give_notice, explain, take_back: leave early, add the validator's own words to a bad day, get back what is left over.
 
@@ -361,18 +361,28 @@ def read_validator(chain: Chain, validator: str, day: int, net: dict, before: di
     return {"result": result, "strikes": s, "strikes_before": sb, **held}
 
 
-def extra_penalty(total: int, strikes: int, total_after: int, strikes_after: int, each: int) -> int:
-    """The part of a day's penalty that missed duties do not explain, in parts of 10,000.
+def serious_penalty(total: dict, strikes: dict, first: int, last: int, each: int) -> tuple:
+    """(day, extra) for the whole promise, extra in parts of 10,000. extra 0: missed duties explain every penalty.
 
-    Clarke books a penalty of the same size for every missed duty. It can book the penalty for a duty missed in the
-    first seconds of a day on the day before. That shows as a shortfall on the later day.
+    Clarke books a penalty of the same size for every missed duty. It can book the penalty for a duty missed in the first
+    minutes of a day on the day before. So nothing is judged day by day: all penalties of the promise are added up, and the
+    ordinary penalty for every duty missed from the first day to the day after the last day is taken off. A penalty that
+    moves to the day before can then never look like a serious one.
     """
-    shortfall = max(0, each * strikes_after - total_after)
-    return max(0, total - each * strikes - shortfall)
+    extra = sum(total[d] for d in range(first, last + 1)) - each * sum(strikes[d] for d in range(first, last + 2))
+    if extra <= 0:
+        return 0, 0
+    # Which day? From the day after the last day backwards: a day's own penalties cover what the day after was short of, then
+    # its own missed duties. The day with the largest rest is the one; the earliest of equals. One rest is always above 0 here.
+    rest, short = {}, 0
+    for d in range(last + 1, first - 1, -1):
+        left = total[d] - each * strikes[d] - short
+        rest[d], short = max(0, left), max(0, -left)
+    return max(range(first, last + 1), key=lambda d: (rest[d], -d)), extra
 
 
 def read_penalties(chain: Chain, validator: str, first: int, last: int, starts: dict) -> dict:
-    """Days with a penalty that is more than their missed duties explain. starts: first block of every day from first to last + 3."""
+    """The one serious penalty of a promise, if there is one. starts: first block of every day from first to last + 3."""
     days = list(range(first, last + 2))
     size = [(SLASH, F_PERCENTAGES, [], 4)]
     calls = [(STAKING, F_EPOCH, [], 1)] + [(SLASH, F_PENALTY, [validator, d], 1) for d in days] + [(IDLENESS, F_STRIKES, [validator, d], 1) for d in days]
@@ -383,17 +393,11 @@ def read_penalties(chain: Chain, validator: str, first: int, last: int, starts: 
         raise Problem("S_ANSWER")
     if each != after:
         raise Problem("S_RULES")
-    total, strikes = dict(zip(days, got)), dict(zip(days, got[len(days):]))
-    out = []
-    for d in days[:-1]:
-        extra = extra_penalty(total[d], strikes[d], total[d + 1], strikes[d + 1], each)
-        if extra > 0:
-            out.append({"day": d, "extra": extra})
-    if out:
-        held = chain.ask([view_of(holder_calls(validator), starts[x["day"]]) for x in out])
-        shares = outside_shares(chain, validator, [(h, x["day"], starts[x["day"]]) for x, h in zip(out, held)])
-        out = [{**x, **y} for x, y in zip(out, shares)]
-    return {"serious": out}
+    day, extra = serious_penalty(dict(zip(days, got)), dict(zip(days, got[len(days):])), first, last, each)
+    if extra <= 0:
+        return {"serious": []}
+    held = chain.ask([view_of(holder_calls(validator), starts[day])])[0]
+    return {"serious": [{"day": day, "extra": extra, **outside_shares(chain, validator, [(held, day, starts[day])])[0]}]}
 
 
 def read_opening(chain: Chain, validator: str) -> dict:
@@ -504,9 +508,11 @@ RULES = {
     "order": "The results are tried in this order: excused day, suspended today, suspended from the day before, missed, served, absent.",
     "money": "MISSED costs the agreed part once the free missed days are used up, in the order of the days. SUSPENDED and ABSENT "
              "each cost the agreed part. EXCUSED and SERVED cost nothing. Every part is a percentage of the whole deposit, never more than what is left.",
-    "penalties": "When the third day after the last day has begun, the contract compares the chain's total penalty for each day with the ordinary penalty for "
-                 "the missed duties of that day. Clarke can book the penalty for a duty missed in the first seconds of a day on the day before, so what the "
-                 "next day falls short is taken off first. If the total is still higher, that day also costs the agreed part for a serious penalty, even on an excused day.",
+    "penalties": "When the third day after the last day has begun, the contract adds up the chain's penalties for all days of the promise and takes off "
+                 "the ordinary penalty for every duty missed from the first day to the day after the last day. The day after counts because Clarke can book the "
+                 "penalty for a duty missed in the first minutes of a day on the day before. If anything is left, the promise had a serious penalty. That costs "
+                 "its agreed part once per promise. It goes to the stakers of one day, even if that day was excused: going back from the day after the last day, "
+                 "each day's penalties cover its own missed duties and what the day after was short of, and the day with the largest rest is taken (the earliest, if equal). A serious penalty can go unseen when it is no larger than what those missed duties take off too much.",
     "stakers": "A bad day's part is split by the shares each outside staker held when that day began, rounded down. The validator's own stake, and "
                "what its operator and owner of that day staked with it, do not count. If nobody was staked, the part stays in the deposit. The contract cannot know whether another staker belongs to the validator.",
     "unclaimed": "What no staker has collected goes back to the validator only if it asks, after the waiting time in settings().",
@@ -766,7 +772,7 @@ class ValidatorUptimePromise(gl.Contract):
 
     @gl.public.write
     def check_penalties(self, promise_number: int) -> dict:
-        """The last step: looks for penalties that are more than missed duties, then gives back what is left."""
+        """The last step: looks for a penalty that missed duties do not explain, then gives back what is left."""
         p = self._promise(promise_number)
         self._running(p)
         if p["next_day"] <= p["last_day"]:
