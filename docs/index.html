@@ -6,7 +6,7 @@
   <title>Validator Uptime Promise</title>
   <meta name="description" content="A validator locks a deposit behind its promise to stay online. The chain's own records decide, day by day, whether its stakers are paid. Built by Brilliant Nodes on GenLayer." />
   <link rel="icon" href="./logo-96.png" />
-  <script type="module" crossorigin src="./assets/index-C-4ITlnh.js"></script>
+  <script type="module" crossorigin src="./assets/index-Cxu8p20o.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Wbsvfe5x.css">
 </head>
 <body>
@@ -36,7 +36,7 @@
         <li><b>Each day is read once.</b> When a day and the day after it are over, anyone can ask for the reading. GenLayer's validators each read the records of Clarke, GenLayer's test network, and a majority must get exactly the same result.</li>
         <li><b>Rules give the day a result.</b> The table below is the whole list.</li>
         <li><b>Stakers are paid.</b> The part for a bad day is split among the people who had coins with the validator when that day began. The validator's own operator and owner accounts do not count.</li>
-        <li><b>The rest goes back.</b> After the last day, and a last look for a heavier penalty, the validator gets what is left.</li>
+        <li><b>The rest goes back.</b> When the last day is settled, the validator gets what is left.</li>
       </ol>
       <div class="scroll"><table id="results-table"><tr><th>What the chain shows for the day</th><th>Result</th><th>Cost</th></tr></table></div>
       <p class="note"><b>What it does not say:</b> the records show that a duty was missed. They do not show why, or for how many minutes. A short outage can go unseen on a quiet day. A good record does not mean that a validator is safe or honest.</p>
@@ -76,7 +76,6 @@
             <div><label for="p-free">Free missed days (0 to 5)</label><input id="p-free" inputmode="numeric" maxlength="1" value="1" /></div>
             <div><label for="p-missed">Missed day costs, %</label><input id="p-missed" inputmode="numeric" maxlength="3" value="5" /></div>
             <div><label for="p-suspended">Suspended or absent day costs, %</label><input id="p-suspended" inputmode="numeric" maxlength="3" value="10" /></div>
-            <div><label for="p-penalty">Serious penalty costs, %</label><input id="p-penalty" inputmode="numeric" maxlength="3" value="50" /></div>
           </div>
           <button id="btn-open" type="button" class="primary">Lock the deposit and promise</button>
         </div>

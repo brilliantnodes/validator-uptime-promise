@@ -72,7 +72,7 @@ class Desk:
         self.vm.value = 0
         return r
 
-    def open(self, first=None, days=3, deposit=100, free=1, parts=(5, 10, 50), v=None, who=None):
+    def open(self, first=None, days=3, deposit=100, free=1, parts=(5, 10), v=None, who=None):
         who = who or self.op
         self.fund(who, deposit)
         return self.as_(who).open_promise(v or self.v, deposit * GEN, first or self.chain.today + 1, days, free, *parts)

@@ -180,10 +180,10 @@ async function networkDay(who, address, day) {
 function promiseIn() {
   const v = validatorIn(); if (!v) return null;
   const out = [];
-  for (const q of [["p-first", 3, 999999, "First day"], ["p-days", 2, 30, "Number of days"], ["p-deposit", 1, 100000, "Deposit"], ["p-free", 0, 5, "Free missed days"], ["p-missed", 1, 100, "Missed day"], ["p-suspended", 1, 100, "Suspended day"], ["p-penalty", 1, 100, "Serious penalty"]]) { const n = wholeIn(...q); if (n === null) return null; out.push(n); }
-  const [first, days, deposit, free, missed, suspended, penalty] = out;
-  if (suspended < missed || penalty < suspended) { formError("A suspended day costs at least as much as a missed day, and a serious penalty at least as much as a suspended day."); return null; }
-  return { deposit: BigInt(deposit) * G, args: [v, BigInt(deposit) * G, first, days, free, missed, suspended, penalty] };
+  for (const q of [["p-first", 3, 999999, "First day"], ["p-days", 2, 30, "Number of days"], ["p-deposit", 1, 100000, "Deposit"], ["p-free", 0, 5, "Free missed days"], ["p-missed", 1, 100, "Missed day"], ["p-suspended", 1, 100, "Suspended day"]]) { const n = wholeIn(...q); if (n === null) return null; out.push(n); }
+  const [first, days, deposit, free, missed, suspended] = out;
+  if (suspended < missed) { formError("A suspended day costs at least as much as a missed day."); return null; }
+  return { deposit: BigInt(deposit) * G, args: [v, BigInt(deposit) * G, first, days, free, missed, suspended] };
 }
 async function openPromise(who, address) {
   formError(""); const p = promiseIn(); if (!p) return;
@@ -216,15 +216,14 @@ function dayCard(r, note) {
 }
 const CAUSE = { NETWORK_PROVIDER: "network provider", SERVER: "server", SOFTWARE: "software", PLANNED_WORK: "planned work", OTHER: "other" };
 const STATE = { RUNNING: ["unclear", "RUNNING"], CLOSED: ["yes", "FINISHED"], UNFINISHED: ["grey", "ENDED WITHOUT ALL READINGS"], TAKEN_BACK: ["grey", "CLOSED"] };
-const STEP = { read_network_day: "Reading the network's day", read_validator_day: "Reading the validator's day", settle: "Applying the days that were read", check_penalties: "Looking for a heavier penalty, then giving back the rest" };
+const STEP = { read_network_day: "Reading the network's day", read_validator_day: "Reading the validator's day", settle: "Applying the days that were read" };
 function promiseCard(p, address, live = true) {
   const c = el("div", "check"), h = el("div", "check-head"); h.append(el("strong", null, `Promise ${p.promise}`), pill(STATE[p.state])); c.append(h);
   if (address === C.REHEARSAL) c.append(el("p", "small", "Rehearsal copy: this validator did not make this promise. The records are real."));
   c.append(facts([["Validator", el("code", null, p.validator)], ["Days", `${p.first_day} to ${p.last_day}`], ["Deposit", `${gen(p.deposit)} test GEN`],
-    ["Agreed", `${p.free_missed} missed ${p.free_missed === 1 ? "day is" : "days are"} free, then ${p.missed_percent}% for a missed day, ${p.suspended_percent}% for a suspended or absent day, ${p.penalty_percent}% for a serious penalty`],
+    ["Agreed", `${p.free_missed} missed ${p.free_missed === 1 ? "day is" : "days are"} free, then ${p.missed_percent}% for a missed day and ${p.suspended_percent}% for a suspended or absent day`],
     ["For the stakers", `${gen(p.to_stakers)} test GEN`], [p.state === "RUNNING" ? "Still locked" : "Given back", `${gen(p.state === "RUNNING" ? p.left : p.given_back)} test GEN`]]));
   if (p.days.length) c.append(table([["Day", "Result", "For the stakers"], ...p.days.map((d) => [String(d.day), pill(RESULT[d.result]), d.nobody_staked ? "Nobody had coins with it, so nothing" : d.to_stakers === "0" ? "Nothing" : `${gen(d.to_stakers)} test GEN (${d.percent}%)`])]));
-  for (const x of p.serious || []) c.append(el("p", "review", `Serious penalty on day ${x.day}: ${gen(x.to_stakers)} test GEN for the stakers.`));
   for (const d of p.days) for (const n of d.notes) c.append(el("p", "small", `The validator's own note on day ${d.day} (its own data, not checked): ${n.start} to ${n.end} UTC, cause: ${CAUSE[n.cause] || n.cause}.`));
   for (const pot of p.pots) c.append(el("p", "small", `Day ${pot.day}: ${gen(pot.paid)} of ${gen(pot.amount)} test GEN collected so far.`));
   if (!live) return c;

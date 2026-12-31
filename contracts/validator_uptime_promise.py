@@ -12,8 +12,8 @@ deposit for every bad day. Code decides every result. No AI model is asked, and 
 - open_promise: the operator or the owner of a Clarke validator locks a deposit for 2 to 30 coming network days.
 - read_network_day: reads when a finished day began and ended, and how many validators missed duties on it.
 - read_validator_day: reads one validator's finished day and gives it one of five results.
-- settle: walks through the days that were read, in order, and sets the agreed part aside for each bad day.
-- check_penalties: after the last day, looks once for a penalty that missed duties do not explain, and closes the promise.
+- settle: walks through the days that were read, in order, and sets the agreed part aside for each bad day. After the last
+  day the rest goes back to the validator.
 - collect: gives one staker its share of one bad day. Anyone may call it; the money goes to the staker only.
 - give_notice, explain, take_back: leave early, add the validator's own words to a bad day, get back what is left over.
 
@@ -28,7 +28,6 @@ import json
 RPC = "https://rpc.testnet-chain.genlayer.com"  # the public address of the chain that Clarke runs on
 STAKING = "0x711d111510af2bb35c3929b709677a1e9f8ffce2"
 IDLENESS = "0x86e53f1775bdc173468d4fa2d87154dbbb0889f2"
-SLASH = "0x06aa1ca3cffdf648a4f4fa8a32db0304e9d98f03"
 
 # the first four bytes of a function's fingerprint, and the full fingerprint of an event (tests check them)
 F_EPOCH = "900cf0cf"  # epoch()
@@ -38,8 +37,6 @@ F_OWNER = "8da5cb5b"  # owner()
 F_STRIKES_MAX = "85b835b2"  # strikesMax()
 F_BAN_PERIOD = "3cd58c76"  # banPeriod()
 F_STRIKES = "d8a4f66f"  # strikesPerEpoch(address,uint256)
-F_PENALTY = "b81aa850"  # slashPerValidator(address,uint256)
-F_PERCENTAGES = "ce920748"  # slashPercentages()
 F_VALIDATOR = "b83f5b39"  # validatorView(address)
 F_ACTIVE = "2d2f135d"  # selectableValidators()
 F_SHARES = "0a7292f5"  # sharesOf(address,address)
@@ -346,58 +343,19 @@ def read_validator(chain: Chain, validator: str, day: int, net: dict, before: di
     """net and before are the network records of this day and of the day before."""
     calls = [(STAKING, F_EPOCH, [], 1), (IDLENESS, F_STRIKES_MAX, [], 1), (IDLENESS, F_BAN_PERIOD, [], 1),
              (IDLENESS, F_STRIKES, [validator, day], 1), (IDLENESS, F_STRIKES, [validator, day - 1], 1)]
-    known, first = [(STAKING, F_EPOCH, [], 1), (STAKING, F_IS_VALIDATOR, [validator], 1)], net["start_block"]
+    known, first = [(STAKING, F_EPOCH, [], 1), (STAKING, F_IS_VALIDATOR, [validator], 1), (IDLENESS, F_STRIKES_MAX, [], 1), (IDLENESS, F_BAN_PERIOD, [], 1)], net["start_block"]
     a, b, c, d = chain.ask([view_of(calls, net["ready_block"]), view_of(known, first), active_at(first), view_of(holder_calls(validator), first)])
-    then, is_validator = (x[0] for x in unpacked(b, known))
+    then, is_validator, most_then, ban_then = (x[0] for x in unpacked(b, known))
     now, most, ban, s, sb = (x[0] for x in unpacked(a, calls))
     if now != day + 2 or then != day:
         raise Problem("S_ANSWER")
     if is_validator != 1:  # Clarke keeps saying 1 for a validator that has left
         raise Problem("S_NO_VALIDATOR")
-    if most != STRIKES_MAX or ban != BAN_PERIOD:
+    if (most, ban) != (STRIKES_MAX, BAN_PERIOD) or (most_then, ban_then) != (STRIKES_MAX, BAN_PERIOD):
         raise Problem("S_RULES")
     result = day_result(s, sb, net["excused"], before["excused"], validator in active_list(c))
     held = outside_shares(chain, validator, [(d, day, first)])[0] if result in ("MISSED", "SUSPENDED", "ABSENT") else {"shares": 0, "own": []}
     return {"result": result, "strikes": s, "strikes_before": sb, **held}
-
-
-def serious_penalty(total: dict, strikes: dict, first: int, last: int, each: int) -> tuple:
-    """(day, extra) for the whole promise, extra in parts of 10,000. extra 0: missed duties explain every penalty.
-
-    Clarke books a penalty of the same size for every missed duty. It can book the penalty for a duty missed in the first
-    minutes of a day on the day before. So nothing is judged day by day: all penalties of the promise are added up, and the
-    ordinary penalty for every duty missed from the first day to the day after the last day is taken off. A penalty that
-    moves to the day before can then never look like a serious one.
-    """
-    extra = sum(total[d] for d in range(first, last + 1)) - each * sum(strikes[d] for d in range(first, last + 2))
-    if extra <= 0:
-        return 0, 0
-    # Which day? From the day after the last day backwards: a day's own penalties cover what the day after was short of, then
-    # its own missed duties. The day with the largest rest is the one; the earliest of equals. One rest is always above 0 here.
-    rest, short = {}, 0
-    for d in range(last + 1, first - 1, -1):
-        left = total[d] - each * strikes[d] - short
-        rest[d], short = max(0, left), max(0, -left)
-    return max(range(first, last + 1), key=lambda d: (rest[d], -d)), extra
-
-
-def read_penalties(chain: Chain, validator: str, first: int, last: int, starts: dict) -> dict:
-    """The one serious penalty of a promise, if there is one. starts: first block of every day from first to last + 3."""
-    days = list(range(first, last + 2))
-    size = [(SLASH, F_PERCENTAGES, [], 4)]
-    calls = [(STAKING, F_EPOCH, [], 1)] + [(SLASH, F_PENALTY, [validator, d], 1) for d in days] + [(IDLENESS, F_STRIKES, [validator, d], 1) for d in days]
-    a, b, c = chain.ask([view_of(calls, starts[last + 3]), view_of(size, starts[first]), view_of(size, starts[last + 3])])
-    now, *got = (x[0] for x in unpacked(a, calls))
-    each, after = unpacked(b, size)[0][0], unpacked(c, size)[0][0]
-    if now != last + 3:
-        raise Problem("S_ANSWER")
-    if each != after:
-        raise Problem("S_RULES")
-    day, extra = serious_penalty(dict(zip(days, got)), dict(zip(days, got[len(days):])), first, last, each)
-    if extra <= 0:
-        return {"serious": []}
-    held = chain.ask([view_of(holder_calls(validator), starts[day])])[0]
-    return {"serious": [{"day": day, "extra": extra, **outside_shares(chain, validator, [(held, day, starts[day])])[0]}]}
 
 
 def read_opening(chain: Chain, validator: str) -> dict:
@@ -508,11 +466,8 @@ RULES = {
     "order": "The results are tried in this order: excused day, suspended today, suspended from the day before, missed, served, absent.",
     "money": "MISSED costs the agreed part once the free missed days are used up, in the order of the days. SUSPENDED and ABSENT "
              "each cost the agreed part. EXCUSED and SERVED cost nothing. Every part is a percentage of the whole deposit, never more than what is left.",
-    "penalties": "When the third day after the last day has begun, the contract adds up the chain's penalties for all days of the promise and takes off "
-                 "the ordinary penalty for every duty missed from the first day to the day after the last day. The day after counts because Clarke can book the "
-                 "penalty for a duty missed in the first minutes of a day on the day before. If anything is left, the promise had a serious penalty. That costs "
-                 "its agreed part once per promise. It goes to the stakers of one day, even if that day was excused: going back from the day after the last day, "
-                 "each day's penalties cover its own missed duties and what the day after was short of, and the day with the largest rest is taken (the earliest, if equal). A serious penalty can go unseen when it is no larger than what those missed duties take off too much.",
+    "end": "When the last day is settled, what is left goes back to the validator at once.",
+    "not_covered": "Only the five results cost anything. Clarke's appeal tribunal can also punish a validator for other reasons. This contract does not look at that.",
     "stakers": "A bad day's part is split by the shares each outside staker held when that day began, rounded down. The validator's own stake, and "
                "what its operator and owner of that day staked with it, do not count. If nobody was staked, the part stays in the deposit. The contract cannot know whether another staker belongs to the validator.",
     "unclaimed": "What no staker has collected goes back to the validator only if it asks, after the waiting time in settings().",
@@ -571,8 +526,8 @@ class ValidatorUptimePromise(gl.Contract):
     promises: DynArray[str]
     promise_index: TreeMap[str, u256]  # "validator" -> how many promises; "validator #n" -> the n-th promise
     promise_days: TreeMap[str, str]  # "promise day" -> result and money of that day
-    pots: TreeMap[str, str]  # "promise day kind" -> money set aside for the stakers of that day
-    collected: TreeMap[str, bool]  # "promise day kind staker"
+    pots: TreeMap[str, str]  # "promise day" -> money set aside for the stakers of that day
+    collected: TreeMap[str, bool]  # "promise day staker"
     notes: TreeMap[str, str]  # "promise day" -> the validator's own notes
     credits: TreeMap[str, u256]  # address -> money it can withdraw
 
@@ -631,14 +586,14 @@ class ValidatorUptimePromise(gl.Contract):
         index[key + " #" + str(n)] = u256(value)
         index[key] = u256(n + 1)
 
-    def _set_aside(self, p: dict, day: int, kind: str, percent: int, shares: int, own: list) -> int:
+    def _set_aside(self, p: dict, day: int, percent: int, shares: int, own: list) -> int:
         """Moves a bad day's part out of the deposit into a pot for the stakers of that day."""
         amount = part(int(p["deposit"]), percent, int(p["left"])) if shares > 0 else 0
         if amount > 0:
             p["left"] = str(int(p["left"]) - amount)
             p["to_stakers"] = str(int(p["to_stakers"]) + amount)
-            p["pots"].append([day, kind])
-            self.pots[f"{p['promise']} {day} {kind}"] = json.dumps({"amount": str(amount), "paid": "0", "shares": str(shares), "own": own})
+            p["pots"].append(day)
+            self.pots[f"{p['promise']} {day}"] = json.dumps({"amount": str(amount), "paid": "0", "shares": str(shares), "own": own})
         return amount
 
     # ---- money in and out
@@ -706,7 +661,7 @@ class ValidatorUptimePromise(gl.Contract):
 
     @gl.public.write
     def open_promise(self, validator: str, deposit: int, first_day: int, number_of_days: int, free_missed_days: int,
-                     missed_percent: int, suspended_percent: int, penalty_percent: int) -> dict:
+                     missed_percent: int, suspended_percent: int) -> dict:
         """Locks a deposit from the caller's balance here behind a promise for the days from first_day on."""
         v = self._address(validator, "a validator")
         if not whole(deposit, MIN_DEPOSIT, 10 ** 30):
@@ -715,9 +670,8 @@ class ValidatorUptimePromise(gl.Contract):
             raise gl.vm.UserError(f"C_DAYS: a promise is for {MIN_DAYS} to {MAX_DAYS} days")
         if not whole(free_missed_days, 0, MAX_FREE):
             raise gl.vm.UserError(f"C_FREE: free missed days are 0 to {MAX_FREE}")
-        if not (whole(missed_percent, 1, 100) and whole(suspended_percent, missed_percent, 100) and whole(penalty_percent, suspended_percent, 100)):
-            raise gl.vm.UserError("C_PERCENT: write whole percentages from 1 to 100; a suspended day costs at least as much as a missed "
-                                  "day, and a serious penalty at least as much as a suspended day")
+        if not (whole(missed_percent, 1, 100) and whole(suspended_percent, missed_percent, 100)):
+            raise gl.vm.UserError("C_PERCENT: write whole percentages from 1 to 100; a suspended day costs at least as much as a missed day")
         low = int(self.first_known) + 1
         if not whole(first_day, low, 10 ** 9):
             raise gl.vm.UserError(f"C_DAY: the first day is {low} or later")
@@ -738,7 +692,7 @@ class ValidatorUptimePromise(gl.Contract):
         p = {"promise": len(self.promises) + 1, "validator": v, "by": me, "checked": me in (r["operator"], r["owner"]), "made_on_day": r["day"],
              "made_at": iso(now), "deposit": str(deposit), "left": str(deposit), "to_stakers": "0", "first_day": first_day,
              "last_day": first_day + number_of_days - 1, "next_day": first_day, "free_missed": free_missed_days, "missed_days": 0,
-             "missed_percent": missed_percent, "suspended_percent": suspended_percent, "penalty_percent": penalty_percent,
+             "missed_percent": missed_percent, "suspended_percent": suspended_percent,
              "state": "RUNNING", "touched": now, "pots": [], "notice": False}
         self.promises.append(json.dumps(p, sort_keys=True))
         self._add(self.promise_index, v, p["promise"])
@@ -746,7 +700,7 @@ class ValidatorUptimePromise(gl.Contract):
 
     @gl.public.write
     def settle(self, promise_number: int) -> dict:
-        """Applies the days that were read, in order, up to the first one that was not."""
+        """Applies the days that were read, in order, up to the first one that was not. After the last day the rest goes back."""
         p = self._promise(promise_number)
         self._running(p)
         done = []
@@ -758,37 +712,20 @@ class ValidatorUptimePromise(gl.Contract):
             r = json.loads(x)
             percent, p["missed_days"] = charge_for(r["result"], p)
             shares = int(r["shares"])
-            amount = self._set_aside(p, d, "DAY", percent, shares, r["own"]) if percent else 0
+            amount = self._set_aside(p, d, percent, shares, r["own"]) if percent else 0
             row = {"day": d, "result": r["result"], "percent": percent, "to_stakers": str(amount), "nobody_staked": percent > 0 and shares == 0}
             self.promise_days[f"{promise_number} {d}"] = json.dumps(row, sort_keys=True)
             done.append(row)
             p["next_day"] = d + 1
         if not done:
-            raise gl.vm.UserError(f"C_READ_FIRST: day {p['next_day']} of this validator has not been read yet" if p["next_day"] <= p["last_day"]
-                                  else "C_ALL_DONE: every day is settled; call check_penalties next")
+            raise gl.vm.UserError(f"C_READ_FIRST: day {p['next_day']} of this validator has not been read yet")
         p["touched"] = self._now()
+        if p["next_day"] > p["last_day"]:
+            self._credit(p["by"], int(p["left"]))
+            p.update({"state": "CLOSED", "given_back": p["left"], "left": "0"})
         self._save(p)
-        return {"promise": promise_number, "settled": done, "left": p["left"], "next_day": p["next_day"], "last_day": p["last_day"]}
-
-    @gl.public.write
-    def check_penalties(self, promise_number: int) -> dict:
-        """The last step: looks for a penalty that missed duties do not explain, then gives back what is left."""
-        p = self._promise(promise_number)
-        self._running(p)
-        if p["next_day"] <= p["last_day"]:
-            raise gl.vm.UserError(f"C_READ_FIRST: day {p['next_day']} is not settled yet")
-        first, last = p["first_day"], p["last_day"]
-        self._network(last + 1)
-        blocks = {d: json.loads(self.starts[str(d)])[0] for d in range(first, last + 4)}
-        found = agreed(read_penalties, p["validator"], first, last, blocks)["serious"]
-        rows = []
-        for f in found:
-            amount = self._set_aside(p, f["day"], "PENALTY", p["penalty_percent"], f["shares"], f["own"])
-            rows.append({"day": f["day"], "extra": f["extra"], "to_stakers": str(amount), "nobody_staked": f["shares"] == 0})
-        self._credit(p["by"], int(p["left"]))
-        p.update({"state": "CLOSED", "given_back": p["left"], "left": "0", "serious": rows, "touched": self._now()})
-        self._save(p)
-        return p
+        return {"promise": promise_number, "settled": done, "state": p["state"], "left": p["left"], "given_back": p.get("given_back", "0"),
+                "next_day": p["next_day"], "last_day": p["last_day"]}
 
     @gl.public.write
     def collect(self, promise_number: int, day: int, staker: str) -> dict:
@@ -797,28 +734,24 @@ class ValidatorUptimePromise(gl.Contract):
         who = self._address(staker, "a staker")
         if p["state"] == "TAKEN_BACK":
             raise gl.vm.UserError("C_TOO_LATE: the waiting time is over and the validator took the rest back")
-        kinds = [k for d, k in p["pots"] if type(day) is int and d == day and not self.collected.get(f"{promise_number} {d} {k} {who}", False)]
-        if not kinds:
+        key = f"{promise_number} {day}"
+        if type(day) is not int or day not in p["pots"] or self.collected.get(key + " " + who, False):
             raise gl.vm.UserError("C_NOTHING: no money is set aside for that day, or this staker has collected it")
-        if who in json.loads(self.pots[f"{promise_number} {day} {kinds[0]}"])["own"]:
+        pot = json.loads(self.pots[key])
+        if who in pot["own"]:
             raise gl.vm.UserError("C_OWN: that day this address was the validator's own operator or owner; its stake does not count")
         block = json.loads(self.starts[str(day)])[0]
         mine = agreed(read_share, p["validator"], who, day, block)["shares"]
         if mine <= 0:
             raise gl.vm.UserError("C_NOT_STAKED: this address was not staked with the validator when that day began")
-        total = 0
-        for k in kinds:
-            key = f"{promise_number} {day} {k}"
-            pot = json.loads(self.pots[key])
-            amount = int(pot["amount"]) * mine // int(pot["shares"])
-            if int(pot["paid"]) + amount > int(pot["amount"]):
-                raise gl.vm.UserError("S_CONFLICT: " + PROBLEMS["S_CONFLICT"])
-            pot["paid"] = str(int(pot["paid"]) + amount)
-            self.pots[key] = json.dumps(pot)
-            self.collected[key + " " + who] = True
-            total += amount
-        self._credit(who, total)
-        return {"promise": promise_number, "day": day, "staker": who, "collected": str(total)}
+        amount = int(pot["amount"]) * mine // int(pot["shares"])
+        if int(pot["paid"]) + amount > int(pot["amount"]):
+            raise gl.vm.UserError("S_CONFLICT: " + PROBLEMS["S_CONFLICT"])
+        pot["paid"] = str(int(pot["paid"]) + amount)
+        self.pots[key] = json.dumps(pot)
+        self.collected[key + " " + who] = True
+        self._credit(who, amount)
+        return {"promise": promise_number, "day": day, "staker": who, "collected": str(amount)}
 
     @gl.public.write
     def give_notice(self, promise_number: int) -> dict:
@@ -840,7 +773,7 @@ class ValidatorUptimePromise(gl.Contract):
         p = self._promise(promise_number)
         self._mine(p)
         x = self.promise_days.get(f"{promise_number} {day}", "") if type(day) is int else ""
-        if not x or (json.loads(x)["result"] == "SERVED" and [day, "PENALTY"] not in p["pots"]):
+        if not x or json.loads(x)["result"] == "SERVED":
             raise gl.vm.UserError("C_NO_BAD_DAY: notes are only for a settled day of this promise that was not served")
         a, b, now = minute_of(start), minute_of(end), self._now()
         if a < 0 or b < a or b > now:
@@ -871,8 +804,8 @@ class ValidatorUptimePromise(gl.Contract):
             if now - p["touched"] < int(self.wait_unclaimed):
                 raise gl.vm.UserError("C_WAIT: stakers can still collect; the waiting time is not over yet")
             amount = 0
-            for d, k in p["pots"]:
-                pot = json.loads(self.pots[f"{promise_number} {d} {k}"])
+            for d in p["pots"]:
+                pot = json.loads(self.pots[f"{promise_number} {d}"])
                 amount += int(pot["amount"]) - int(pot["paid"])
             p.update({"state": "TAKEN_BACK", "unclaimed": str(amount), "touched": now})
         else:
@@ -892,7 +825,7 @@ class ValidatorUptimePromise(gl.Contract):
             row = json.loads(self.promise_days[f"{promise_number} {d}"])
             row["notes"] = json.loads(self.notes.get(f"{promise_number} {d}", "[]"))
             p["days"].append(row)
-        p["pots"] = [{"day": d, "kind": k, **json.loads(self.pots[f"{promise_number} {d} {k}"])} for d, k in p["pots"]]
+        p["pots"] = [{"day": d, **json.loads(self.pots[f"{promise_number} {d}"])} for d in p["pots"]]
         return p
 
     def _page(self, start, count) -> None:
@@ -944,14 +877,12 @@ class ValidatorUptimePromise(gl.Contract):
         p = self._promise(promise_number)
         if p["state"] != "RUNNING":
             return {"call": "", "args": []}
-        d, last = p["next_day"], p["last_day"]
-        for n in ([d - 1, d] if d <= last else [last + 1]):
+        d = p["next_day"]
+        for n in (d - 1, d):
             if not self.networks.get(str(n), ""):
                 while not self.starts.get(str(n), ""):
                     n -= 1  # the start of this day is not known yet: read the last known day first
                 return {"call": "read_network_day", "args": [n]}
-        if d > last:
-            return {"call": "check_penalties", "args": [promise_number]}
         if not self.days.get(p["validator"] + " " + str(d), ""):
             return {"call": "read_validator_day", "args": [p["validator"], d]}
         return {"call": "settle", "args": [promise_number]}

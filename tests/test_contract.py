@@ -2,39 +2,31 @@
 import random
 
 from .common import *  # noqa
+from .fakechain import SLASH
 
 
 def finish(desk, first, last):
-    desk.chain.today = last + 4
+    desk.chain.today = last + 2  # the day after the last day has just finished
     desk.read(*range(first, last + 1))
     s = desk.c.settle(1)
-    desk.c.read_network_day(last + 1)
-    return s, desk.c.check_penalties(1)
+    p = desk.c.get_promise(1)
+    assert (s["state"], s["given_back"], s["left"]) == (p["state"], p["given_back"], p["left"]) == ("CLOSED", p["given_back"], "0")
+    return s, p
 
 
-def test_two_moved_penalties_cost_only_the_missed_duties(desk):
-    """The payment that was wrong in the third attack."""
+def test_penalties_of_the_chain_change_nothing(desk):
+    """The two payments that were wrong in the third and fourth attack: only the five results cost anything."""
     c = desk.chain
     c.stake(desk.v, addr(desk.s1), 30)
     desk.open(free=0)  # days 31 to 33
     c.strike(desk.v, 32, 1, at=3, penalty_day=31)
     c.strike(desk.v, 33, 1, at=3, penalty_day=32)
+    c.each = {32: 200}
+    c.extra = [(c.block[31] + 5, desk.v, 31, 500)]
     s, p = finish(desk, 31, 33)
-    assert [x["result"] for x in s["settled"]] == ["SERVED", "MISSED", "MISSED"]
-    assert p["serious"] == [] and p["to_stakers"] == str(2 * desk_part(p)) and int(p["given_back"]) == int(p["deposit"]) - 2 * desk_part(p)
-
-
-def desk_part(p):
-    return int(p["deposit"]) * p["missed_percent"] // 100
-
-
-def test_two_serious_penalties_cost_the_part_once(desk):
-    c = desk.chain
-    c.stake(desk.v, addr(desk.s1), 30)
-    desk.open(free=0)
-    c.extra = [(c.block[31] + 5, desk.v, 31, 500), (c.block[33] + 5, desk.v, 33, 1000)]
-    _, p = finish(desk, 31, 33)
-    assert p["serious"] == [{"day": 33, "extra": 1500, "to_stakers": str(int(p["deposit"]) * p["penalty_percent"] // 100), "nobody_staked": False}]
+    assert [(x["result"], x["to_stakers"]) for x in s["settled"]] == [("SERVED", "0"), ("MISSED", str(5 * GEN)), ("MISSED", str(5 * GEN))]
+    assert (p["state"], p["to_stakers"], p["given_back"], p["left"]) == ("CLOSED", str(10 * GEN), str(90 * GEN), "0") and desk.balance(desk.op) == 90 * GEN
+    assert SLASH[2:] not in json.dumps(c.log)  # the contract never asks about penalties
 
 
 def test_from_promise_to_payment(desk):
@@ -44,26 +36,24 @@ def test_from_promise_to_payment(desk):
     p = desk.open(free=1)
     assert (p["first_day"], p["last_day"], p["checked"], p["state"], desk.balance(desk.op)) == (31, 33, True, "RUNNING", 0)
     c.strike(desk.v, 32, 3)
-    c.extra = [(c.block[31] + 5, desk.v, 31, 500)]
     s, p = finish(desk, 31, 33)
     assert [(x["result"], x["to_stakers"]) for x in s["settled"]] == [("SERVED", "0"), ("SUSPENDED", str(10 * GEN)), ("SUSPENDED", str(10 * GEN))]
-    assert p["serious"] == [{"day": 31, "extra": 500, "to_stakers": str(50 * GEN), "nobody_staked": False}]
-    assert p["state"] == "CLOSED" and p["given_back"] == str(30 * GEN) and desk.balance(desk.op) == 30 * GEN
+    assert p["state"] == "CLOSED" and p["given_back"] == str(80 * GEN) and desk.balance(desk.op) == 80 * GEN
     desk.as_(desk.eve)
     assert desk.c.collect(1, 32, addr(desk.s1))["collected"] == str(75 * GEN // 10) and desk.vm.run_validator() is True
     refused(lambda: desk.c.collect(1, 32, addr(desk.s1)), "C_NOTHING")
     refused(lambda: desk.c.collect(1, 32, addr(desk.eve)), "C_NOT_STAKED")
-    for d in (34, 30, "32", True):
+    for d in (34, 31, 30, "32", True):
         refused(lambda: desk.c.collect(1, d, addr(desk.s1)), "C_NOTHING")
-    assert desk.c.collect(1, 31, addr(desk.s1).upper().replace("0X", "0x"))["collected"] == str(375 * GEN // 10)
+    assert desk.c.collect(1, 33, addr(desk.s1).upper().replace("0X", "0x"))["collected"] == str(75 * GEN // 10)
     refused(lambda: desk.c.withdraw(), "C_NOTHING")
     desk.as_(desk.s1).withdraw()
     refused(lambda: desk.c.withdraw(), "C_NOTHING")
-    assert desk.sent == [(addr(desk.s1), 45 * GEN)]
-    for fn in (lambda: desk.c.settle(1), lambda: desk.c.check_penalties(1), lambda: desk.as_(desk.op).give_notice(1)):
+    assert desk.sent == [(addr(desk.s1), 15 * GEN)]
+    for fn in (lambda: desk.c.settle(1), lambda: desk.as_(desk.op).give_notice(1)):
         refused(fn, "C_ENDED")
     x = desk.c.get_promise(1)
-    assert [d["result"] for d in x["days"]] == ["SERVED", "SUSPENDED", "SUSPENDED"] and len(x["pots"]) == 3
+    assert [d["result"] for d in x["days"]] == ["SERVED", "SUSPENDED", "SUSPENDED"] and [p["day"] for p in x["pots"]] == [32, 33]
 
 
 def test_every_reading_needs_agreement(desk):
@@ -98,7 +88,7 @@ def test_nothing_is_stored_when_the_chain_is_silent(desk):
     desk.chain.busy = 10 ** 6
     refused(lambda: desk.c.read_network_day(30), "S_BUSY")
     desk.fund(desk.op, 5)
-    refused(lambda: desk.c.open_promise(desk.v, 5 * GEN, 41, 3, 0, 1, 1, 1), "S_BUSY")
+    refused(lambda: desk.c.open_promise(desk.v, 5 * GEN, 41, 3, 0, 1, 1), "S_BUSY")
     desk.chain.busy = 0
     assert desk.balance(desk.op) == 5 * GEN and desk.c.recent_promises(0, 10)["total"] == 0
     refused(lambda: desk.c.get_network_day(30), "C_READ_FIRST")
@@ -117,13 +107,13 @@ def test_nothing_is_stored_when_the_chain_is_silent(desk):
 
 def test_who_may_promise_and_what(desk):
     desk.fund(desk.eve, 100)
-    refused(lambda: desk.c.open_promise(desk.v, 100 * GEN, 31, 3, 0, 1, 1, 1), "C_NOT_YOURS")
-    refused(lambda: desk.c.open_promise("0x" + "12" * 20, 100 * GEN, 31, 3, 0, 1, 1, 1), "C_VALIDATOR")
+    refused(lambda: desk.c.open_promise(desk.v, 100 * GEN, 31, 3, 0, 1, 1), "C_NOT_YOURS")
+    refused(lambda: desk.c.open_promise("0x" + "12" * 20, 100 * GEN, 31, 3, 0, 1, 1), "C_VALIDATOR")
     desk.fund(desk.op, 100)
-    good = [desk.v, 100 * GEN, 31, 3, 0, 5, 10, 50]
+    good = [desk.v, 100 * GEN, 31, 3, 0, 5, 10]
     for i, values, code in ((0, ("x", None), "C_ADDRESS"), (1, (0, GEN - 1, True, "5"), "C_DEPOSIT"), (1, (101 * GEN,), "C_BALANCE"),
                             (2, (30, 29, 38, 11), "C_DAY"), (2, (10, True, "31", -1), "C_DAY"), (3, (1, 31, True, "3"), "C_DAYS"), (4, (-1, 6, True, "0"), "C_FREE"),
-                            (5, (0, 11, 101, True), "C_PERCENT"), (6, (4, 51, 101), "C_PERCENT"), (7, (9, 101, 0), "C_PERCENT")):
+                            (5, (0, 11, 101, True), "C_PERCENT"), (6, (4, 101, 0, True), "C_PERCENT")):
         for v in values:
             refused(lambda: desk.c.open_promise(*good[:i], v, *good[i + 1:]), code)
     assert desk.balance(desk.op) == 100 * GEN
@@ -131,7 +121,7 @@ def test_who_may_promise_and_what(desk):
     assert p["first_day"] == 37 and desk.balance(desk.op) == 0
     # the owner may promise too, and a deposit can come from what an earlier promise gave back
     desk.chain.people[desk.w] = ("0x" + "98" * 20, addr(desk.eve))
-    assert desk.as_(desk.eve).open_promise(desk.w, 60 * GEN, 31, 2, 0, 1, 2, 3)["promise"] == 2
+    assert desk.as_(desk.eve).open_promise(desk.w, 60 * GEN, 31, 2, 0, 1, 2)["promise"] == 2
     assert desk.balance(desk.eve) == 40 * GEN
 
 
@@ -147,16 +137,11 @@ def test_days_are_settled_in_order(desk):
     refused(lambda: desk.c.settle(1), "C_READ_FIRST")  # day 33 alone would use the free day on the wrong day
     desk.read(31)
     assert [x["day"] for x in desk.c.settle(1)["settled"]] == [31]
-    refused(lambda: desk.c.check_penalties(1), "C_READ_FIRST")
+    assert desk.c.get_promise(1)["state"] == "RUNNING" and desk.balance(desk.op) == 0
     desk.read(32)
     assert [(x["day"], x["percent"]) for x in desk.c.settle(1)["settled"]] == [(32, 5), (33, 5)]
-    refused(lambda: desk.c.settle(1), "C_ALL_DONE")
-    refused(lambda: desk.c.check_penalties(1), "C_READ_FIRST")  # network day 34 is needed
-    c.today = 35
-    refused(lambda: desk.c.read_network_day(34), "S_NOT_YET")
-    c.today = 36
-    desk.c.read_network_day(34)
-    assert desk.c.check_penalties(1)["given_back"] == str(90 * GEN)
+    refused(lambda: desk.c.settle(1), "C_ENDED")
+    assert desk.c.get_promise(1)["given_back"] == str(90 * GEN) == str(desk.balance(desk.op))
     for n in (0, 2, True, "1", None):
         refused(lambda: desk.c.settle(n), "C_NUMBER")
 
@@ -189,7 +174,7 @@ def test_a_deposit_runs_out(desk):
     c.stake(desk.v, addr(desk.s1), 3)
     for d in (31, 33, 35):
         c.strike(desk.v, d, 3)
-    desk.open(days=6, parts=(1, 40, 90), deposit=10)
+    desk.open(days=6, parts=(1, 40), deposit=10)
     s, p = finish(desk, 31, 36)
     assert [int(x["to_stakers"]) // GEN for x in s["settled"]] == [4, 4, 2, 0, 0, 0] and p["given_back"] == "0" and desk.balance(desk.op) == 0
 
@@ -267,9 +252,9 @@ def test_the_rehearsal_copy(old, direct_deploy=None):
     s = old.c.settings()
     assert s["rehearsal"] is True and s["wait_unread_seconds"] == 3600
     old.fund(old.eve, 100)
-    p = old.c.open_promise(old.v, 100 * GEN, 12, 10, 0, 5, 10, 50)  # past days, somebody else's validator
+    p = old.c.open_promise(old.v, 100 * GEN, 12, 10, 0, 5, 10)  # past days, somebody else's validator
     assert (p["checked"], p["first_day"], p["last_day"]) == (False, 12, 21)
-    refused(lambda: old.c.open_promise(old.v, GEN, 10, 10, 0, 5, 10, 50), "C_DAY")
+    refused(lambda: old.c.open_promise(old.v, GEN, 10, 10, 0, 5, 10), "C_DAY")
 
 
 def test_lists(desk):
@@ -297,7 +282,7 @@ def test_no_coin_is_lost_or_made(desk, seed):
     for who in people[: r.randrange(0, 8)]:
         c.stake(desk.v, who, r.randrange(1, 10 ** 21), r.choice((0, 0, 31, 33)))
     days = r.randrange(2, 12)
-    parts = sorted(r.randrange(1, 101) for _ in range(3))
+    parts = sorted(r.randrange(1, 101) for _ in range(2))
     desk.open(days=days, deposit=r.randrange(1, 90), free=r.randrange(0, 3), parts=parts)
     put = int(desk.c.get_promise(1)["deposit"])
     for d in range(30, 31 + days):
@@ -353,7 +338,7 @@ def test_next_step_leads_every_promise_to_its_end(old, first):
     assert old.c.get_validator_day(old.v, first + 1)["strikes"] == 3
     refused(lambda: old.c.get_validator_day(old.v, first + 9), "C_READ_FIRST")
     refused(lambda: old.c.next_step(2), "C_NUMBER")
-    assert said.count("read_validator_day") == 3 and said[-1] == "check_penalties"
+    assert said.count("read_validator_day") == 3 and said[-1] == "settle"
 
 
 def test_the_validator_is_not_paid_from_its_own_deposit(desk):
@@ -382,5 +367,5 @@ def test_a_rehearsal_starts_at_most_seven_days_ahead_too(old):
     old.fund(old.eve, 100)
     old.as_(old.eve)
     for first in (today + 8, 10 ** 9):
-        refused(lambda: old.c.open_promise(old.v, 5 * GEN, first, 3, 0, 1, 1, 1), "C_DAY")
-    assert old.c.open_promise(old.v, 5 * GEN, today + 7, 3, 0, 1, 1, 1)["first_day"] == today + 7
+        refused(lambda: old.c.open_promise(old.v, 5 * GEN, first, 3, 0, 1, 1), "C_DAY")
+    assert old.c.open_promise(old.v, 5 * GEN, today + 7, 3, 0, 1, 1)["first_day"] == today + 7

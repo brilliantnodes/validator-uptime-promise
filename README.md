@@ -58,16 +58,8 @@ day has finished too. The results are tried in this order:
 - Every part is a whole percentage of the whole deposit, and never more than what is left of it.
 - A part is split by the shares each outside staker held after the first block of the bad day, rounded down. The validator's own
   stake does not count, and neither does what its operator or owner of that day staked with it. If nobody was staked, the part stays in the deposit.
-- **A serious penalty** is a penalty that missed duties do not explain. The contract looks for it once, at the end, over the whole promise:
-  it adds up the chain's penalties for all days of the promise, and takes off the ordinary penalty (now 1%) for every duty missed
-  from the first day to the day after the last day. If anything is left, the promise had a serious penalty.
-- The day after the last day counts because Clarke can book the penalty for a duty missed in the first minutes of a day on the day
-  before. Because everything is added up, such a move can never look like a serious penalty.
-- A serious penalty costs its own agreed part **once per promise**, on top of the parts of the days. It goes to the stakers of
-  one day, even when that day was excused. To find the day, the contract goes back from the day after the last day: each day's penalties
-  first cover its own missed duties and what the day after was short of. The day with the largest rest is taken (the earliest, if two are equal).
-- The last look uses the records as the chain shows them after the first block of the third day after the last day.
-- What is left goes back to the validator after that last look.
+- Only these results cost anything. Clarke's appeal tribunal can also punish a validator for other reasons. This contract does not look at that.
+- When the last day is settled, what is left goes back to the validator at once.
 
 ## The calls
 
@@ -75,11 +67,10 @@ day has finished too. The results are tried in this order:
 |---|---|---|
 | `fund()` with test GEN | Anyone | Adds to the caller's own balance in the contract |
 | `withdraw()` | Anyone | Sends the caller its whole balance |
-| `open_promise(validator, deposit, first_day, number_of_days, free_missed_days, missed_percent, suspended_percent, penalty_percent)` | Operator or owner | Locks the deposit from the caller's balance. 2 to 30 days, 0 to 5 free missed days, starts at most 7 days ahead |
+| `open_promise(validator, deposit, first_day, number_of_days, free_missed_days, missed_percent, suspended_percent)` | Operator or owner | Locks the deposit from the caller's balance. 2 to 30 days, 0 to 5 free missed days, starts at most 7 days ahead |
 | `read_network_day(day)` | Anyone | Stores when a day began and ended, and how many validators were active and missed duties. A day that was read before is not read again: the call gives back the stored record |
 | `read_validator_day(validator, day)` | Anyone | Stores one validator's result for one day, in the same way. The network's records of that day and of the day before must be read first |
-| `settle(promise)` | Anyone | Applies the days that were read, in order |
-| `check_penalties(promise)` | Anyone | The last look, then gives back the rest |
+| `settle(promise)` | Anyone | Applies the days that were read, in order. After the last day it gives back the rest |
 | `collect(promise, day, staker)` | Anyone | Credits one staker its share of one bad day |
 | `give_notice(promise)` | Who made it | Ends the promise early: the seventh day after today becomes the last day |
 | `explain(promise, day, start, end, cause)` | Who made it | Adds a note to a bad day: two times and a cause from a list. It is the validator's own data and changes nothing else |
@@ -91,28 +82,29 @@ Reads: `next_step` (the call that moves a promise forward), `get_promise`, `rece
 Send test GEN only with `fund()`. Any other call that carries money fails; in our tests Studio gave the money back within
 about two minutes.
 
-A promise is refused unless the deposit is at least 1 GEN, every percentage is from 1 to 100, a suspended day costs at least
-as much as a missed day, and a serious penalty at least as much as a suspended day. The first day is at most 7 days ahead.
+A promise is refused unless the deposit is at least 1 GEN, every percentage is from 1 to 100, and a suspended day costs at least
+as much as a missed day. The first day is at most 7 days ahead.
 
 ## How it reads
 
 The contract asks `https://rpc.testnet-chain.genlayer.com`, the public address of the chain. It puts many questions in one web
-request, because the address limits quick requests. A validator's day or the last look at a whole promise is usually one
-request; it takes more when stakers have to be paid. A network day takes a few. A question that is turned away as
+request, because the address limits quick requests. A validator's day is usually one
+request, and two when stakers have to be paid. A network day takes a few. A question that is turned away as
 too quick is asked again after a pause that gets longer, 12 times in all at most.
 
 The questions and contract addresses are built by code. Every answer is checked: right size, right day, and for the list
 of day starts also right contract, right event and right blocks.
 
-- **Missed duties, penalties, shares and the list of active validators** come straight from the chain's own contracts, as they stood
+- **Missed duties, shares and the list of active validators** come straight from the chain's own contracts, as they stood
   after a fixed past block. A question that failed on the chain comes back marked as failed, so it can never look like a zero.
 - **The start of a day** comes from the chain's list of day starts. If the day or one of the two days after it is missing from
   the answer, nothing is stored.
 
 If the chain is busy, silent or answers in another form, nothing is stored and the call can be sent again.
 
-If Clarke changes its rule of three missed duties, or the size of the ordinary penalty during a promise, the contract stops judging
-instead of guessing.
+For every validator day the contract also asks for Clarke's rule: three missed duties, and suspended for that day and the next. It asks
+twice, as the chain stood at the start of the day and at the start of the day two days later. If either answer is different, nothing is
+stored. A change that is taken back between these two moments is not seen.
 
 ## Limits
 
@@ -122,12 +114,6 @@ instead of guessing.
 - Everything comes from one public address of the chain. While it is down, nothing is decided. If it gave
   every GenLayer validator the same wrong number, the contract could not know.
 - If nobody sends the readings, nothing is decided. After 60 days without a settled day the validator can take back what is still locked. Anyone can send the readings.
-- A serious penalty can go unseen. This happens when it is no larger than the ordinary penalties that are taken off but were not booked inside
-  the promise: for duties missed on the day after the last day, or in the first minutes of the first day. Then the validator keeps that part.
-- Two serious penalties in one promise cost the agreed part once.
-- If a duty missed in the first minutes of a day and a serious penalty come close together, the part for the serious penalty can go to the
-  stakers of a neighbouring day. The amount is the same.
-- No serious penalty has happened on Clarke so far. That path is tested only with made-up records.
 - Few validators on Clarke have outside stakers so far.
 - Test GEN only. Not reviewed by an outside security firm.
 

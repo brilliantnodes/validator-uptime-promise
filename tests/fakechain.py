@@ -36,6 +36,7 @@ class FakeChain:
         self.strikes, self.idle, self.extra = [], [], []
         self.shares = {}  # (validator, staker) -> [(from day, shares)]
         self.rule = (3, 2)
+        self.rules = {}  # day -> another rule on that day only
         self.each = {}  # day -> size of an ordinary penalty, else 100
         self.log, self.break_with, self.dead, self.busy = [], None, set(), 0
         self.busy_questions = self.requests = 0
@@ -79,9 +80,9 @@ class FakeChain:
         if to == STAKING and name == "sharesOf(address,address)":
             return w(self.shares_at(ad(1), ad(0), b))
         if to == IDLENESS and name == "strikesMax()":
-            return w(self.rule[0])
+            return w(self.rules.get(self.day_at(b), self.rule)[0])
         if to == IDLENESS and name == "banPeriod()":
-            return w(self.rule[1])
+            return w(self.rules.get(self.day_at(b), self.rule)[1])
         if to == IDLENESS and name == "strikesPerEpoch(address,uint256)":
             return w(sum(1 for x, v in self.strikes if v == ad(0) and x <= b and self.day_at(x) == int(a[1], 16)))
         if to == SLASH and name == "slashPerValidator(address,uint256)":
