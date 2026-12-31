@@ -104,7 +104,8 @@ def test_a_failed_question_is_never_a_zero():
         problem(lambda: judge(c, V, 20), "S_ANSWER")
     # an address without a program answers "worked" and says nothing
     k = E.Chain(c.post)
-    problem(lambda: k.many([("0x" + "12" * 20, E.F_EPOCH, [], 1)]), "S_ANSWER")
+    none = [("0x" + "12" * 20, E.F_EPOCH, [], 1)]
+    problem(lambda: E.unpacked(k.ask([E.view_of(none)])[0], none), "S_ANSWER")
 
 
 def test_busy_and_broken_answers():
@@ -116,8 +117,13 @@ def test_busy_and_broken_answers():
     problem(lambda: judge(c, V, 20), "S_BUSY")
     c.busy = 0
     ok = judge(c, V, 20)
+    for n in range(1, 12):  # single questions turned away inside a request are asked again, and nothing gets mixed up
+        c.busy_questions = n
+        assert judge(c, V, 20) == ok
+    c.busy_questions = 0
     good = c.post
-    for bad in ((500, "x"), (200, "<html>"), (200, "[]"), (200, "{}"), (200, '{"result": null}'), (429, "")):
+    for bad in ((500, "x"), (200, "<html>"), (200, "[]"), (200, "{}"), (200, '{"result": null}'), (429, ""),
+                (200, '[{"id": 0, "result": "0x"}, {"id": 0, "result": "0x"}]'), (200, '[{"id": 7, "result": "0x"}]'), (200, "[1]")):
         c.post = lambda body, bad=bad: bad
         problem(lambda: judge(c, V, 20), "S_BUSY")
     c.post = good
@@ -155,7 +161,7 @@ def test_the_block_must_belong_to_the_day():
     k = E.Chain(c.post)
     n, b = net(k, c, 20), net(k, c, 19)
     problem(lambda: E.read_validator(k, V, 20, {**n, "ready_block": c.block[23]}, b), "S_ANSWER")
-    problem(lambda: E.staker_shares(k, V, 20, c.block[21]), "S_ANSWER")
+    problem(lambda: E.staker_shares(k.ask([E.view_of(E.shares_calls(V), c.block[21])])[0], V, 20), "S_ANSWER")
 
 
 def test_penalties():
@@ -183,6 +189,25 @@ def test_long_promises_ask_in_steps():
         c.strike(V, d, 2)
     assert E.read_penalties(E.Chain(c.post), V, 12, 41, c.block)["serious"] == []
     assert sum(q["method"] == "eth_getLogs" for q in c.log) == 4
+
+
+def test_each_reading_is_one_or_two_requests():
+    c = FakeChain()
+    c.today = 30
+    k = E.Chain(c.post)
+    n, b = net(k, c, 20), net(k, c, 19)
+
+    def cost(fn):
+        at = c.requests
+        fn()
+        return c.requests - at
+
+    starts = {d: c.block[d] for d in c.block}
+    assert cost(lambda: E.read_validator(k, V, 20, n, b)) == 1
+    assert cost(lambda: E.read_penalties(k, V, 12, 20, starts)) == 1
+    assert cost(lambda: E.read_opening(k, V)) == 1
+    assert cost(lambda: E.read_share(k, V, c.everyone[1], 20, c.block[20])) == 1
+    assert cost(lambda: net(k, c, 20)) <= 3
 
 
 def test_money_and_dates():

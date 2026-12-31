@@ -39,6 +39,7 @@ class FakeChain:
         self.shares = {}  # (validator, staker) -> [(from day, shares)]
         self.rule = (3, 2)
         self.log, self.break_with, self.dead, self.busy = [], None, set(), 0
+        self.busy_questions = self.requests = 0
 
     # ---- writing the record book
     def strike(self, v, day, n=1, at=500, penalty_day=None):
@@ -148,11 +149,25 @@ class FakeChain:
         return out
 
     def post(self, body):
-        q = json.loads(body)
-        self.log.append(q)
+        """One web request with a list of questions; the answers come back in another order, as the standard allows."""
+        self.requests += 1
         if self.busy > 0:
             self.busy -= 1
-            return 200, json.dumps({"jsonrpc": "2.0", "id": 1, "error": {"code": -32017, "message": "Rate Limit Exceeded. Please get an api key"}})
+            return 200, json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32017, "message": "Rate Limit Exceeded. Please get an api key"}})
+        out = []
+        for q in json.loads(body):
+            if self.busy_questions > 0:  # only this question is turned away
+                self.busy_questions -= 1
+                out.append({"jsonrpc": "2.0", "id": q["id"], "error": {"code": -32017, "message": "Rate Limit Exceeded. Please get an api key"}})
+                continue
+            a = self.answer(q)
+            if isinstance(a, tuple):
+                return a
+            out.append({"jsonrpc": "2.0", "id": q["id"], **a})
+        return 200, json.dumps(out[::-1])
+
+    def answer(self, q):
+        self.log.append(q)
         try:
             if q["method"] == "eth_getLogs":
                 r = self.rows(q["params"][0])
@@ -163,6 +178,6 @@ class FakeChain:
                     raise Refuse()
                 r = "0x" + (self.view(c["to"], c["data"][2:], b) if "to" in c else self.run(c["data"][2:], b))
         except Refuse:
-            return 200, json.dumps({"jsonrpc": "2.0", "id": 1, "error": {"code": -32000, "message": "invalid block range params"}})
+            return {"error": {"code": -32000, "message": "invalid block range params"}}
         r = self.break_with(q, r) if self.break_with else r
-        return r if isinstance(r, tuple) else (200, json.dumps({"jsonrpc": "2.0", "id": 1, "result": r}))
+        return r if isinstance(r, tuple) else {"result": r}

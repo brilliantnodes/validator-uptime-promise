@@ -191,35 +191,52 @@ class Chain:
     def __init__(self, post):
         self.post = post
 
-    def raw(self, method: str, params: list) -> dict:
-        body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
+    def batch(self, asks: list) -> list:
+        """Sends all questions, [(method, params)], in ONE web request: the address counts requests, not questions.
+
+        Each answer is {"result": ...} or {"refused": True}. A question that was turned away as too quick is asked again.
+        """
+        out = [None] * len(asks)
         for _ in range(TRIES):
+            left = [i for i in range(len(asks)) if out[i] is None]
+            body = json.dumps([{"jsonrpc": "2.0", "id": i, "method": asks[i][0], "params": asks[i][1]} for i in left])
             try:
                 status, text = self.post(body)
-                a = json.loads(text) if status == 200 else None
+                got = json.loads(text) if status == 200 else None
             except Exception:
-                a = None
-            if type(a) is not dict:
-                continue
-            if a.get("result") is not None and "error" not in a:
-                return {"result": a["result"]}
-            e = a.get("error")
-            if type(e) is dict and "limit" not in str(e.get("message", "")).lower():
-                return {"refused": True}
+                got = None
+            if type(got) is not list or sorted(str(a.get("id")) if type(a) is dict else "" for a in got) != sorted(str(i) for i in left):
+                continue  # not one answer to each question
+            for a in got:
+                e = a.get("error")
+                if a.get("result") is not None and "error" not in a:
+                    out[int(a["id"])] = {"result": a["result"]}
+                elif type(e) is dict and "limit" not in str(e.get("message", "")).lower():
+                    out[int(a["id"])] = {"refused": True}
+            if None not in out:
+                return out
         raise Problem("S_BUSY")
 
-    def ask(self, method: str, params: list):
-        a = self.raw(method, params)
-        if "result" not in a:
+    def ask(self, asks: list) -> list:
+        """The results of all questions, or a Problem."""
+        out = self.batch(asks)
+        if any("result" not in a for a in out):
             raise Problem("S_ANSWER")
-        return a["result"]
+        return [a["result"] for a in out]
 
-    def many(self, calls: list, block="latest") -> list:
-        return unpacked(self.ask("eth_call", [{"data": packed(calls)}, hex(block) if type(block) is int else block]), calls)
 
-    def events(self, contract: str, topics: list, first: int, last: int) -> list:
-        q = {"address": contract, "topics": topics, "fromBlock": hex(first), "toBlock": hex(last)}
-        return rows_of(self.ask("eth_getLogs", [q]), contract, topics[0], first, last)
+def view_of(calls: list, block="latest") -> tuple:
+    """The question for many calls to contracts, as they stood after a block. Read the answer with unpacked()."""
+    return "eth_call", [{"data": packed(calls)}, hex(block) if type(block) is int else block]
+
+
+def active_at(block: int) -> tuple:
+    return "eth_call", [{"to": STAKING, "data": "0x" + F_ACTIVE}, hex(block)]
+
+
+def events_of(contract: str, topics: list, first: int, last: int) -> tuple:
+    """The question for an event list. Read the answer with rows_of()."""
+    return "eth_getLogs", [{"address": contract, "topics": topics, "fromBlock": hex(first), "toBlock": hex(last)}]
 
 
 # ---- the readings. Every validator runs these itself; they return only finished facts.
@@ -228,10 +245,10 @@ class Chain:
 def read_starts(chain: Chain, near_block: int, day: int) -> dict:
     """The first block and the time of this day and of the next two. near_block is a known block at or before the day."""
     q = {"address": STAKING, "topics": [E_DAY], "fromBlock": hex(near_block), "toBlock": hex(near_block + SCAN)}
-    a, live = chain.raw("eth_getLogs", [q]), False
+    a, live = chain.batch([("eth_getLogs", [q])])[0], False
     if "result" not in a:  # the chain refuses a range that ends after its newest block
         q["toBlock"], live = "latest", True
-        a = {"result": chain.ask("eth_getLogs", [q])}
+        a = {"result": chain.ask([("eth_getLogs", [q])])[0]}
     found = {}
     for r in rows_of(a["result"], STAKING, E_DAY, near_block, 1 << 62):
         if len(r["data"]) != 1 or r["topics"] or r["data"][0] in found:
@@ -254,9 +271,9 @@ def excused(struck: int, active: int) -> bool:
 def read_network(chain: Chain, near_block: int, day: int) -> dict:
     starts = read_starts(chain, near_block, day)
     first, end = starts[str(day)][0], starts[str(day + 1)][0]
-    active = active_list(chain.ask("eth_call", [{"to": STAKING, "data": "0x" + F_ACTIVE}, hex(first)]))
-    struck, missed = set(), 0
-    for r in chain.events(IDLENESS, [E_STRIKE], first, end - 1):
+    a, b = chain.ask([active_at(first), events_of(IDLENESS, [E_STRIKE], first, end - 1)])
+    active, struck, missed = active_list(a), set(), 0
+    for r in rows_of(b, IDLENESS, E_STRIKE, first, end - 1):
         if len(r["topics"]) != 1 or len(r["data"]) != 2:
             raise Problem("S_ANSWER")
         struck.add(address_of(r["data"][0]))
@@ -280,9 +297,13 @@ def day_result(strikes: int, strikes_before: int, excused_day: bool, excused_bef
     return "NO_DUTY" if active else "ABSENT"
 
 
-def staker_shares(chain: Chain, validator: str, day: int, block: int) -> int:
+def shares_calls(validator: str) -> list:
+    return [(STAKING, F_EPOCH, [], 1), (STAKING, F_VALIDATOR, [validator], 9)]
+
+
+def staker_shares(answer, validator: str, day: int) -> int:
     """How many shares all outside stakers of a validator held when a day began."""
-    now, view = chain.many([(STAKING, F_EPOCH, [], 1), (STAKING, F_VALIDATOR, [validator], 9)], block)
+    now, view = unpacked(answer, shares_calls(validator))
     if now[0] != day:
         raise Problem("S_ANSWER")
     return view[5]
@@ -292,21 +313,22 @@ def read_validator(chain: Chain, validator: str, day: int, net: dict, before: di
     """net and before are the network records of this day and of the day before."""
     calls = [(STAKING, F_EPOCH, [], 1), (IDLENESS, F_STRIKES_MAX, [], 1), (IDLENESS, F_BAN_PERIOD, [], 1),
              (IDLENESS, F_STRIKES, [validator, day], 1), (IDLENESS, F_STRIKES, [validator, day - 1], 1)]
-    now, most, ban, s, sb = (x[0] for x in chain.many(calls, net["ready_block"]))
+    first, last = net["start_block"], net["end_block"] - 1
+    a, b, c, d = chain.ask([view_of(calls, net["ready_block"]), events_of(CONSENSUS, [E_VOTE, None, "0x" + word(validator)], first, last),
+                            active_at(first), view_of(shares_calls(validator), first)])
+    now, most, ban, s, sb = (x[0] for x in unpacked(a, calls))
     if now != day + 2:
         raise Problem("S_ANSWER")
     if most != STRIKES_MAX or ban != BAN_PERIOD:
         raise Problem("S_RULES")
     votes = 0
-    for r in chain.events(CONSENSUS, [E_VOTE, None, "0x" + word(validator)], net["start_block"], net["end_block"] - 1):
+    for r in rows_of(b, CONSENSUS, E_VOTE, first, last):
         if len(r["topics"]) != 2 or address_of(r["topics"][1]) != validator:
             raise Problem("S_ANSWER")
         votes += 1
-    active = True
-    if votes == 0 and s == 0:
-        active = validator in active_list(chain.ask("eth_call", [{"to": STAKING, "data": "0x" + F_ACTIVE}, hex(net["start_block"])]))
-    result = day_result(s, sb, net["excused"], before["excused"], votes, active)
-    shares = staker_shares(chain, validator, day, net["start_block"]) if result in ("MISSED", "SUSPENDED", "ABSENT") else 0
+    result = day_result(s, sb, net["excused"], before["excused"], votes, validator in active_list(c))
+    held = staker_shares(d, validator, day)
+    shares = held if result in ("MISSED", "SUSPENDED", "ABSENT") else 0
     return {"result": result, "strikes": s, "strikes_before": sb, "votes": votes, "shares": shares}
 
 
@@ -314,13 +336,14 @@ def read_penalties(chain: Chain, validator: str, first: int, last: int, starts: 
     """Days with a penalty that is more than its missed duties. starts: first block of every day from first to last + 3."""
     days = list(range(first, last + 1))
     calls = [(STAKING, F_EPOCH, [], 1)] + [(SLASH, F_PENALTY, [validator, d], 1) for d in days]
-    got = [x[0] for x in chain.many(calls, starts[last + 3])]
+    spans = [(starts[a], starts[min(a + PENALTY_CHUNK, last + 3)] - 1) for a in range(first, last + 3, PENALTY_CHUNK)]
+    answers = chain.ask([view_of(calls, starts[last + 3])] + [events_of(SLASH, [E_IDLE, "0x" + word(validator)], a, b) for a, b in spans])
+    got = [x[0] for x in unpacked(answers[0], calls)]
     if got[0] != last + 3:
         raise Problem("S_ANSWER")
     listed = {d: 0 for d in days}
-    for a in range(first, last + 3, PENALTY_CHUNK):
-        b = min(a + PENALTY_CHUNK, last + 3)
-        for r in chain.events(SLASH, [E_IDLE, "0x" + word(validator)], starts[a], starts[b] - 1):
+    for (a, b), answer in zip(spans, answers[1:]):
+        for r in rows_of(answer, SLASH, E_IDLE, a, b):
             if len(r["topics"]) != 1 or address_of(r["topics"][0]) != validator or len(r["data"]) != 4:
                 raise Problem("S_ANSWER")
             if r["data"][1] in listed:  # data: transaction, day, parts of 10,000, stage
@@ -330,19 +353,33 @@ def read_penalties(chain: Chain, validator: str, first: int, last: int, starts: 
         if total < listed[d]:
             raise Problem("S_CONFLICT")
         if total > listed[d]:
-            out.append({"day": d, "extra": total - listed[d], "shares": staker_shares(chain, validator, d, starts[d])})
+            out.append({"day": d, "extra": total - listed[d]})
+    if out:
+        held = chain.ask([view_of(shares_calls(validator), starts[x["day"]]) for x in out])
+        out = [{**x, "shares": staker_shares(h, validator, x["day"])} for x, h in zip(out, held)]
     return {"serious": out}
 
 
 def read_opening(chain: Chain, validator: str) -> dict:
     calls = [(STAKING, F_EPOCH, [], 1), (STAKING, F_IS_VALIDATOR, [validator], 1), (IDLENESS, F_STRIKES_MAX, [], 1), (IDLENESS, F_BAN_PERIOD, [], 1)]
-    day, known, most, ban = (x[0] for x in chain.many(calls))
+    mine = [(validator, F_OPERATOR, [], 1), (validator, F_OWNER, [], 1)]
+    a, b = chain.ask([view_of(calls), view_of(mine)])
+    day, known, most, ban = (x[0] for x in unpacked(a, calls))
     if most != STRIKES_MAX or ban != BAN_PERIOD:
         raise Problem("S_RULES")
     if known != 1:
         return {"day": day, "known": False, "operator": "", "owner": ""}
-    operator, owner = (address_of(x[0]) for x in chain.many([(validator, F_OPERATOR, [], 1), (validator, F_OWNER, [], 1)]))
+    operator, owner = (address_of(x[0]) for x in unpacked(b, mine))
     return {"day": day, "known": True, "operator": operator, "owner": owner}
+
+
+def read_share(chain: Chain, validator: str, staker: str, day: int, block: int) -> dict:
+    """How many shares one staker held when a day began."""
+    calls = [(STAKING, F_EPOCH, [], 1), (STAKING, F_SHARES, [staker, validator], 1)]
+    now, held = (x[0] for x in unpacked(chain.ask([view_of(calls, block)])[0], calls))
+    if now != day:
+        raise Problem("S_ANSWER")
+    return {"shares": held}
 
 
 # ---- money, in the smallest unit of test GEN
@@ -722,7 +759,7 @@ class ValidatorUptimePromise(gl.Contract):
         if not kinds:
             raise gl.vm.UserError("C_NOTHING: no money is set aside for that day, or this staker has collected it")
         block = json.loads(self.starts[str(day)])[0]
-        mine = agreed(lambda chain: {"shares": chain.many([(STAKING, F_SHARES, [who, p["validator"]], 1)], block)[0][0]})["shares"]
+        mine = agreed(read_share, p["validator"], who, day, block)["shares"]
         if mine <= 0:
             raise gl.vm.UserError("C_NOT_STAKED: this address was not staked with the validator when that day began")
         total = 0
