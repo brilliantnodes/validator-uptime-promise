@@ -1,6 +1,6 @@
 """Live helper: puts the two copies on GenLayer Studio and sends single calls. Test GEN only.
 
-  python tools/live.py deploy            both copies (addresses go to live.json)
+  python tools/live.py deploy [real|rehearsal]   both copies, or one (addresses go to live.json)
   python tools/live.py call real|rehearsal ROLE FUNCTION 'JSON list of values' [GEN]
 """
 import json
@@ -40,11 +40,11 @@ if __name__ == "__main__":
     if sys.argv[1] == "deploy":
         role("maker")
         b = book()
-        for name, args in START.items():
+        for name, args in ((n, START[n]) for n in sys.argv[2:] or START):
             tx, address, r = S.deploy("maker", CODE, args)
             print(name, address, tx, r["status"], r["execution"], r["result"] if r["execution"] != "SUCCESS" else "")
             b[name] = address
-        BOOK.write_text(json.dumps(b, indent=1))
+            BOOK.write_text(json.dumps(b, indent=1))
     else:
         copy, who, fn, args = sys.argv[2:6]
         print(json.dumps(call(copy, who, fn, json.loads(args), float(sys.argv[6]) if len(sys.argv) > 6 else 0), indent=1))

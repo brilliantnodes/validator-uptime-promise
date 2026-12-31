@@ -308,3 +308,25 @@ def test_no_coin_is_lost_or_made(desk, seed):
     desk.vm.warp("2028-01-01T00:00:00Z")
     desk.as_(desk.op).take_back(1)
     assert inside() == put
+
+
+@pytest.mark.parametrize("first", [12, 20, 27])
+def test_next_step_leads_every_promise_to_its_end(old, first):
+    """Whoever follows next_step() reaches the end, also when earlier days were never read."""
+    c = old.chain
+    c.today = 40
+    c.strike(old.v, first + 1, 3)
+    old.open(first=first, days=3)
+    said = []
+    for _ in range(60):
+        n = old.c.next_step(1)
+        if not n["call"]:
+            break
+        said.append(n["call"])
+        getattr(old.as_(old.eve), n["call"])(*n["args"])
+    p = old.c.get_promise(1)
+    assert p["state"] == "CLOSED" and len(p["days"]) == 3 and p["days"][1]["result"] == "SUSPENDED"
+    assert old.c.get_validator_day(old.v, first + 1)["strikes"] == 3
+    refused(lambda: old.c.get_validator_day(old.v, first + 9), "C_READ_FIRST")
+    refused(lambda: old.c.next_step(2), "C_NUMBER")
+    assert said.count("read_validator_day") == 3 and said[-1] == "check_penalties"

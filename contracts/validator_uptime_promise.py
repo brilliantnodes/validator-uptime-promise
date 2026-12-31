@@ -887,6 +887,32 @@ class ValidatorUptimePromise(gl.Contract):
         return self._network(day)
 
     @gl.public.view
+    def get_validator_day(self, validator: str, day: int) -> dict:
+        v = self._address(validator, "a validator")
+        x = self.days.get(v + " " + str(day), "") if type(day) is int else ""
+        if not x:
+            raise gl.vm.UserError("C_READ_FIRST: this day of this validator has not been read yet")
+        return json.loads(x)
+
+    @gl.public.view
+    def next_step(self, promise_number: int) -> dict:
+        """The call that moves a promise forward. Anyone can send it."""
+        p = self._promise(promise_number)
+        if p["state"] != "RUNNING":
+            return {"call": "", "args": []}
+        d, last = p["next_day"], p["last_day"]
+        for n in ([d - 1, d] if d <= last else [last + 1]):
+            if not self.networks.get(str(n), ""):
+                while not self.starts.get(str(n), ""):
+                    n -= 1  # the start of this day is not known yet: read the last known day first
+                return {"call": "read_network_day", "args": [n]}
+        if d > last:
+            return {"call": "check_penalties", "args": [promise_number]}
+        if not self.days.get(p["validator"] + " " + str(d), ""):
+            return {"call": "read_validator_day", "args": [p["validator"], d]}
+        return {"call": "settle", "args": [promise_number]}
+
+    @gl.public.view
     def balance_of(self, account: str) -> dict:
         return {"balance": str(int(self.credits.get(self._address(account, "an account"), u256(0))))}
 
