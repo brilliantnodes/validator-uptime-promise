@@ -161,7 +161,7 @@ def test_the_block_must_belong_to_the_day():
     k = E.Chain(c.post)
     n, b = net(k, c, 20), net(k, c, 19)
     problem(lambda: E.read_validator(k, V, 20, {**n, "ready_block": c.block[23]}, b), "S_ANSWER")
-    problem(lambda: E.staker_shares(k.ask([E.view_of(E.shares_calls(V), c.block[21])])[0], V, 20), "S_ANSWER")
+    problem(lambda: E.outside_shares(k, k.ask([E.view_of(E.holder_calls(V), c.block[21])])[0], V, 20, c.block[21]), "S_ANSWER")
 
 
 def test_penalties():
@@ -175,8 +175,9 @@ def test_penalties():
     c.strike(V, 17, 1, at=3, penalty_day=16)
     assert look(15, 17) == [] and look(12, 14) == []
     c.extra = [(c.block[16] + 9, V, 16, 500), (c.block[18] + 9, V, 17, 100), (c.block[21], V, 17, 100), (c.block[15], c.everyone[1], 15, 500)]
-    assert look(15, 17) == [{"day": 16, "extra": 500, "shares": 7}, {"day": 17, "extra": 100, "shares": 7}]
-    assert look(16, 16) == [{"day": 16, "extra": 500, "shares": 7}]
+    own = sorted(c.people[V])
+    assert look(15, 17) == [{"day": 16, "extra": 500, "shares": 7, "own": own}, {"day": 17, "extra": 100, "shares": 7, "own": own}]
+    assert look(16, 16) == [{"day": 16, "extra": 500, "shares": 7, "own": own}]
     c.idle.append((c.block[15] + 1, V, 15, 100))
     c.extra.append((c.block[15] + 1, V, 15, -100))
     problem(lambda: look(15, 17), "S_CONFLICT")
@@ -234,3 +235,24 @@ def test_typed_values():
         assert not E.is_address(bad)
     assert E.whole(3, 1, 3) and not any(E.whole(x, 0, 3) for x in (True, 1.0, "1", None, 4, -1))
     assert w(5) == E.word(5) and w(V) == E.word(V)
+
+
+def test_the_operator_and_the_owner_are_not_outside_stakers():
+    c = FakeChain()
+    op, owner = c.people[V]
+    c.strike(V, 20, 1)
+    c.stake(V, "0x" + "55" * 20, 7)
+    c.stake(V, owner, 40)
+    c.stake(V, op, 50, day=20)
+    c.stake(V, op, 60, day=21)
+    r = judge(c, V, 20)
+    assert (r["shares"], r["own"]) == (7, sorted([op, owner]))
+    c.people[V] = (owner, owner)  # one account for both
+    assert (judge(c, V, 20)["shares"], judge(c, V, 20)["own"]) == (57, [owner])
+    c.shares = {(V, owner): c.shares[V, owner]}
+    assert judge(c, V, 20)["shares"] == 0
+
+
+def test_an_address_without_a_validator_gets_no_record():
+    c = FakeChain()
+    problem(lambda: judge(c, "0x" + "77" * 20, 20), "S_NO_VALIDATOR")

@@ -44,7 +44,7 @@ day has finished too. The results are tried in this order:
 
 - Every part is a whole percentage of the whole deposit, and never more than what is left of it.
 - A part is split by the shares each outside staker held after the first block of the bad day, rounded down. The validator's own
-  stake does not count. If nobody was staked, the part stays in the deposit.
+  stake does not count, and neither does what its operator or owner of that day staked with it. If nobody was staked, the part stays in the deposit.
 - **A serious penalty** is any penalty for a day that is more than the penalties the chain lists for missed duties. It is
   looked up once, at the end, as the chain shows it when the third day after the last day begins. It costs its own agreed part, on
   top of the day's part, even on an excused day.
@@ -85,7 +85,7 @@ If Clarke changes its rule of three missed duties, the contract stops judging in
 
 - The records count duties, not minutes. A short outage can go unseen on a quiet day.
 - The records do not show why a duty was missed. If the validator's own internet provider fails, the day still counts.
-- The contract cannot know whether a staker is the validator under another address. Such a staker would get part of its own deposit back.
+- The contract cannot know whether another staker belongs to the validator. Such a staker would get part of its own deposit back.
 - Everything comes from one public address of the chain. While it is down, nothing is decided.
 - If nobody sends the readings, nothing is decided. After 60 days without a settled day the validator can take back what is still locked. Anyone can send the readings.
 - No serious penalty has happened on Clarke so far. That path is tested only with made-up records.

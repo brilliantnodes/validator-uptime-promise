@@ -72,6 +72,7 @@ PROBLEMS = {
     "S_BUSY": "the chain's public address did not answer or was too busy; send the call again in a minute",
     "S_ANSWER": "the chain's answer is not in the form this contract knows",
     "S_RULES": "Clarke's own rules for missed duties have changed, so this contract does not judge the day",
+    "S_NO_VALIDATOR": "there was no validator with this address when that day began",
     "S_NOT_YET": "the day after this one has not finished yet",
     "S_FAR": "the start of this day is too far from the last day that was read; read an earlier network day first",
     "S_CONFLICT": "the chain's answer does not fit what was read before",
@@ -297,16 +298,27 @@ def day_result(strikes: int, strikes_before: int, excused_day: bool, excused_bef
     return "NO_DUTY" if active else "ABSENT"
 
 
-def shares_calls(validator: str) -> list:
-    return [(STAKING, F_EPOCH, [], 1), (STAKING, F_VALIDATOR, [validator], 9)]
+def holder_calls(validator: str) -> list:
+    return [(STAKING, F_EPOCH, [], 1), (STAKING, F_VALIDATOR, [validator], 9), (validator, F_OPERATOR, [], 1), (validator, F_OWNER, [], 1)]
 
 
-def staker_shares(answer, validator: str, day: int) -> int:
-    """How many shares all outside stakers of a validator held when a day began."""
-    now, view = unpacked(answer, shares_calls(validator))
+def outside_shares(chain: Chain, answer, validator: str, day: int, block: int) -> dict:
+    """The shares all outside stakers held when a day began. answer: holder_calls(validator) after the day's first block.
+
+    The validator's own operator and owner can stake with it like anybody else. Their shares are taken out, so a
+    validator is not paid from its own deposit through these two accounts.
+    """
+    now, view, operator, owner = unpacked(answer, holder_calls(validator))
     if now[0] != day:
         raise Problem("S_ANSWER")
-    return view[5]
+    own = sorted({address_of(operator[0]), address_of(owner[0])})
+    if view[5] == 0:
+        return {"shares": 0, "own": own}
+    calls = [(STAKING, F_SHARES, [a, validator], 1) for a in own]
+    theirs = sum(x[0] for x in unpacked(chain.ask([view_of(calls, block)])[0], calls))
+    if theirs > view[5]:
+        raise Problem("S_ANSWER")
+    return {"shares": view[5] - theirs, "own": own}
 
 
 def read_validator(chain: Chain, validator: str, day: int, net: dict, before: dict) -> dict:
@@ -314,8 +326,15 @@ def read_validator(chain: Chain, validator: str, day: int, net: dict, before: di
     calls = [(STAKING, F_EPOCH, [], 1), (IDLENESS, F_STRIKES_MAX, [], 1), (IDLENESS, F_BAN_PERIOD, [], 1),
              (IDLENESS, F_STRIKES, [validator, day], 1), (IDLENESS, F_STRIKES, [validator, day - 1], 1)]
     first, last = net["start_block"], net["end_block"] - 1
-    a, b, c, d = chain.ask([view_of(calls, net["ready_block"]), events_of(CONSENSUS, [E_VOTE, None, "0x" + word(validator)], first, last),
-                            active_at(first), view_of(shares_calls(validator), first)])
+    code, a, b, c, d = chain.ask([
+        ("eth_getCode", [validator, hex(first)]),
+        view_of(calls, net["ready_block"]),
+        events_of(CONSENSUS, [E_VOTE, None, "0x" + word(validator)], first, last),
+        active_at(first),
+        view_of(holder_calls(validator), first),
+    ])
+    if unhex(code) == "":  # every validator is a small program on the chain that stays there, also after it has left
+        raise Problem("S_NO_VALIDATOR")
     now, most, ban, s, sb = (x[0] for x in unpacked(a, calls))
     if now != day + 2:
         raise Problem("S_ANSWER")
@@ -327,9 +346,8 @@ def read_validator(chain: Chain, validator: str, day: int, net: dict, before: di
             raise Problem("S_ANSWER")
         votes += 1
     result = day_result(s, sb, net["excused"], before["excused"], votes, validator in active_list(c))
-    held = staker_shares(d, validator, day)
-    shares = held if result in ("MISSED", "SUSPENDED", "ABSENT") else 0
-    return {"result": result, "strikes": s, "strikes_before": sb, "votes": votes, "shares": shares}
+    held = outside_shares(chain, d, validator, day, first) if result in ("MISSED", "SUSPENDED", "ABSENT") else {"shares": 0, "own": []}
+    return {"result": result, "strikes": s, "strikes_before": sb, "votes": votes, **held}
 
 
 def read_penalties(chain: Chain, validator: str, first: int, last: int, starts: dict) -> dict:
@@ -355,8 +373,8 @@ def read_penalties(chain: Chain, validator: str, first: int, last: int, starts: 
         if total > listed[d]:
             out.append({"day": d, "extra": total - listed[d]})
     if out:
-        held = chain.ask([view_of(shares_calls(validator), starts[x["day"]]) for x in out])
-        out = [{**x, "shares": staker_shares(h, validator, x["day"])} for x, h in zip(out, held)]
+        held = chain.ask([view_of(holder_calls(validator), starts[x["day"]]) for x in out])
+        out = [{**x, **outside_shares(chain, h, validator, x["day"], starts[x["day"]])} for x, h in zip(out, held)]
     return {"serious": out}
 
 
@@ -471,8 +489,8 @@ RULES = {
              "each cost the agreed part. EXCUSED, NO_DUTY and SERVED cost nothing. Every part is a percentage of the whole deposit, never more than what is left.",
     "penalties": "After the last day and three more, the contract compares the chain's total penalty for each day with the penalties the chain lists "
                  "for missed duties. If the total is higher, that day also costs the agreed part for a serious penalty, even on an excused day.",
-    "stakers": "A bad day's part is split by the shares each outside staker held when that day began, rounded down. The validator's own stake does "
-               "not count. If nobody was staked, the part stays in the deposit. The contract cannot know whether a staker is the validator under another address.",
+    "stakers": "A bad day's part is split by the shares each outside staker held when that day began, rounded down. The validator's own stake, and "
+               "what its operator and owner of that day staked with it, do not count. If nobody was staked, the part stays in the deposit. The contract cannot know whether another staker belongs to the validator.",
     "unclaimed": "What no staker has collected goes back to the validator only if it asks, after the waiting time in settings().",
     "notes": f"The validator can add up to {MAX_NOTES} notes to a bad day: two times and a cause from a list. They are its own words and change nothing else.",
 }
@@ -589,14 +607,14 @@ class ValidatorUptimePromise(gl.Contract):
         index[key + " #" + str(n)] = u256(value)
         index[key] = u256(n + 1)
 
-    def _set_aside(self, p: dict, day: int, kind: str, percent: int, shares: int) -> int:
+    def _set_aside(self, p: dict, day: int, kind: str, percent: int, shares: int, own: list) -> int:
         """Moves a bad day's part out of the deposit into a pot for the stakers of that day."""
         amount = part(int(p["deposit"]), percent, int(p["left"])) if shares > 0 else 0
         if amount > 0:
             p["left"] = str(int(p["left"]) - amount)
             p["to_stakers"] = str(int(p["to_stakers"]) + amount)
             p["pots"].append([day, kind])
-            self.pots[f"{p['promise']} {day} {kind}"] = json.dumps({"amount": str(amount), "paid": "0", "shares": str(shares)})
+            self.pots[f"{p['promise']} {day} {kind}"] = json.dumps({"amount": str(amount), "paid": "0", "shares": str(shares), "own": own})
         return amount
 
     # ---- money in and out
@@ -716,7 +734,7 @@ class ValidatorUptimePromise(gl.Contract):
             r = json.loads(x)
             percent, p["missed_days"] = charge_for(r["result"], p)
             shares = int(r["shares"])
-            amount = self._set_aside(p, d, "DAY", percent, shares) if percent else 0
+            amount = self._set_aside(p, d, "DAY", percent, shares, r["own"]) if percent else 0
             row = {"day": d, "result": r["result"], "percent": percent, "to_stakers": str(amount), "nobody_staked": percent > 0 and shares == 0}
             self.promise_days[f"{promise_number} {d}"] = json.dumps(row, sort_keys=True)
             done.append(row)
@@ -741,7 +759,7 @@ class ValidatorUptimePromise(gl.Contract):
         found = agreed(read_penalties, p["validator"], first, last, blocks)["serious"]
         rows = []
         for f in found:
-            amount = self._set_aside(p, f["day"], "PENALTY", p["penalty_percent"], f["shares"])
+            amount = self._set_aside(p, f["day"], "PENALTY", p["penalty_percent"], f["shares"], f["own"])
             rows.append({"day": f["day"], "extra": f["extra"], "to_stakers": str(amount), "nobody_staked": f["shares"] == 0})
         self._credit(p["by"], int(p["left"]))
         p.update({"state": "CLOSED", "given_back": p["left"], "left": "0", "serious": rows, "touched": self._now()})
@@ -758,6 +776,8 @@ class ValidatorUptimePromise(gl.Contract):
         kinds = [k for d, k in p["pots"] if type(day) is int and d == day and not self.collected.get(f"{promise_number} {d} {k} {who}", False)]
         if not kinds:
             raise gl.vm.UserError("C_NOTHING: no money is set aside for that day, or this staker has collected it")
+        if who in json.loads(self.pots[f"{promise_number} {day} {kinds[0]}"])["own"]:
+            raise gl.vm.UserError("C_OWN: that day this address was the validator's own operator or owner; its stake does not count")
         block = json.loads(self.starts[str(day)])[0]
         mine = agreed(read_share, p["validator"], who, day, block)["shares"]
         if mine <= 0:

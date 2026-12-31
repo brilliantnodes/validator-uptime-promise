@@ -171,6 +171,8 @@ class FakeChain:
         try:
             if q["method"] == "eth_getLogs":
                 r = self.rows(q["params"][0])
+            elif q["method"] == "eth_getCode":
+                r = "0x60" if q["params"][0] in self.people else "0x"
             else:
                 c, b = q["params"]
                 b = self.head() if b == "latest" else int(b, 16)

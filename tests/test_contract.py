@@ -330,3 +330,14 @@ def test_next_step_leads_every_promise_to_its_end(old, first):
     refused(lambda: old.c.get_validator_day(old.v, first + 9), "C_READ_FIRST")
     refused(lambda: old.c.next_step(2), "C_NUMBER")
     assert said.count("read_validator_day") == 3 and said[-1] == "check_penalties"
+
+
+def test_the_validator_is_not_paid_from_its_own_deposit(desk):
+    c = desk.chain
+    c.stake(desk.v, addr(desk.op), 30)
+    c.stake(desk.v, addr(desk.s1), 10)
+    c.strike(desk.v, 31, 3)
+    desk.open()
+    finish(desk, 31, 33)
+    refused(lambda: desk.c.collect(1, 31, addr(desk.op)), "C_OWN")
+    assert desk.c.collect(1, 31, addr(desk.s1))["collected"] == str(10 * GEN)
