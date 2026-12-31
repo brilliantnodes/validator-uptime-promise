@@ -43,7 +43,7 @@ if __name__ == "__main__":
         for name, args in ((n, START[n]) for n in sys.argv[2:] or START):
             tx, address, r = S.deploy("maker", CODE, args)
             print(name, address, tx, r["status"], r["execution"], r["result"] if r["execution"] != "SUCCESS" else "")
-            b[name] = address
+            b = {**book(), name: address}
             BOOK.write_text(json.dumps(b, indent=1))
     else:
         copy, who, fn, args = sys.argv[2:6]

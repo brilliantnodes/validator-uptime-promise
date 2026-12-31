@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Validator Uptime Promise</title>
+  <meta name="description" content="A validator locks a deposit behind its promise to stay online. The chain's own records decide, day by day, whether its stakers are paid. Built by Brilliant Nodes on GenLayer." />
+  <link rel="icon" href="./logo-96.png" />
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="#"><img src="./logo-96.png" alt="" width="30" height="30" /> Validator Uptime Promise</a>
+    <nav><a href="#how">How it works</a><a href="#example">An example</a><a href="#try">Try it</a><a href="#real">For validators</a><a href="#records">Records</a></nav>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <p class="kicker">Brilliant Nodes · GenLayer Studio · test GEN only</p>
+    <h1>They promised to stay online. <em>Did they?</em></h1>
+    <p class="lead">A validator is a computer that helps to run a blockchain. People lend it their coins and share its rewards. When it goes offline, they lose
+      rewards and nobody pays them back. Here the validator <strong>locks a deposit behind its promise</strong>, and the chain's own records decide who gets it.</p>
+    <div class="cta"><a class="btn" href="#example">See an example</a><a class="btn ghost" href="#try">Try it</a></div>
+    <div class="facts-row">
+      <div><b>No claims</b><span>Nobody files a complaint or uploads evidence. The chain already wrote down every missed duty.</span></div>
+      <div><b>No opinions</b><span>Several independent computers read the same public records. Fixed rules do the rest. No AI model decides.</span></div>
+      <div><b>Paid by shares</b><span>Whoever had coins with the validator when the bad day began gets a share of that day's part.</span></div>
+    </div>
+  </div></section>
+
+  <main class="wrap">
+    <section id="how" class="card">
+      <h2>How it works</h2>
+      <ol class="steps-plain">
+        <li><b>The validator promises.</b> It locks a deposit and chooses the days, how many missed days are free, and what each bad day costs.</li>
+        <li><b>Each day is read once.</b> When a day and the day after it are over, anyone can ask for the reading. GenLayer's validators each read the records of Clarke, GenLayer's test network, and a majority must get exactly the same result.</li>
+        <li><b>Rules give the day a result.</b> The table below is the whole list.</li>
+        <li><b>Stakers are paid.</b> The part for a bad day is split among the people who had coins with the validator when that day began.</li>
+        <li><b>The rest goes back.</b> After the last day, and a last look for heavier penalties, the validator gets what is left.</li>
+      </ol>
+      <div class="scroll"><table id="results-table"><tr><th>What the chain shows for the day</th><th>Result</th><th>Cost</th></tr></table></div>
+      <p class="note"><b>What it does not say:</b> the records show that a duty was missed. They do not show why, or for how many minutes. A short outage can go unseen on a quiet day. A good record does not mean that a validator is safe or honest.</p>
+      <p class="small">A day is Clarke's own numbered day, about 24 hours. Three missed duties in one day suspend a validator for the rest of that day and the next one. If at least one third of all active validators miss duties on the same day, the day is excused for everybody.
+        For live graphs of the whole network, see the <a id="board-link" href="#" target="_blank" rel="noopener">GenLayer Foundation's public Clarke board</a>. This tool does not read that board.</p>
+    </section>
+
+    <section id="example" class="card">
+      <h2>An example with real records</h2>
+      <p class="note"><b>This is a rehearsal.</b> The days, the missed duties and the stakers are real records of Clarke from December 2026. The promise and the deposit are ours: this validator never made it, and nobody was really paid.</p>
+      <div id="example-box"><p class="small">Loading…</p></div>
+    </section>
+
+    <section id="try" class="card">
+      <h2>Try it</h2>
+      <div class="acct">
+        <p class="small">Step 1. This page makes a test account in your browser and gets free test GEN from GenLayer Studio. No wallet or money is needed.</p>
+        <button id="btn-acct" type="button">Make my test account</button>
+        <p class="small"><span id="addr" class="mono"></span></p>
+        <p id="acct-error" class="error" hidden></p>
+      </div>
+      <p class="small">Step 2. Choose a validator. Days 3 to 20 are over on Clarke, so the rehearsal copy can read them now.</p>
+      <div id="examples" class="examples"></div>
+      <label for="t-validator">Validator's address on Clarke</label><input id="t-validator" maxlength="42" placeholder="0x…" />
+      <div class="cols two">
+        <div>
+          <h3>Read one day</h3>
+          <label for="t-day">Day number</label><input id="t-day" inputmode="numeric" maxlength="6" placeholder="18" />
+          <button id="btn-day" type="button" class="primary">Read this day</button>
+        </div>
+        <div>
+          <h3>Rehearse a promise</h3>
+          <div class="grid2">
+            <div><label for="p-first">First day</label><input id="p-first" inputmode="numeric" maxlength="6" value="17" /></div>
+            <div><label for="p-days">Number of days (2 to 30)</label><input id="p-days" inputmode="numeric" maxlength="2" value="3" /></div>
+            <div><label for="p-deposit">Deposit, test GEN</label><input id="p-deposit" inputmode="numeric" maxlength="9" value="100" /></div>
+            <div><label for="p-free">Free missed days (0 to 5)</label><input id="p-free" inputmode="numeric" maxlength="1" value="1" /></div>
+            <div><label for="p-missed">Missed day costs, %</label><input id="p-missed" inputmode="numeric" maxlength="3" value="5" /></div>
+            <div><label for="p-suspended">Suspended or absent day costs, %</label><input id="p-suspended" inputmode="numeric" maxlength="3" value="10" /></div>
+            <div><label for="p-penalty">Serious penalty costs, %</label><input id="p-penalty" inputmode="numeric" maxlength="3" value="50" /></div>
+          </div>
+          <button id="btn-open" type="button" class="primary">Lock the deposit and promise</button>
+        </div>
+      </div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <div id="life" class="life" hidden>
+        <h3 id="life-what"></h3>
+        <ol id="steps" class="tl"></ol>
+        <p id="life-hash" class="small"></p>
+        <p id="life-votes" class="small"></p>
+        <p id="life-note" role="status"></p>
+      </div>
+      <div id="result"></div>
+    </section>
+
+    <section id="real" class="card">
+      <h2>For validators on Clarke</h2>
+      <p>The real copy takes a promise only from the validator's own operator or owner account, and only for days that have not begun. It still uses test GEN on GenLayer Studio.</p>
+      <ol class="steps-plain">
+        <li>Connect the operator or owner account of your validator. It signs calls on GenLayer Studio only, never on Clarke.</li>
+        <li>Fill in the validator's address and the promise in <a href="#try">Try it</a>, then press the button here.</li>
+        <li>From two days after the first day, anyone can press "Do the next step" on the promise.</li>
+      </ol>
+      <div class="row"><button id="btn-wallet" type="button">Connect MetaMask</button><button id="btn-open-real" type="button" class="act0" disabled>Make this a real promise</button><button id="btn-withdraw" type="button" class="act0" disabled>Withdraw my balance</button></div>
+      <p class="small"><span id="wallet" class="mono"></span></p>
+      <p id="wallet-error" class="error" hidden></p>
+      <h3>Real promises</h3>
+      <div id="real-list"><p class="small">Loading…</p></div>
+    </section>
+
+    <section id="records" class="card">
+      <h2>Records</h2>
+      <p class="small">Every day that was read for a validator, newest reading first.</p>
+      <div class="row"><input id="lookup" class="wide" aria-label="Validator's address" placeholder="0x…" maxlength="42" /><button id="btn-lookup" type="button">Look up</button></div>
+      <div id="record-list"></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">
+    <p>Built by Brilliant Nodes on GenLayer. Runs on GenLayer Studio, a test network: test GEN only, no real money.
+      Real copy <code id="real-addr"></code> · <a id="real-link" href="#" target="_blank" rel="noopener">explorer</a> · rehearsal copy <code id="rehearsal-addr"></code> · <a id="rehearsal-link" href="#" target="_blank" rel="noopener">explorer</a> · <a id="repo-link" href="#" target="_blank" rel="noopener">source code</a>.
+      Not affiliated with the validators shown. The records come from the public address of the chain.</p>
+  </div></footer>
+</body>
+</html>
