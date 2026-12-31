@@ -69,7 +69,8 @@ day has finished too. The results are tried in this order:
 Reads: `next_step` (the call that moves a promise forward), `get_promise`, `recent_promises`, `promises_of`,
 `track_record`, `get_network_day`, `get_validator_day`, `balance_of`, `settings`, `rules`.
 
-Money sent with any other call than `fund()` is refused by the network. `fund()` itself never refuses.
+**Send test GEN only with `fund()`.** Any other call that carries money fails, and Studio then leaves the money in the contract,
+where nobody can take it out. We tested this. `fund()` itself never refuses.
 
 ## How it reads
 
