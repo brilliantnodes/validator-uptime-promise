@@ -57,7 +57,10 @@ def test_every_reading_needs_agreement(desk):
     desk.c.read_network_day(30)
     differs(lambda q, r: [] if isinstance(r, list) and q["params"][0]["address"] == E.STAKING else r)
     desk.c.read_network_day(31)
-    differs(lambda q, r: [] if isinstance(r, list) and q["params"][0]["address"] == E.IDLENESS else r)
+    c.strike(c.everyone[4], 31, 1)  # one more missed duty is another answer
+    assert desk.vm.run_validator() is False
+    c.strikes.pop()
+    assert desk.vm.run_validator() is True
     desk.c.read_validator_day(desk.v, 31)
     c.stake(desk.v, addr(desk.s2), 1)
     assert desk.vm.run_validator() is False  # one share more is another answer
@@ -352,3 +355,12 @@ def test_a_day_is_read_only_once(desk):
     n = c.requests
     assert desk.c.read_validator_day(desk.v, 31) == first and c.requests == n
     assert desk.c.track_record(desk.v, 0, 10)["total"] == 1
+
+
+def test_a_rehearsal_starts_at_most_seven_days_ahead_too(old):
+    today = old.chain.today
+    old.fund(old.eve, 100)
+    old.as_(old.eve)
+    for first in (today + 8, 10 ** 9):
+        refused(lambda: old.c.open_promise(old.v, 5 * GEN, first, 3, 0, 1, 1, 1), "C_DAY")
+    assert old.c.open_promise(old.v, 5 * GEN, today + 7, 3, 0, 1, 1, 1)["first_day"] == today + 7

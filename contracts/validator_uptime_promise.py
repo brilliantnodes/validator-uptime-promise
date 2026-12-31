@@ -54,6 +54,7 @@ STRIKES_MAX = 3  # Clarke's own rule: three missed duties in one day suspend a v
 BAN_PERIOD = 2  # for the rest of that day and the whole next day
 SCAN = 100000  # blocks searched for the start of a day in one request
 PENALTY_CHUNK = 8  # days of penalties asked for in one request
+GROUP = 100  # active validators asked about in one question
 TRIES = 12  # the public address limits quick requests; a refused request is asked again this many times
 MIN_DAYS, MAX_DAYS = 2, 30
 MAX_AHEAD = 7  # a promise starts at most this many days ahead
@@ -164,14 +165,18 @@ def rows_of(answer, contract: str, event: str, first: int, last: int) -> list:
     """The rows of an event list, each checked: right contract, right event, right blocks, not withdrawn."""
     if type(answer) is not list:
         raise Problem("S_ANSWER")
-    out = []
+    out, seen = [], set()
     for r in answer:
         if type(r) is not dict or type(r.get("topics")) is not list or not r["topics"] or r.get("removed", False) is not False:
             raise Problem("S_ANSWER")
         block = number(r.get("blockNumber"))
         if "0x" + unhex(r.get("address")) != contract or "0x" + unhex(r["topics"][0]) != event or not first <= block <= last:
             raise Problem("S_ANSWER")
-        out.append({"block": block, "topics": [number(t) for t in r["topics"][1:]], "data": words(r.get("data")), "time": r.get("blockTimestamp")})
+        place = (block, number(r.get("logIndex")))
+        if place in seen:
+            raise Problem("S_ANSWER")
+        seen.add(place)
+        out.append({"block": block, "topics": [number(t) for t in r["topics"][1:]], "data": words(r.get("data")), "time": r.get("blockTimestamp"), "place": place})
     return out
 
 
@@ -235,9 +240,23 @@ def active_at(block: int) -> tuple:
     return "eth_call", [{"to": STAKING, "data": "0x" + F_ACTIVE}, hex(block)]
 
 
-def events_of(contract: str, topics: list, first: int, last: int) -> tuple:
-    """The question for an event list. Read the answer with rows_of()."""
-    return "eth_getLogs", [{"address": contract, "topics": topics, "fromBlock": hex(first), "toBlock": hex(last)}]
+def events_of(contract: str, topics: list, first: int, last: int) -> list:
+    """Three questions for one event list: all of it, and its two halves. Read the answers with events_in()."""
+    middle = (first + last) // 2
+    spans = [(first, last), (first, middle), (min(middle + 1, last), last)]
+    return [("eth_getLogs", [{"address": contract, "topics": topics, "fromBlock": hex(a), "toBlock": hex(b)}]) for a, b in spans]
+
+
+def events_in(answers: list, contract: str, event: str, first: int, last: int) -> list:
+    """The rows of a list, only when the whole and the two halves show exactly the same rows. An empty or cut list
+    looks like good news, so one answer alone is not believed."""
+    whole_list, one, two = (rows_of(a, contract, event, first, last) for a in answers)
+    if first < last and any(x["place"] in {y["place"] for y in one} for x in two):
+        raise Problem("S_ANSWER")
+    parts = {x["place"]: x for x in one + two}
+    if parts != {x["place"]: x for x in whole_list}:
+        raise Problem("S_ANSWER")
+    return whole_list
 
 
 # ---- the readings. Every validator runs these itself; they return only finished facts.
@@ -270,17 +289,25 @@ def excused(struck: int, active: int) -> bool:
 
 
 def read_network(chain: Chain, near_block: int, day: int) -> dict:
+    """near_block: a known first block of this day or of an earlier one."""
     starts = read_starts(chain, near_block, day)
-    first, end = starts[str(day)][0], starts[str(day + 1)][0]
-    a, b = chain.ask([active_at(first), events_of(IDLENESS, [E_STRIKE], first, end - 1)])
-    active, struck, missed = active_list(a), set(), 0
-    for r in rows_of(b, IDLENESS, E_STRIKE, first, end - 1):
-        if len(r["topics"]) != 1 or len(r["data"]) != 2:
+    first, end, ready = (starts[str(day + i)][0] for i in range(3))
+    active = active_list(chain.ask([active_at(first)])[0])
+    # the chain's own counter of missed duties for every active validator, not the list of events
+    groups = [active[i:i + GROUP] for i in range(0, len(active), GROUP)]
+    asks = [[(STAKING, F_EPOCH, [], 1)] + [(IDLENESS, F_STRIKES, [v, day], 1) for v in g] for g in groups]
+    epoch = [(STAKING, F_EPOCH, [], 1)]
+    answers = chain.ask([view_of(epoch, first), view_of(epoch, end)] + [view_of(a, ready) for a in asks])
+    if [unpacked(a, epoch)[0][0] for a in answers[:2]] != [day, day + 1]:
+        raise Problem("S_ANSWER")
+    counts = []
+    for a, answer in zip(asks, answers[2:]):
+        now, *rest = (x[0] for x in unpacked(answer, a))
+        if now != day + 2:
             raise Problem("S_ANSWER")
-        struck.add(address_of(r["data"][0]))
-        missed += 1
-    n = len(struck & set(active))
-    return {"starts": starts, "active": len(active), "struck": n, "missed_duties": missed, "excused": excused(n, len(active))}
+        counts += rest
+    struck = sum(1 for n in counts if n > 0)
+    return {"starts": starts, "active": len(active), "struck": struck, "missed_duties": sum(counts), "excused": excused(struck, len(active))}
 
 
 def day_result(strikes: int, strikes_before: int, excused_day: bool, excused_before: bool, votes: int, active: bool) -> str:
@@ -326,14 +353,15 @@ def read_validator(chain: Chain, validator: str, day: int, net: dict, before: di
     calls = [(STAKING, F_EPOCH, [], 1), (IDLENESS, F_STRIKES_MAX, [], 1), (IDLENESS, F_BAN_PERIOD, [], 1),
              (IDLENESS, F_STRIKES, [validator, day], 1), (IDLENESS, F_STRIKES, [validator, day - 1], 1)]
     first, last = net["start_block"], net["end_block"] - 1
-    code, a, b, c, d = chain.ask([
-        ("eth_getCode", [validator, hex(first)]),
+    known = [(STAKING, F_IS_VALIDATOR, [validator], 1)]
+    k, a, b1, b2, b3, c, d = chain.ask([
+        view_of(known, first),
         view_of(calls, net["ready_block"]),
-        events_of(CONSENSUS, [E_VOTE, None, "0x" + word(validator)], first, last),
+        *events_of(CONSENSUS, [E_VOTE, None, "0x" + word(validator)], first, last),
         active_at(first),
         view_of(holder_calls(validator), first),
     ])
-    if unhex(code) == "":  # every validator is a small program on the chain that stays there, also after it has left
+    if unpacked(k, known)[0][0] != 1:  # Clarke keeps saying 1 for a validator that has left
         raise Problem("S_NO_VALIDATOR")
     now, most, ban, s, sb = (x[0] for x in unpacked(a, calls))
     if now != day + 2:
@@ -341,7 +369,7 @@ def read_validator(chain: Chain, validator: str, day: int, net: dict, before: di
     if most != STRIKES_MAX or ban != BAN_PERIOD:
         raise Problem("S_RULES")
     votes = 0
-    for r in rows_of(b, CONSENSUS, E_VOTE, first, last):
+    for r in events_in([b1, b2, b3], CONSENSUS, E_VOTE, first, last):
         if len(r["topics"]) != 2 or address_of(r["topics"][1]) != validator:
             raise Problem("S_ANSWER")
         votes += 1
@@ -353,25 +381,31 @@ def read_validator(chain: Chain, validator: str, day: int, net: dict, before: di
 def read_penalties(chain: Chain, validator: str, first: int, last: int, starts: dict) -> dict:
     """Days with a penalty that is more than its missed duties. starts: first block of every day from first to last + 3."""
     days = list(range(first, last + 1))
-    calls = [(STAKING, F_EPOCH, [], 1)] + [(SLASH, F_PENALTY, [validator, d], 1) for d in days]
+    calls = [(STAKING, F_EPOCH, [], 1)] + [(SLASH, F_PENALTY, [validator, d], 1) for d in days] + [(IDLENESS, F_STRIKES, [validator, d], 1) for d in days]
     spans = [(starts[a], starts[min(a + PENALTY_CHUNK, last + 3)] - 1) for a in range(first, last + 3, PENALTY_CHUNK)]
-    answers = chain.ask([view_of(calls, starts[last + 3])] + [events_of(SLASH, [E_IDLE, "0x" + word(validator)], a, b) for a, b in spans])
-    got = [x[0] for x in unpacked(answers[0], calls)]
-    if got[0] != last + 3:
+    answers = chain.ask([view_of(calls, starts[last + 3])] + [q for a, b in spans for q in events_of(SLASH, [E_IDLE, "0x" + word(validator)], a, b)])
+    now, *got = (x[0] for x in unpacked(answers[0], calls))
+    if now != last + 3:
         raise Problem("S_ANSWER")
-    listed = {d: 0 for d in days}
-    for (a, b), answer in zip(spans, answers[1:]):
-        for r in rows_of(answer, SLASH, E_IDLE, a, b):
+    totals, missed = got[:len(days)], sum(got[len(days):])
+    listed, rows = {d: 0 for d in days}, 0
+    for i, (a, b) in enumerate(spans):
+        for r in events_in(answers[1 + 3 * i:4 + 3 * i], SLASH, E_IDLE, a, b):
             if len(r["topics"]) != 1 or address_of(r["topics"][0]) != validator or len(r["data"]) != 4:
                 raise Problem("S_ANSWER")
             if r["data"][1] in listed:  # data: transaction, day, parts of 10,000, stage
                 listed[r["data"][1]] += r["data"][2]
+            rows += first - 1 <= r["data"][1] <= last
     out = []
-    for d, total in zip(days, got[1:]):
+    for d, total in zip(days, totals):
         if total < listed[d]:
             raise Problem("S_CONFLICT")
         if total > listed[d]:
             out.append({"day": d, "extra": total - listed[d]})
+    # Clarke lists one penalty for every missed duty, booked on its day or the day before. A shorter list would make
+    # ordinary penalties look serious.
+    if out and rows < missed:
+        raise Problem("S_ANSWER")
     if out:
         held = chain.ask([view_of(holder_calls(validator), starts[x["day"]]) for x in out])
         out = [{**x, **outside_shares(chain, h, validator, x["day"], starts[x["day"]])} for x, h in zip(out, held)]
@@ -487,7 +521,7 @@ RULES = {
     "order": "The results are tried in this order: excused day, suspended today, suspended from the day before, missed, served, no duty, absent.",
     "money": "MISSED costs the agreed part once the free missed days are used up, in the order of the days. SUSPENDED and ABSENT "
              "each cost the agreed part. EXCUSED, NO_DUTY and SERVED cost nothing. Every part is a percentage of the whole deposit, never more than what is left.",
-    "penalties": "After the last day and three more, the contract compares the chain's total penalty for each day with the penalties the chain lists "
+    "penalties": "When the third day after the last day has begun, the contract compares the chain's total penalty for each day with the penalties the chain lists "
                  "for missed duties. If the total is higher, that day also costs the agreed part for a serious penalty, even on an excused day.",
     "stakers": "A bad day's part is split by the shares each outside staker held when that day began, rounded down. The validator's own stake, and "
                "what its operator and owner of that day staked with it, do not count. If nobody was staked, the part stays in the deposit. The contract cannot know whether another staker belongs to the validator.",
@@ -704,11 +738,11 @@ class ValidatorUptimePromise(gl.Contract):
         r = agreed(read_opening, v)
         if not r["known"]:
             raise gl.vm.UserError("C_VALIDATOR: Clarke has no validator with this address")
-        if not self.rehearsal:
-            if me not in (r["operator"], r["owner"]):
-                raise gl.vm.UserError("C_NOT_YOURS: only the operator or the owner of this validator can promise for it")
-            if not r["day"] < first_day <= r["day"] + MAX_AHEAD:
-                raise gl.vm.UserError(f"C_DAY: today is network day {r['day']}; the first day is {r['day'] + 1} to {r['day'] + MAX_AHEAD}")
+        if not self.rehearsal and me not in (r["operator"], r["owner"]):
+            raise gl.vm.UserError("C_NOT_YOURS: only the operator or the owner of this validator can promise for it")
+        low = low if self.rehearsal else max(low, r["day"] + 1)
+        if not low <= first_day <= r["day"] + MAX_AHEAD:
+            raise gl.vm.UserError(f"C_DAY: today is network day {r['day']}; the first day is {low} to {r['day'] + MAX_AHEAD}")
         self.credits[me] = u256(have - deposit)
         now = self._now()
         p = {"promise": len(self.promises) + 1, "validator": v, "by": me, "checked": me in (r["operator"], r["owner"]), "made_on_day": r["day"],

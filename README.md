@@ -30,7 +30,7 @@ On the rehearsal copy, from any account. These are real days of Clarke in Decemb
 
 The records are on another chain. An ordinary contract cannot look at another chain, or at a past day of its own chain.
 Here each GenLayer validator asks the public address of the chain itself, and agrees only if its whole result equals
-the leader's. There is no company in between that reports the answer, no complaint to file and no evidence to judge.
+the leader's. There is no complaint to file and no evidence to judge.
 No AI model is used.
 
 ## A day and its result
@@ -49,7 +49,7 @@ day has finished too. The results are tried in this order:
 | 7 | ABSENT | No missed duty, no vote, not on the list of active validators when the day began | The agreed part |
 
 - **Active** means on the chain's own list (`selectableValidators`) after the first block of the day.
-- Several missed duties of one validator count once towards the third.
+- Several missed duties of one validator count once towards the third. Only active validators count.
 - Missed duties are counted by the chain's own counter for that day, read after the first block of the day two days later.
 - Votes are counted by the block they are in, also when the duty was given the day before.
 
@@ -69,7 +69,7 @@ day has finished too. The results are tried in this order:
 |---|---|---|
 | `fund()` with test GEN | Anyone | Adds to the caller's own balance in the contract |
 | `withdraw()` | Anyone | Sends the caller its whole balance |
-| `open_promise(validator, deposit, first_day, number_of_days, free_missed_days, missed_percent, suspended_percent, penalty_percent)` | Operator or owner | Locks the deposit from the caller's balance. 2 to 30 days, 0 to 5 free missed days, starts within 7 days |
+| `open_promise(validator, deposit, first_day, number_of_days, free_missed_days, missed_percent, suspended_percent, penalty_percent)` | Operator or owner | Locks the deposit from the caller's balance. 2 to 30 days, 0 to 5 free missed days, starts at most 7 days ahead |
 | `read_network_day(day)` | Anyone | Stores when a day began and ended, and how many validators were active and missed duties. A day that was read before is not read again: the call gives back the stored record |
 | `read_validator_day(validator, day)` | Anyone | Stores one validator's result for one day, in the same way. The network's records of that day and of the day before must be read first |
 | `settle(promise)` | Anyone | Applies the days that were read, in order |
@@ -82,15 +82,37 @@ day has finished too. The results are tried in this order:
 Reads: `next_step` (the call that moves a promise forward), `get_promise`, `recent_promises`, `promises_of`,
 `track_record`, `get_network_day`, `get_validator_day`, `balance_of`, `settings`, `rules`.
 
-**Send test GEN only with `fund()`.** Any other call that carries money fails, and Studio then leaves the money in the contract,
-where nobody can take it out. We tested this. `fund()` itself never refuses.
+Send test GEN only with `fund()`. Any other call that carries money fails; in our tests Studio gave the money back within
+about two minutes.
+
+A promise is refused unless the deposit is at least 1 GEN, every percentage is from 1 to 100, a suspended day costs at least
+as much as a missed day, and a serious penalty at least as much as a suspended day. The first day is at most 7 days ahead.
 
 ## How it reads
 
-All questions of a reading go in one web request to `https://rpc.testnet-chain.genlayer.com`; a network day needs two or
-three. The questions, contract addresses and event names are built by code. Every answer is checked: right contract, right
-event, right blocks, right size, right day. A call that failed on the chain comes back marked as failed, so it can never
-look like "no missed duties". If the chain is busy, silent or answers in another form, nothing is stored and the call can be sent again.
+The contract asks `https://rpc.testnet-chain.genlayer.com`, the public address of the chain. It puts many questions in one web
+request, so a reading needs only a few:
+
+| Reading | Web requests |
+|---|---|
+| A network day | 3, or 4 when it is close to the newest block |
+| A validator's day | 1, or 2 when the day costs something and anybody has staked |
+| The last look for serious penalties | 1, or up to 3 when one is found |
+| Opening a promise, giving notice, paying a staker | 1 |
+
+A request that the address turns away as too quick is sent again, 12 times in all at most.
+
+The questions, contract addresses and event names are built by code. Every answer is checked: right contract, right event,
+right blocks, right size, right day.
+
+- **Missed duties** come from the chain's own counter, one number for each active validator. A question that failed on the
+  chain comes back marked as failed, so it can never look like a zero.
+- **Votes and penalties for missed duties** come from event lists. Each list is asked for as a whole and in two halves. If the whole
+  and the halves differ, nothing is stored.
+- **A serious penalty** counts only when the chain's list has at least as many penalties as there were missed duties. A shorter
+  list decides nothing.
+
+If the chain is busy, silent or answers in another form, nothing is stored and the call can be sent again.
 
 If Clarke changes its rule of three missed duties, the contract stops judging instead of guessing.
 
@@ -99,7 +121,8 @@ If Clarke changes its rule of three missed duties, the contract stops judging in
 - The records count duties, not minutes. A short outage can go unseen on a quiet day.
 - The records do not show why a duty was missed. If the validator's own internet provider fails, the day still counts.
 - The contract cannot know whether another staker belongs to the validator. Such a staker would get part of its own deposit back.
-- Everything comes from one public address of the chain. While it is down, nothing is decided.
+- Everything comes from one public address of the chain. While it is down, nothing is decided. If it answered every question with the
+  same wrong records, the contract could not know.
 - If nobody sends the readings, nothing is decided. After 60 days without a settled day the validator can take back what is still locked. Anyone can send the readings.
 - No serious penalty has happened on Clarke so far. That path is tested only with made-up records.
 - Few validators on Clarke have outside stakers so far.
@@ -108,7 +131,7 @@ If Clarke changes its rule of three missed duties, the contract stops judging in
 ## Tests
 
 ```
-pip install genlayer-test==0.29.2 pytest
+pip install genlayer-test==0.29.2 pytest   # tools/live.py also needs genlayer-py==0.19.2, in its own environment
 python -m pytest -q
 ```
 

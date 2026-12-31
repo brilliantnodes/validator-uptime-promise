@@ -58,7 +58,7 @@ def test_one_third():
     c.strike(V, 20, 9)
     c.strike("0x" + "77" * 20, 20)
     n = net(E.Chain(c.post), c, 20)
-    assert (n["struck"], n["missed_duties"], n["active"], n["excused"]) == (1, 10, 12, False)
+    assert (n["struck"], n["missed_duties"], n["active"], n["excused"]) == (1, 9, 12, False)
     for a in range(1, 40):
         assert [s for s in range(a + 1) if E.excused(s, a)][0] == -(-a // 3)
 
@@ -189,10 +189,10 @@ def test_long_promises_ask_in_steps():
     for d in range(12, 42):
         c.strike(V, d, 2)
     assert E.read_penalties(E.Chain(c.post), V, 12, 41, c.block)["serious"] == []
-    assert sum(q["method"] == "eth_getLogs" for q in c.log) == 4
+    assert sum(q["method"] == "eth_getLogs" for q in c.log) == 4 * 3
 
 
-def test_each_reading_is_one_or_two_requests():
+def test_how_many_requests_a_reading_needs():
     c = FakeChain()
     c.today = 30
     k = E.Chain(c.post)
@@ -208,7 +208,71 @@ def test_each_reading_is_one_or_two_requests():
     assert cost(lambda: E.read_penalties(k, V, 12, 20, starts)) == 1
     assert cost(lambda: E.read_opening(k, V)) == 1
     assert cost(lambda: E.read_share(k, V, c.everyone[1], 20, c.block[20])) == 1
-    assert cost(lambda: net(k, c, 20)) <= 3
+    assert cost(lambda: net(k, c, 20)) == 4  # one more than usual, because this chain is short: its newest block is near
+    c.stake(V, c.everyone[1], 5)
+    c.strike(V, 20, 1)
+    assert cost(lambda: E.read_validator(k, V, 20, n, b)) == 2
+
+
+def lists(change, which=None):
+    """Spoils the event lists of one contract, for the n-th list question of a reading or for all of them."""
+    seen = []
+
+    def spoil(q, r):
+        if not isinstance(r, list) or q["params"][0]["address"] == STAKING:
+            return r
+        seen.append(1)
+        return change(r) if which is None or len(seen) - 1 == which else r
+
+    return spoil
+
+
+def test_an_empty_or_cut_list_is_not_believed():
+    c = FakeChain()
+    c.vote(V, 20, 4, at=100)
+    c.vote(V, 20, 3, at=800)
+    ok = judge(c, V, 20)
+    assert (ok["result"], ok["votes"]) == ("SERVED", 7)
+    for change in (lambda r: [], lambda r: r[1:], lambda r: r[:-1], lambda r: r + r[-1:]):
+        for which in range(3):
+            c.break_with = lists(change, which)
+            problem(lambda: judge(c, V, 20), "S_ANSWER")
+    c.break_with = None
+
+
+def test_a_short_list_of_penalties_makes_nothing_serious():
+    c = FakeChain()
+    starts = {d: c.block[d] for d in c.block}
+    k = E.Chain(c.post)
+    c.strike(V, 15, 2)
+    c.strike(V, 17, 1, at=3, penalty_day=16)
+    look = lambda a, b: E.read_penalties(k, V, a, b, starts)["serious"]  # noqa: E731
+    assert look(14, 17) == []
+    for change in (lambda r: [], lambda r: r[1:], lambda r: r[:-1]):
+        c.break_with = lists(change)
+        problem(lambda: look(14, 17), "S_ANSWER")
+    c.break_with = None
+    c.extra = [(c.block[16] + 9, V, 16, 500)]
+    assert [x["extra"] for x in look(14, 17)] == [500]
+
+
+def test_the_counter_and_not_the_list_says_who_missed_duties():
+    c = FakeChain()
+    for v in c.everyone[:4]:
+        c.strike(v, 20, 1)
+    c.break_with = lists(lambda r: [])
+    n = net(E.Chain(c.post), c, 20)
+    assert (n["struck"], n["missed_duties"], n["excused"]) == (4, 4, True)
+
+
+def test_many_active_validators():
+    c = FakeChain()
+    many = ["0x" + format(i, "040x") for i in range(1, 251)]
+    c.active = {20: many}
+    for v in many[-3:] + many[:2]:
+        c.strike(v, 20, 2)
+    n = net(E.Chain(c.post), c, 20)
+    assert (n["active"], n["struck"], n["missed_duties"]) == (250, 5, 10)
 
 
 def test_money_and_dates():
@@ -256,3 +320,11 @@ def test_the_operator_and_the_owner_are_not_outside_stakers():
 def test_an_address_without_a_validator_gets_no_record():
     c = FakeChain()
     problem(lambda: judge(c, "0x" + "77" * 20, 20), "S_NO_VALIDATOR")
+
+
+def test_a_promise_check_with_penalties_needs_three_requests():
+    c = FakeChain()
+    c.stake(V, c.everyone[1], 5)
+    c.extra = [(c.block[16] + 9, V, 16, 500)]
+    E.read_penalties(E.Chain(c.post), V, 14, 17, {d: c.block[d] for d in c.block})
+    assert c.requests == 3

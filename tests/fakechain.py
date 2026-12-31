@@ -142,10 +142,10 @@ class FakeChain:
                 CONSENSUS: [(b, [EV["VoteRevealed"], tx, "0x" + w(v)], w(1) + w(0) + w(1)) for b, v in self.votes],
                 SLASH: [(b, [EV["SlashedFromIdleness"], "0x" + w(v)], tx[2:] + w(e) + w(p) + w(3)) for b, v, e, p in self.idle]}[q["address"]]
         out = []
-        for b, topics, data in sorted(rows, key=lambda r: r[0]):
-            if first <= b <= last and all(t is None or (i < len(topics) and topics[i] == t) for i, t in enumerate(q["topics"])):
+        for i, (b, topics, data) in enumerate(sorted(rows, key=lambda r: r[0])):
+            if first <= b <= last and all(t is None or (k < len(topics) and topics[k] == t) for k, t in enumerate(q["topics"])):
                 out.append({"address": q["address"], "topics": topics, "data": "0x" + data, "blockNumber": hex(b), "blockTimestamp": hex(self.time[self.day_at(b)] if b in self.block.values() else 5),
-                            "transactionHash": tx, "logIndex": "0x0", "removed": False})
+                            "transactionHash": tx, "logIndex": hex(i), "removed": False})
         return out
 
     def post(self, body):
