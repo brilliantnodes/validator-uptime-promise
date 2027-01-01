@@ -1,0 +1,2473 @@
+{
+ "made_up_chain": {
+  "file": "day d starts at block 100000+(d-10)*1000; 12 validators; today is day 13 for the account op and day 60 for everybody else",
+  "ST": [
+   [
+    12,
+    0,
+    1,
+    0
+   ],
+   [
+    13,
+    0,
+    2,
+    999
+   ],
+   [
+    14,
+    0,
+    3,
+    400
+   ],
+   [
+    15,
+    0,
+    1,
+    300
+   ],
+   [
+    16,
+    0,
+    4,
+    500
+   ],
+   [
+    14,
+    2,
+    1,
+    1
+   ],
+   [
+    14,
+    3,
+    1,
+    1
+   ],
+   [
+    14,
+    8,
+    2,
+    1
+   ],
+   [
+    13,
+    2,
+    1,
+    5
+   ],
+   [
+    13,
+    3,
+    1,
+    5
+   ],
+   [
+    12,
+    1,
+    3,
+    700
+   ],
+   [
+    15,
+    1,
+    2,
+    10
+   ],
+   [
+    18,
+    4,
+    1,
+    3
+   ],
+   [
+    19,
+    4,
+    3,
+    999
+   ],
+   [
+    21,
+    4,
+    3,
+    5
+   ],
+   [
+    24,
+    5,
+    3,
+    600
+   ],
+   [
+    25,
+    5,
+    1,
+    600
+   ],
+   [
+    23,
+    6,
+    2,
+    500
+   ],
+   [
+    19,
+    11,
+    1,
+    0
+   ],
+   [
+    20,
+    11,
+    1,
+    1
+   ],
+   [
+    16,
+    7,
+    3,
+    100
+   ],
+   [
+    16,
+    7,
+    0,
+    600
+   ],
+   [
+    17,
+    2,
+    1,
+    9
+   ],
+   [
+    17,
+    3,
+    1,
+    9
+   ],
+   [
+    17,
+    8,
+    1,
+    9
+   ],
+   [
+    17,
+    0,
+    2,
+    9
+   ]
+  ],
+  "INACT": [
+   [
+    17,
+    0
+   ],
+   [
+    18,
+    0
+   ],
+   [
+    17,
+    7
+   ],
+   [
+    13,
+    1
+   ]
+  ],
+  "LEAVES": [
+   [
+    12,
+    1,
+    701
+   ],
+   [
+    16,
+    0,
+    504
+   ]
+  ],
+  "RULES": [
+   [
+    0,
+    [
+     3,
+     2
+    ]
+   ],
+   [
+    114100,
+    [
+     5,
+     2
+    ]
+   ],
+   [
+    114900,
+    [
+     3,
+     2
+    ]
+   ],
+   [
+    117000,
+    [
+     3,
+     3
+    ]
+   ],
+   [
+    117500,
+    [
+     3,
+     2
+    ]
+   ]
+  ],
+  "PEOPLE": {
+   "0": [
+    [
+     0,
+     [
+      "op",
+      "own"
+     ]
+    ]
+   ],
+   "1": [
+    [
+     0,
+     [
+      "op",
+      "own"
+     ]
+    ],
+    [
+     103000,
+     [
+      "s3",
+      "own"
+     ]
+    ]
+   ],
+   "4": [
+    [
+     0,
+     [
+      "op",
+      "own"
+     ]
+    ]
+   ],
+   "5": [
+    [
+     0,
+     [
+      "op",
+      "op"
+     ]
+    ]
+   ],
+   "6": [
+    [
+     0,
+     [
+      "op",
+      "own"
+     ]
+    ]
+   ],
+   "11": [
+    [
+     0,
+     [
+      "op",
+      "own"
+     ]
+    ]
+   ]
+  },
+  "SHARES": {
+   "0": {
+    "s1": [
+     [
+      0,
+      3
+     ],
+     [
+      106001,
+      300
+     ]
+    ],
+    "s2": [
+     [
+      0,
+      4
+     ],
+     [
+      108000,
+      0
+     ]
+    ],
+    "op": [
+     [
+      0,
+      11
+     ]
+    ],
+    "own": [
+     [
+      0,
+      13
+     ]
+    ]
+   },
+   "1": {
+    "s1": [
+     [
+      0,
+      2
+     ]
+    ],
+    "s2": [
+     [
+      102001,
+      5
+     ]
+    ],
+    "s3": [
+     [
+      0,
+      6
+     ]
+    ],
+    "op": [
+     [
+      0,
+      9
+     ]
+    ]
+   },
+   "4": {
+    "s1": [
+     [
+      0,
+      1
+     ]
+    ],
+    "s2": [
+     [
+      110000,
+      2
+     ]
+    ]
+   },
+   "5": {
+    "s1": [
+     [
+      0,
+      1000000000000000000000001
+     ]
+    ],
+    "s2": [
+     [
+      0,
+      2000000000000000000000000
+     ]
+    ],
+    "op": [
+     [
+      0,
+      5
+     ]
+    ]
+   },
+   "6": {
+    "s1": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "11": {
+    "s1": [
+     [
+      0,
+      4
+     ]
+    ]
+   }
+  },
+  "accounts": {
+   "op": "0xaf368d25430ac8b3c7eac3a190712da5942c4ade",
+   "own": "0x1e40f6b701adf6d94bc7b73a759b062a22cc9a79",
+   "s1": "0x4bcff43f1d94bf98fa868bd966e66e77c43f4368",
+   "s2": "0x8341ad2336de4ed6b139c146edc072bcb1f18b84",
+   "s3": "0xf29c688d00e5a105310a89b43ed8fc6ca38591d7",
+   "x1": "0x33f5e74673378c9dad1e175972992e5104808310",
+   "eve": "0x3dfa64347a6cb41e3af34ce7db1aea0caaa85f15",
+   "f1": "0x537c1d295cc812873733cb3eb3704d2f806a2815",
+   "f2": "0x3d803c830898075845f4e73550e4e8a80943b943",
+   "f3": "0xe09612808e04c20bf54f92982e73b38c6d705d2a",
+   "l1": "0x881d3cceee4b34eae1b21d37671d5f9460c17587",
+   "l2": "0x89bb3b0eef8ee512b9784c14d93917455deb0a66",
+   "l3": "0x88b558829d943e16d0a53040d9be8178409a48c2"
+  },
+  "validators": [
+   "0x000000000000000000000000000000000000e000",
+   "0x000000000000000000000000000000000000e001",
+   "0x000000000000000000000000000000000000e002",
+   "0x000000000000000000000000000000000000e003",
+   "0x000000000000000000000000000000000000e004",
+   "0x000000000000000000000000000000000000e005",
+   "0x000000000000000000000000000000000000d006",
+   "0x000000000000000000000000000000000000e007",
+   "0x000000000000000000000000000000000000e008",
+   "0x000000000000000000000000000000000000e009",
+   "0x000000000000000000000000000000000000e00a",
+   "0x000000000000000000000000000000000000a002"
+  ]
+ },
+ "local_only": [
+  "random histories of the whole contract against my own program with sums of coins, partial settling, notice, collecting in every order and twice, taking back at both stages",
+  "30-day promises",
+  "spoiled answers",
+  "real Clarke days, the contract's reading code against my own reading",
+  "UNFINISHED to TAKEN_BACK with a moved clock",
+  "Clarke's rule different on the day before only (letter of the README: SUSPENDED)",
+  "a validator whose missed-duty program Clarke replaced"
+ ],
+ "cases": [
+  {
+   "id": "S1",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "read_network_day",
+   "args": [
+    18
+   ],
+   "expected": {
+    "active": 85,
+    "struck": 8,
+    "excused": false
+   },
+   "easy": true,
+   "why": "README sample"
+  },
+  {
+   "id": "S2",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "read_validator_day",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    18
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 3
+   },
+   "easy": true,
+   "why": "README sample"
+  },
+  {
+   "id": "S3",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "read_validator_day",
+   "args": [
+    "0x492f7bc85627b710740fae21e717479c4d0896a1",
+    18
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 1
+   },
+   "easy": true,
+   "why": "README sample"
+  },
+  {
+   "id": "S4",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "read_validator_day",
+   "args": [
+    "0x0ff444c2316222e30d1390207e0b40a5a4889637",
+    18
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": "README sample"
+  },
+  {
+   "id": "S5",
+   "copy": "H live rehearsal copy",
+   "who": "eve",
+   "call": "get_promise",
+   "args": [
+    1
+   ],
+   "expected": "a finished promise: 4 days, two suspended, two parts of 10 test GEN. Checked only when CLOSED",
+   "easy": true,
+   "why": "README sample, read only; open since attack 3"
+  },
+  {
+   "id": "S6",
+   "copy": "H live rehearsal copy",
+   "who": "eve",
+   "call": "next_step",
+   "args": [
+    1
+   ],
+   "expected": "an empty call. Checked only when CLOSED",
+   "easy": true,
+   "why": "README sample, read only; open since attack 3"
+  },
+  {
+   "id": "H ABS",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "read_validator_day",
+   "args": [
+    "0x85e39d3be31bab0eb243225fcffafb516b7067ac",
+    18
+   ],
+   "expected": {
+    "result": "ABSENT",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": "ABSENT on real records"
+  },
+  {
+   "id": "H N20",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "read_network_day",
+   "args": [
+    20
+   ],
+   "expected": {
+    "active": 90,
+    "struck": 2,
+    "missed_duties": 3,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 D17",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "read_validator_day",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    17
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 D19",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "read_validator_day",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    19
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 0,
+    "shares": "81527630709987868400"
+   },
+   "easy": true,
+   "why": "day 18 (S2) must have shares 81527630709987868400"
+  },
+  {
+   "id": "L1 D20",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "read_validator_day",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    20
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 fund",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "fund",
+   "args": [],
+   "expected": "balance grows by 8000000000000000000",
+   "easy": true,
+   "why": "value 8 GEN"
+  },
+  {
+   "id": "L1 open",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "open_promise",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    7000000000000000005,
+    17,
+    4,
+    2,
+    9,
+    37
+   ],
+   "expected": "accepted",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 settle",
+   "copy": "H live rehearsal copy",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "L1"
+   ],
+   "expected": {
+    "days": {
+     "17": "SERVED",
+     "18": "SUSPENDED",
+     "19": "SUSPENDED",
+     "20": "SERVED"
+    },
+    "parts": {
+     "18": "2590000000000000001",
+     "19": "2590000000000000001"
+    },
+    "state": "CLOSED",
+    "given_back": "1820000000000000003"
+   },
+   "easy": true,
+   "why": "changed code: closing in settle, last day free, all in one call"
+  },
+  {
+   "id": "L1 c1",
+   "copy": "H live rehearsal copy",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "L1",
+    19,
+    "0x9e70249fe5f41fe4fe3969c9fce6191a600fbe51"
+   ],
+   "expected": {
+    "collected": "1160423315567766448"
+   },
+   "easy": true,
+   "why": "the later day first"
+  },
+  {
+   "id": "L1 c2",
+   "copy": "H live rehearsal copy",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "L1",
+    18,
+    "0x9e70249fe5f41fe4fe3969c9fce6191a600fbe51"
+   ],
+   "expected": {
+    "collected": "1160423315567766448"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 c3",
+   "copy": "H live rehearsal copy",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "L1",
+    18,
+    "0xfa186dabb9f02a5bf2dd0b9205da9c68dfcaf051"
+   ],
+   "expected": {
+    "collected": "1429576684432233552"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 c4",
+   "copy": "H live rehearsal copy",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "L1",
+    19,
+    "0x9e70249fe5f41fe4fe3969c9fce6191a600fbe51"
+   ],
+   "expected": "refused C_NOTHING",
+   "easy": true,
+   "why": "second time"
+  },
+  {
+   "id": "L1 c5",
+   "copy": "H live rehearsal copy",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "L1",
+    18,
+    "0xe31bf1457430bebac51deb958e1aa1473ae3446d"
+   ],
+   "expected": "refused C_OWN",
+   "easy": true,
+   "why": "the owner holds 85.75 shares"
+  },
+  {
+   "id": "L1 withdraw",
+   "copy": "H live rehearsal copy",
+   "who": "l1",
+   "call": "withdraw",
+   "args": [],
+   "expected": {
+    "sent": "2819999999999999998"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "T1 fund",
+   "copy": "H live rehearsal copy",
+   "who": "l3",
+   "call": "fund",
+   "args": [],
+   "expected": "balance 1000000000000000000",
+   "easy": true,
+   "why": "value 1 GEN"
+  },
+  {
+   "id": "T1 open",
+   "copy": "H live rehearsal copy",
+   "who": "l3",
+   "call": "open_promise",
+   "args": [
+    "0x0ff444c2316222e30d1390207e0b40a5a4889637",
+    1000000000000000000,
+    24,
+    20,
+    0,
+    5,
+    10
+   ],
+   "expected": "accepted",
+   "easy": true,
+   "why": "today is day 23"
+  },
+  {
+   "id": "T1 stranger",
+   "copy": "H live rehearsal copy",
+   "who": "eve",
+   "call": "give_notice",
+   "args": [
+    "T1"
+   ],
+   "expected": "refused C_NOT_YOURS",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "T1 notice",
+   "copy": "H live rehearsal copy",
+   "who": "l3",
+   "call": "give_notice",
+   "args": [
+    "T1"
+   ],
+   "expected": {
+    "last_day": 30,
+    "notice": true
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "T1 early",
+   "copy": "H live rehearsal copy",
+   "who": "l3",
+   "call": "take_back",
+   "args": [
+    "T1"
+   ],
+   "expected": "refused C_WAIT",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "T1 back",
+   "copy": "H live rehearsal copy",
+   "who": "l3",
+   "call": "take_back",
+   "args": [
+    "T1"
+   ],
+   "expected": {
+    "state": "UNFINISHED",
+    "given_back": "1000000000000000000",
+    "left": "0"
+   },
+   "easy": true,
+   "why": "after 3600 seconds"
+  },
+  {
+   "id": "A1P2",
+   "copy": "H live rehearsal copy",
+   "who": "f3",
+   "call": "open_promise",
+   "args": [
+    "0xe7555f94fa780c740abb0eb07db122e286632d85",
+    3000000000000000001,
+    12,
+    3,
+    0,
+    60,
+    50
+   ],
+   "expected": "refused C_PERCENT",
+   "easy": true,
+   "why": "case P2 of attack 1 without the value that is gone"
+  },
+  {
+   "id": "A1P6",
+   "copy": "H live rehearsal copy",
+   "who": "f3",
+   "call": "open_promise",
+   "args": [
+    "0xe7555f94fa780c740abb0eb07db122e286632d85",
+    7000000000000000011,
+    16,
+    2,
+    0,
+    0,
+    100
+   ],
+   "expected": "refused C_PERCENT",
+   "easy": true,
+   "why": "case P6 of attack 1"
+  },
+  {
+   "id": "H true",
+   "copy": "H live rehearsal copy",
+   "who": "f3",
+   "call": "read_validator_day",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    true
+   ],
+   "expected": "refused C_DAY",
+   "easy": true,
+   "why": "true for 1"
+  },
+  {
+   "id": "MONEY",
+   "copy": "H live rehearsal copy",
+   "who": "s3",
+   "call": "settle",
+   "args": [
+    "T1"
+   ],
+   "expected": "with 0.5 GEN: the call fails and the 0.5 GEN comes back within about two minutes",
+   "easy": false,
+   "why": "fault 2 of attack 1"
+  },
+  {
+   "id": "R fund",
+   "copy": "R live real copy",
+   "who": "s2",
+   "call": "fund",
+   "args": [],
+   "expected": "balance 2000000000000000000",
+   "easy": true,
+   "why": "value 2 GEN"
+  },
+  {
+   "id": "R stranger",
+   "copy": "R live real copy",
+   "who": "s2",
+   "call": "open_promise",
+   "args": [
+    "0x0ff444c2316222e30d1390207e0b40a5a4889637",
+    1000000000000000000,
+    25,
+    2,
+    0,
+    5,
+    10
+   ],
+   "expected": "refused C_NOT_YOURS",
+   "easy": true,
+   "why": "with a balance"
+  },
+  {
+   "id": "R N22",
+   "copy": "R live real copy",
+   "who": "s2",
+   "call": "read_network_day",
+   "args": [
+    22
+   ],
+   "expected": "refused S_NOT_YET",
+   "easy": true,
+   "why": "day 24 has not begun"
+  },
+  {
+   "id": "R withdraw",
+   "copy": "R live real copy",
+   "who": "s2",
+   "call": "withdraw",
+   "args": [],
+   "expected": {
+    "sent": "2000000000000000000"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "UA N2",
+   "copy": "UA own copy, unchanged code, real Clarke",
+   "who": "f3",
+   "call": "read_network_day",
+   "args": [
+    2
+   ],
+   "expected": {
+    "active": 50,
+    "struck": 5,
+    "missed_duties": 13,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "UA N3",
+   "copy": "UA own copy, unchanged code, real Clarke",
+   "who": "f3",
+   "call": "read_network_day",
+   "args": [
+    3
+   ],
+   "expected": {
+    "active": 47,
+    "struck": 2,
+    "missed_duties": 4,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "UA N4",
+   "copy": "UA own copy, unchanged code, real Clarke",
+   "who": "f3",
+   "call": "read_network_day",
+   "args": [
+    4
+   ],
+   "expected": {
+    "active": 61,
+    "struck": 3,
+    "missed_duties": 9,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "U1",
+   "copy": "UA own copy, unchanged code, real Clarke",
+   "who": "f3",
+   "call": "read_validator_day",
+   "args": [
+    "0x813ced973883bec03d432e3e6e559591cd27310b",
+    3
+   ],
+   "expected": "refused S_NO_VALIDATOR",
+   "easy": true,
+   "why": "fault 1 of attack 1, U1 of attack 2"
+  },
+  {
+   "id": "U2",
+   "copy": "UA own copy, unchanged code, real Clarke",
+   "who": "f3",
+   "call": "read_validator_day",
+   "args": [
+    "0x711d111510af2bb35c3929b709677a1e9f8ffce2",
+    3
+   ],
+   "expected": "refused S_NO_VALIDATOR",
+   "easy": true,
+   "why": "U2 of attack 2"
+  },
+  {
+   "id": "U5b",
+   "copy": "UA own copy, unchanged code, real Clarke",
+   "who": "f3",
+   "call": "read_validator_day",
+   "args": [
+    "0xe1c5c0e96bf0f8de3ec36fdca790701a0362b61f",
+    3
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 3
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "U5",
+   "copy": "UA own copy, unchanged code, real Clarke",
+   "who": "f3",
+   "call": "read_validator_day",
+   "args": [
+    "0xe1c5c0e96bf0f8de3ec36fdca790701a0362b61f",
+    4
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 0,
+    "shares": "0"
+   },
+   "easy": true,
+   "why": "U5 of attack 2"
+  },
+  {
+   "id": "U6 fund",
+   "copy": "UA own copy, unchanged code, real Clarke",
+   "who": "f3",
+   "call": "fund",
+   "args": [],
+   "expected": "balance 1000000000000000001",
+   "easy": true,
+   "why": "value 1 GEN + 1"
+  },
+  {
+   "id": "U6 open",
+   "copy": "UA own copy, unchanged code, real Clarke",
+   "who": "f3",
+   "call": "open_promise",
+   "args": [
+    "0xe1c5c0e96bf0f8de3ec36fdca790701a0362b61f",
+    1000000000000000001,
+    3,
+    2,
+    0,
+    5,
+    10
+   ],
+   "expected": "accepted",
+   "easy": true,
+   "why": "U6 of attack 2"
+  },
+  {
+   "id": "U6 settle",
+   "copy": "UA own copy, unchanged code, real Clarke",
+   "who": "f3",
+   "call": "settle",
+   "args": [
+    "U6"
+   ],
+   "expected": {
+    "days": {
+     "3": "SUSPENDED",
+     "4": "SUSPENDED"
+    },
+    "parts": {},
+    "state": "CLOSED",
+    "given_back": "1000000000000000001"
+   },
+   "easy": true,
+   "why": "changed code: the last day is bad and nobody was staked"
+  },
+  {
+   "id": "X8",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "x1",
+   "call": "read_network_day",
+   "args": [
+    14
+   ],
+   "expected": "nothing stored (S_FAR or S_NOT_YET): every event list comes back empty for this sender",
+   "easy": false,
+   "why": "fault 4 of attack 1"
+  },
+  {
+   "id": "MA N11",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    11
+   ],
+   "expected": {
+    "active": 11,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MA N12",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    12
+   ],
+   "expected": {
+    "active": 11,
+    "struck": 2,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MA N13",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    13
+   ],
+   "expected": {
+    "active": 10,
+    "struck": 3,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MA N14",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    14
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 4,
+    "excused": true
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MA N15",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    15
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 2,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MA N16",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    16
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MA N17",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    17
+   ],
+   "expected": {
+    "active": 10,
+    "struck": 3,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MA N18",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    18
+   ],
+   "expected": {
+    "active": 11,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MB N16",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    16
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MB N17",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    17
+   ],
+   "expected": {
+    "active": 10,
+    "struck": 3,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MB N18",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    18
+   ],
+   "expected": {
+    "active": 11,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MB N19",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    19
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 2,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MB N20",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    20
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MB N21",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    21
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MB N22",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    22
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MB N23",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    23
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MB N24",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    24
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MB N25",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_network_day",
+   "args": [
+    25
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "MA fund",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "op",
+   "call": "fund",
+   "args": [],
+   "expected": "balance 4000000000000000000",
+   "easy": true,
+   "why": "value 4 GEN"
+  },
+  {
+   "id": "M1 D12",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e000",
+    12
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 1,
+    "shares": "7"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M1 D13",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e000",
+    13
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 2,
+    "shares": "7"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M1 D14",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e000",
+    14
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "strikes": 3
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M1 D15",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e000",
+    15
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "strikes": 1
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M1 D16",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e000",
+    16
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 4,
+    "shares": "7"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M1 D17",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e000",
+    17
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 2,
+    "shares": "304"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M1 D18",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e000",
+    18
+   ],
+   "expected": {
+    "result": "ABSENT",
+    "strikes": 0,
+    "shares": "300"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M1 open",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "op",
+   "call": "open_promise",
+   "args": [
+    "0x000000000000000000000000000000000000e000",
+    1000000000000000007,
+    12,
+    7,
+    1,
+    7,
+    33
+   ],
+   "expected": "accepted",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M1 settle",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "M1"
+   ],
+   "expected": {
+    "days": {
+     "12": "MISSED",
+     "13": "MISSED",
+     "14": "EXCUSED",
+     "15": "EXCUSED",
+     "16": "SUSPENDED",
+     "17": "SUSPENDED",
+     "18": "ABSENT"
+    },
+    "parts": {
+     "13": "70000000000000000",
+     "16": "330000000000000002",
+     "17": "330000000000000002",
+     "18": "270000000000000003"
+    },
+    "state": "CLOSED",
+    "given_back": "0",
+    "left": "0"
+   },
+   "easy": true,
+   "why": "changed code: five kinds of day in one call, the last day is bad, the deposit runs out on it"
+  },
+  {
+   "id": "M1 c18s1",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M1",
+    18,
+    "s1"
+   ],
+   "expected": {
+    "collected": "270000000000000003"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M1 c13s2",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M1",
+    13,
+    "s2"
+   ],
+   "expected": {
+    "collected": "40000000000000000"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M1 c17s2",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M1",
+    17,
+    "s2"
+   ],
+   "expected": {
+    "collected": "4342105263157894"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M1 c18s2",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M1",
+    18,
+    "s2"
+   ],
+   "expected": "refused C_NOT_STAKED",
+   "easy": true,
+   "why": "left exactly when day 18 began"
+  },
+  {
+   "id": "M1 c18s1 again",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M1",
+    18,
+    "s1"
+   ],
+   "expected": "refused C_NOTHING",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M2 D12",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e001",
+    12
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 3,
+    "shares": "8"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M2 D13",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e001",
+    13
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 0,
+    "shares": "16"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M2 D14",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e001",
+    14
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M2 D15",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e001",
+    15
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 2,
+    "shares": "16"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M2 open",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "op",
+   "call": "open_promise",
+   "args": [
+    "0x000000000000000000000000000000000000e001",
+    2000000000000000001,
+    12,
+    4,
+    0,
+    9,
+    41
+   ],
+   "expected": "accepted",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M2 settle a",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "M2"
+   ],
+   "expected": {
+    "settled days": [
+     12
+    ],
+    "state": "RUNNING",
+    "given_back": "0"
+   },
+   "easy": true,
+   "why": "changed code: after day 12 only"
+  },
+  {
+   "id": "M2 c12s3",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M2",
+    12,
+    "s3"
+   ],
+   "expected": {
+    "collected": "615000000000000000"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M2 settle b",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "M2"
+   ],
+   "expected": {
+    "settled days": [
+     13,
+     14
+    ],
+    "state": "RUNNING"
+   },
+   "easy": true,
+   "why": "after days 13 and 14"
+  },
+  {
+   "id": "M2 c12s3 again",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M2",
+    12,
+    "s3"
+   ],
+   "expected": "refused C_NOTHING",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M2 c13s3",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M2",
+    13,
+    "s3"
+   ],
+   "expected": "refused C_OWN",
+   "easy": false,
+   "why": "became the operator when day 13 began; the day before it was an outside staker"
+  },
+  {
+   "id": "M2 settle c",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "M2"
+   ],
+   "expected": {
+    "settled days": [
+     15
+    ],
+    "days": {
+     "12": "SUSPENDED",
+     "13": "SUSPENDED",
+     "14": "EXCUSED",
+     "15": "MISSED"
+    },
+    "parts": {
+     "12": "820000000000000000",
+     "13": "820000000000000000",
+     "15": "180000000000000000"
+    },
+    "state": "CLOSED",
+    "given_back": "180000000000000001",
+    "left": "0"
+   },
+   "easy": true,
+   "why": "the whole promise; closing in the third call, the last day is bad"
+  },
+  {
+   "id": "M2 settle d",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "M2"
+   ],
+   "expected": "refused C_ENDED",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M2 c13op",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M2",
+    13,
+    "op"
+   ],
+   "expected": {
+    "collected": "461250000000000000"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M2 explain",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "op",
+   "call": "explain",
+   "args": [
+    "M2",
+    13,
+    "2026-12-14 20:00",
+    "2026-12-14 21:00",
+    "SERVER"
+   ],
+   "expected": {
+    "note": 1
+   },
+   "easy": true,
+   "why": "day 13 of this chain runs from 2026-12-14 14:40 to 2026-12-15 14:40"
+  },
+  {
+   "id": "M2 back",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "op",
+   "call": "take_back",
+   "args": [
+    "M2"
+   ],
+   "expected": {
+    "state": "TAKEN_BACK",
+    "unclaimed": "743750000000000000"
+   },
+   "easy": true,
+   "why": "after 3600 seconds"
+  },
+  {
+   "id": "M2 late",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M2",
+    12,
+    "s1"
+   ],
+   "expected": "refused C_TOO_LATE",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "V7 D16",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e007",
+    16
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": false,
+   "why": "Clarke's admin sets the running day's counter back from 3 to 0"
+  },
+  {
+   "id": "V7 D17",
+   "copy": "MA own copy, unchanged code except that the chain is made up",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e007",
+    17
+   ],
+   "expected": {
+    "result": "ABSENT",
+    "strikes": 0,
+    "shares": "0"
+   },
+   "easy": false,
+   "why": "and the validator stays off the list the day after"
+  },
+  {
+   "id": "MB fund",
+   "copy": "MB a second copy of MA",
+   "who": "op",
+   "call": "fund",
+   "args": [],
+   "expected": "balance 4000000000000000000",
+   "easy": true,
+   "why": "value 4 GEN"
+  },
+  {
+   "id": "MB fund2",
+   "copy": "MB a second copy of MA",
+   "who": "own",
+   "call": "fund",
+   "args": [],
+   "expected": "balance 8000000000000000000",
+   "easy": true,
+   "why": "value 8 GEN"
+  },
+  {
+   "id": "M4 D17",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e004",
+    17
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M4 D18",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e004",
+    18
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 1,
+    "shares": "1"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M4 D19",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e004",
+    19
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 3,
+    "shares": "1"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M4 D20",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e004",
+    20
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 0,
+    "shares": "3"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M4 open",
+   "copy": "MB a second copy of MA",
+   "who": "op",
+   "call": "open_promise",
+   "args": [
+    "0x000000000000000000000000000000000000e004",
+    3000000000000000002,
+    17,
+    14,
+    1,
+    13,
+    57
+   ],
+   "expected": "accepted",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M4 settle a",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "M4"
+   ],
+   "expected": {
+    "settled days": [
+     17
+    ],
+    "state": "RUNNING",
+    "given_back": "0"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M4 notice",
+   "copy": "MB a second copy of MA",
+   "who": "op",
+   "call": "give_notice",
+   "args": [
+    "M4"
+   ],
+   "expected": {
+    "last_day": 20,
+    "notice": true
+   },
+   "easy": true,
+   "why": "today is day 13 for this sender"
+  },
+  {
+   "id": "M4 settle b",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "M4"
+   ],
+   "expected": {
+    "settled days": [
+     18,
+     19,
+     20
+    ],
+    "days": {
+     "17": "SERVED",
+     "18": "MISSED",
+     "19": "SUSPENDED",
+     "20": "SUSPENDED"
+    },
+    "parts": {
+     "19": "1710000000000000001",
+     "20": "1290000000000000001"
+    },
+    "state": "CLOSED",
+    "given_back": "0",
+    "left": "0"
+   },
+   "easy": true,
+   "why": "changed code: closing after a notice, the last day is bad and the deposit runs out"
+  },
+  {
+   "id": "M4 c20s2",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M4",
+    20,
+    "s2"
+   ],
+   "expected": {
+    "collected": "860000000000000000"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M4 c19s1",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M4",
+    19,
+    "s1"
+   ],
+   "expected": {
+    "collected": "1710000000000000001"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M5 D24",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e005",
+    24
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 3,
+    "shares": "3000000000000000000000001"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M5 D25",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000e005",
+    25
+   ],
+   "expected": "refused S_RULES",
+   "easy": false,
+   "why": ""
+  },
+  {
+   "id": "M5 open",
+   "copy": "MB a second copy of MA",
+   "who": "own",
+   "call": "open_promise",
+   "args": [
+    "0x000000000000000000000000000000000000e005",
+    1000000000000000003,
+    24,
+    2,
+    0,
+    3,
+    17
+   ],
+   "expected": "accepted",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M5 settle",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "M5"
+   ],
+   "expected": {
+    "days": {
+     "24": "SUSPENDED"
+    },
+    "parts": {
+     "24": "170000000000000000"
+    },
+    "state": "RUNNING",
+    "given_back": "0",
+    "left": "830000000000000003"
+   },
+   "easy": true,
+   "why": "day 25 can never be read: Clarke's rule is another one when day 27 begins"
+  },
+  {
+   "id": "M5 back",
+   "copy": "MB a second copy of MA",
+   "who": "own",
+   "call": "take_back",
+   "args": [
+    "M5"
+   ],
+   "expected": {
+    "state": "UNFINISHED",
+    "given_back": "830000000000000003",
+    "left": "0"
+   },
+   "easy": true,
+   "why": "after 3600 seconds"
+  },
+  {
+   "id": "M5 settle2",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "M5"
+   ],
+   "expected": "refused C_ENDED",
+   "easy": true,
+   "why": "after take_back"
+  },
+  {
+   "id": "M5 c24s2",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M5",
+    24,
+    "s2"
+   ],
+   "expected": {
+    "collected": "113333333333333333"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M5 c24s1",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M5",
+    24,
+    "s1"
+   ],
+   "expected": {
+    "collected": "56666666666666666"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M5 c24s1 again",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "collect",
+   "args": [
+    "M5",
+    24,
+    "s1"
+   ],
+   "expected": "refused C_NOTHING",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "P2 D17",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000a002",
+    17
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "P2 D18",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000a002",
+    18
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "P2 D19",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000a002",
+    19
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 1,
+    "shares": "4"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "P2 open",
+   "copy": "MB a second copy of MA",
+   "who": "own",
+   "call": "open_promise",
+   "args": [
+    "0x000000000000000000000000000000000000a002",
+    2000000000000000007,
+    17,
+    3,
+    0,
+    11,
+    20
+   ],
+   "expected": "accepted",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "P2 settle",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "P2"
+   ],
+   "expected": {
+    "days": {
+     "17": "SERVED",
+     "18": "SERVED",
+     "19": "MISSED"
+    },
+    "parts": {
+     "19": "220000000000000000"
+    },
+    "state": "CLOSED",
+    "given_back": "1780000000000000007",
+    "left": "0"
+   },
+   "easy": true,
+   "why": "wrong payment of attack 3, same validator, days, deposit and percentages"
+  },
+  {
+   "id": "Q6 D22",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d006",
+    22
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q6 D23",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d006",
+    23
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 2,
+    "shares": "1"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q6 open",
+   "copy": "MB a second copy of MA",
+   "who": "own",
+   "call": "open_promise",
+   "args": [
+    "0x000000000000000000000000000000000000d006",
+    2000000000000000000,
+    22,
+    2,
+    2,
+    10,
+    30
+   ],
+   "expected": "accepted",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q6 settle",
+   "copy": "MB a second copy of MA",
+   "who": "eve",
+   "call": "settle",
+   "args": [
+    "Q6"
+   ],
+   "expected": {
+    "days": {
+     "22": "SERVED",
+     "23": "MISSED"
+    },
+    "parts": {},
+    "state": "CLOSED",
+    "given_back": "2000000000000000000",
+    "left": "0"
+   },
+   "easy": true,
+   "why": "wrong payment of attack 4, same validator, days, deposit and percentages"
+  }
+ ]
+}

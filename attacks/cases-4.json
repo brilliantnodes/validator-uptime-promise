@@ -1,0 +1,2632 @@
+{
+ "made_up_chain": {
+  "days": "day d starts at block 100000+(d-10)*1000, 12 validators, all active",
+  "ordinary penalty": "1%, on day 23 2%",
+  "missed duties (day, validator, how many, offset, day of the penalty)": [
+   [
+    12,
+    0,
+    1,
+    0,
+    11
+   ],
+   [
+    13,
+    0,
+    1,
+    1,
+    12
+   ],
+   [
+    14,
+    0,
+    1,
+    2,
+    13
+   ],
+   [
+    12,
+    1,
+    2,
+    0,
+    11
+   ],
+   [
+    12,
+    1,
+    3,
+    500,
+    12
+   ],
+   [
+    14,
+    2,
+    1,
+    500,
+    14
+   ],
+   [
+    13,
+    3,
+    1,
+    0,
+    12
+   ],
+   [
+    14,
+    3,
+    1,
+    0,
+    13
+   ],
+   [
+    15,
+    4,
+    3,
+    0,
+    14
+   ],
+   [
+    16,
+    5,
+    1,
+    500,
+    16
+   ],
+   [
+    23,
+    6,
+    2,
+    500,
+    23
+   ],
+   [
+    15,
+    8,
+    1,
+    500,
+    15
+   ],
+   [
+    15,
+    9,
+    1,
+    500,
+    15
+   ],
+   [
+    15,
+    10,
+    1,
+    500,
+    15
+   ],
+   [
+    16,
+    8,
+    1,
+    500,
+    16
+   ],
+   [
+    16,
+    9,
+    1,
+    500,
+    16
+   ],
+   [
+    26,
+    7,
+    1,
+    500,
+    26
+   ],
+   [
+    28,
+    7,
+    1,
+    3,
+    27
+   ],
+   [
+    28,
+    7,
+    3,
+    500,
+    28
+   ],
+   [
+    19,
+    11,
+    1,
+    0,
+    18
+   ],
+   [
+    20,
+    11,
+    1,
+    1,
+    19
+   ]
+  ],
+  "other penalties (day booked, validator, first day on which it shows, size)": [
+   [
+    13,
+    1,
+    14,
+    500
+   ],
+   [
+    12,
+    2,
+    13,
+    100
+   ],
+   [
+    14,
+    3,
+    15,
+    100
+   ],
+   [
+    15,
+    4,
+    16,
+    1000
+   ],
+   [
+    15,
+    5,
+    16,
+    500
+   ],
+   [
+    16,
+    5,
+    17,
+    500
+   ],
+   [
+    26,
+    7,
+    29,
+    500
+   ],
+   [
+    27,
+    7,
+    31,
+    900
+   ]
+  ],
+  "shares": {
+   "0": {
+    "s1": [
+     [
+      0,
+      3
+     ]
+    ],
+    "s2": [
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   "1": {
+    "s1": [
+     [
+      0,
+      2
+     ]
+    ],
+    "s2": [
+     [
+      103000,
+      5
+     ]
+    ],
+    "op": [
+     [
+      0,
+      9
+     ]
+    ]
+   },
+   "2": {
+    "s1": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "3": {
+    "s1": [
+     [
+      0,
+      1
+     ]
+    ],
+    "s2": [
+     [
+      104000,
+      6
+     ]
+    ]
+   },
+   "4": {
+    "s1": [
+     [
+      0,
+      5
+     ]
+    ],
+    "s2": [
+     [
+      105001,
+      8
+     ]
+    ]
+   },
+   "5": {
+    "s2": [
+     [
+      0,
+      3
+     ]
+    ],
+    "s1": [
+     [
+      107000,
+      4
+     ]
+    ]
+   },
+   "6": {
+    "s1": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "11": {
+    "s1": [
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   "7": {
+    "s1": [
+     [
+      0,
+      2
+     ]
+    ],
+    "s2": [
+     [
+      117000,
+      1
+     ]
+    ]
+   }
+  },
+  "30-day histories (day, validator, how many, offset, day of the penalty)": [
+   [
+    18,
+    8,
+    1,
+    0,
+    17
+   ],
+   [
+    19,
+    8,
+    1,
+    0,
+    18
+   ],
+   [
+    19,
+    8,
+    1,
+    1,
+    18
+   ],
+   [
+    19,
+    8,
+    1,
+    2,
+    18
+   ],
+   [
+    19,
+    8,
+    1,
+    3,
+    18
+   ],
+   [
+    20,
+    8,
+    1,
+    500,
+    20
+   ],
+   [
+    22,
+    8,
+    1,
+    0,
+    21
+   ],
+   [
+    23,
+    8,
+    1,
+    0,
+    22
+   ],
+   [
+    24,
+    8,
+    1,
+    500,
+    24
+   ],
+   [
+    25,
+    8,
+    1,
+    0,
+    24
+   ],
+   [
+    27,
+    8,
+    1,
+    500,
+    27
+   ],
+   [
+    27,
+    8,
+    1,
+    501,
+    27
+   ],
+   [
+    27,
+    8,
+    1,
+    2,
+    26
+   ],
+   [
+    27,
+    8,
+    1,
+    3,
+    26
+   ],
+   [
+    28,
+    8,
+    1,
+    500,
+    28
+   ],
+   [
+    28,
+    8,
+    1,
+    501,
+    28
+   ],
+   [
+    28,
+    8,
+    1,
+    502,
+    28
+   ],
+   [
+    28,
+    8,
+    1,
+    3,
+    27
+   ],
+   [
+    29,
+    8,
+    1,
+    0,
+    28
+   ],
+   [
+    29,
+    8,
+    1,
+    1,
+    28
+   ],
+   [
+    29,
+    8,
+    1,
+    2,
+    28
+   ],
+   [
+    30,
+    8,
+    1,
+    0,
+    29
+   ],
+   [
+    32,
+    8,
+    1,
+    500,
+    32
+   ],
+   [
+    32,
+    8,
+    1,
+    1,
+    31
+   ],
+   [
+    32,
+    8,
+    1,
+    2,
+    31
+   ],
+   [
+    33,
+    8,
+    1,
+    500,
+    33
+   ],
+   [
+    33,
+    8,
+    1,
+    501,
+    33
+   ],
+   [
+    33,
+    8,
+    1,
+    2,
+    32
+   ],
+   [
+    33,
+    8,
+    1,
+    3,
+    32
+   ],
+   [
+    34,
+    8,
+    1,
+    0,
+    33
+   ],
+   [
+    34,
+    8,
+    1,
+    1,
+    33
+   ],
+   [
+    34,
+    8,
+    1,
+    2,
+    33
+   ],
+   [
+    35,
+    8,
+    1,
+    500,
+    35
+   ],
+   [
+    39,
+    8,
+    1,
+    500,
+    39
+   ],
+   [
+    39,
+    8,
+    1,
+    1,
+    38
+   ],
+   [
+    40,
+    8,
+    1,
+    500,
+    40
+   ],
+   [
+    40,
+    8,
+    1,
+    501,
+    40
+   ],
+   [
+    40,
+    8,
+    1,
+    2,
+    39
+   ],
+   [
+    41,
+    8,
+    1,
+    0,
+    40
+   ],
+   [
+    41,
+    8,
+    1,
+    1,
+    40
+   ],
+   [
+    41,
+    8,
+    1,
+    2,
+    40
+   ],
+   [
+    41,
+    8,
+    1,
+    503,
+    41
+   ],
+   [
+    42,
+    8,
+    1,
+    0,
+    41
+   ],
+   [
+    43,
+    8,
+    1,
+    500,
+    43
+   ],
+   [
+    43,
+    8,
+    1,
+    1,
+    42
+   ],
+   [
+    44,
+    8,
+    1,
+    0,
+    43
+   ],
+   [
+    44,
+    8,
+    1,
+    1,
+    43
+   ],
+   [
+    44,
+    8,
+    1,
+    502,
+    44
+   ],
+   [
+    45,
+    8,
+    1,
+    0,
+    44
+   ],
+   [
+    45,
+    8,
+    1,
+    501,
+    45
+   ],
+   [
+    45,
+    8,
+    1,
+    502,
+    45
+   ],
+   [
+    45,
+    8,
+    1,
+    3,
+    44
+   ],
+   [
+    46,
+    8,
+    1,
+    500,
+    46
+   ],
+   [
+    47,
+    8,
+    1,
+    0,
+    46
+   ],
+   [
+    49,
+    8,
+    1,
+    500,
+    49
+   ],
+   [
+    50,
+    8,
+    1,
+    500,
+    50
+   ],
+   [
+    51,
+    8,
+    1,
+    0,
+    50
+   ],
+   [
+    52,
+    8,
+    1,
+    0,
+    51
+   ],
+   [
+    18,
+    9,
+    1,
+    500,
+    18
+   ],
+   [
+    19,
+    9,
+    1,
+    500,
+    19
+   ],
+   [
+    19,
+    9,
+    1,
+    501,
+    19
+   ],
+   [
+    20,
+    9,
+    1,
+    500,
+    20
+   ],
+   [
+    20,
+    9,
+    1,
+    1,
+    19
+   ],
+   [
+    20,
+    9,
+    1,
+    2,
+    19
+   ],
+   [
+    20,
+    9,
+    1,
+    3,
+    19
+   ],
+   [
+    21,
+    9,
+    1,
+    0,
+    20
+   ],
+   [
+    22,
+    9,
+    1,
+    500,
+    22
+   ],
+   [
+    22,
+    9,
+    1,
+    1,
+    21
+   ],
+   [
+    22,
+    9,
+    1,
+    2,
+    21
+   ],
+   [
+    24,
+    9,
+    1,
+    0,
+    23
+   ],
+   [
+    24,
+    9,
+    1,
+    501,
+    24
+   ],
+   [
+    25,
+    9,
+    1,
+    500,
+    25
+   ],
+   [
+    26,
+    9,
+    1,
+    0,
+    25
+   ],
+   [
+    26,
+    9,
+    1,
+    501,
+    26
+   ],
+   [
+    26,
+    9,
+    1,
+    2,
+    25
+   ],
+   [
+    27,
+    9,
+    1,
+    0,
+    26
+   ],
+   [
+    30,
+    9,
+    1,
+    0,
+    29
+   ],
+   [
+    30,
+    9,
+    1,
+    501,
+    30
+   ],
+   [
+    30,
+    9,
+    1,
+    2,
+    29
+   ],
+   [
+    30,
+    9,
+    1,
+    3,
+    29
+   ],
+   [
+    31,
+    9,
+    1,
+    0,
+    30
+   ],
+   [
+    31,
+    9,
+    1,
+    1,
+    30
+   ],
+   [
+    34,
+    9,
+    1,
+    0,
+    33
+   ],
+   [
+    34,
+    9,
+    1,
+    501,
+    34
+   ],
+   [
+    34,
+    9,
+    1,
+    502,
+    34
+   ],
+   [
+    35,
+    9,
+    1,
+    0,
+    34
+   ],
+   [
+    36,
+    9,
+    1,
+    0,
+    35
+   ],
+   [
+    37,
+    9,
+    1,
+    0,
+    36
+   ],
+   [
+    37,
+    9,
+    1,
+    1,
+    36
+   ],
+   [
+    38,
+    9,
+    1,
+    500,
+    38
+   ],
+   [
+    39,
+    9,
+    1,
+    500,
+    39
+   ],
+   [
+    39,
+    9,
+    1,
+    1,
+    38
+   ],
+   [
+    42,
+    9,
+    1,
+    0,
+    41
+   ],
+   [
+    43,
+    9,
+    1,
+    0,
+    42
+   ],
+   [
+    43,
+    9,
+    1,
+    1,
+    42
+   ],
+   [
+    43,
+    9,
+    1,
+    502,
+    43
+   ],
+   [
+    44,
+    9,
+    1,
+    0,
+    43
+   ],
+   [
+    45,
+    9,
+    1,
+    0,
+    44
+   ],
+   [
+    46,
+    9,
+    1,
+    0,
+    45
+   ],
+   [
+    46,
+    9,
+    1,
+    501,
+    46
+   ],
+   [
+    46,
+    9,
+    1,
+    502,
+    46
+   ],
+   [
+    47,
+    9,
+    1,
+    500,
+    47
+   ],
+   [
+    47,
+    9,
+    1,
+    1,
+    46
+   ],
+   [
+    47,
+    9,
+    1,
+    2,
+    46
+   ],
+   [
+    47,
+    9,
+    1,
+    3,
+    46
+   ],
+   [
+    48,
+    9,
+    1,
+    500,
+    48
+   ],
+   [
+    48,
+    9,
+    1,
+    501,
+    48
+   ],
+   [
+    48,
+    9,
+    1,
+    2,
+    47
+   ],
+   [
+    49,
+    9,
+    1,
+    0,
+    48
+   ],
+   [
+    49,
+    9,
+    1,
+    501,
+    49
+   ],
+   [
+    49,
+    9,
+    1,
+    2,
+    48
+   ],
+   [
+    49,
+    9,
+    1,
+    3,
+    48
+   ],
+   [
+    50,
+    9,
+    1,
+    500,
+    50
+   ],
+   [
+    51,
+    9,
+    1,
+    500,
+    51
+   ],
+   [
+    51,
+    9,
+    1,
+    1,
+    50
+   ],
+   [
+    51,
+    9,
+    1,
+    2,
+    50
+   ],
+   [
+    51,
+    9,
+    1,
+    3,
+    50
+   ],
+   [
+    52,
+    9,
+    1,
+    500,
+    52
+   ]
+  ],
+  "30-day other penalties": [
+   [
+    33,
+    9,
+    34,
+    500
+   ]
+  ]
+ },
+ "local_only": [
+  "Q2: a serious 1% hidden by one duty on the day after (README limit)",
+  "Q5: two equal serious penalties, the earliest day is paid",
+  "random histories of the whole contract against my program",
+  "full 30-day promises"
+ ],
+ "cases": [
+  {
+   "id": "S1",
+   "copy": "live rehearsal copy",
+   "call": "read_network_day",
+   "args": [
+    18
+   ],
+   "expected": {
+    "active": 85,
+    "struck": 8,
+    "excused": false
+   },
+   "easy": true,
+   "why": "README sample"
+  },
+  {
+   "id": "S2",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    18
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 3
+   },
+   "easy": true,
+   "why": "README sample"
+  },
+  {
+   "id": "S3",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x492f7bc85627b710740fae21e717479c4d0896a1",
+    18
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 1
+   },
+   "easy": true,
+   "why": "README sample"
+  },
+  {
+   "id": "S4",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x0ff444c2316222e30d1390207e0b40a5a4889637",
+    18
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": "README sample"
+  },
+  {
+   "id": "S5",
+   "copy": "live rehearsal copy",
+   "call": "get_promise",
+   "args": [
+    1
+   ],
+   "expected": "finished promise: 4 days, two suspended, two parts of 10 test GEN. Checked only when its state is CLOSED",
+   "easy": true,
+   "why": "README sample; failed in attack 3; read only"
+  },
+  {
+   "id": "S6",
+   "copy": "live rehearsal copy",
+   "call": "next_step",
+   "args": [
+    1
+   ],
+   "expected": "an empty call. Checked only when the state is CLOSED",
+   "easy": true,
+   "why": "README sample; failed in attack 3; read only"
+  },
+  {
+   "id": "H ABS",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x85e39d3be31bab0eb243225fcffafb516b7067ac",
+    18
+   ],
+   "expected": {
+    "result": "ABSENT",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": "fourth result on real records"
+  },
+  {
+   "id": "L1 D17",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0xe7555f94fa780c740abb0eb07db122e286632d85",
+    17
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 3,
+    "shares": "42000000000000000000"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 D18",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0xe7555f94fa780c740abb0eb07db122e286632d85",
+    18
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 0,
+    "shares": "42000000000000000000"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 open",
+   "copy": "live rehearsal copy",
+   "call": "open_promise",
+   "args": [
+    "0xe7555f94fa780c740abb0eb07db122e286632d85",
+    5000000000000000003,
+    17,
+    2,
+    0,
+    9,
+    21,
+    34
+   ],
+   "expected": "accepted (after fund of 7 GEN by the same account)",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 settle",
+   "copy": "live rehearsal copy",
+   "call": "settle",
+   "args": [
+    "L1"
+   ],
+   "expected": {
+    "17": "1050000000000000000",
+    "18": "1050000000000000000"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 check",
+   "copy": "live rehearsal copy",
+   "call": "check_penalties",
+   "args": [
+    "L1"
+   ],
+   "expected": {
+    "serious": [],
+    "given_back": "2900000000000000003"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 collect",
+   "copy": "live rehearsal copy",
+   "call": "collect",
+   "args": [
+    "L1",
+    17,
+    "0x5de1700ef2ba99f23927874fbf0131c85a3576f8"
+   ],
+   "expected": {
+    "collected": "1050000000000000000"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "L1 withdraw",
+   "copy": "live rehearsal copy",
+   "call": "withdraw",
+   "args": [],
+   "expected": {
+    "sent": "4900000000000000000"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "T1 open",
+   "copy": "live rehearsal copy",
+   "call": "open_promise",
+   "args": [
+    "0x0ff444c2316222e30d1390207e0b40a5a4889637",
+    1000000000000000000,
+    26,
+    20,
+    0,
+    5,
+    10,
+    50
+   ],
+   "expected": "accepted",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "T1 notice",
+   "copy": "live rehearsal copy",
+   "call": "give_notice",
+   "args": [
+    "T1"
+   ],
+   "expected": {
+    "last_day": 30,
+    "notice": true
+   },
+   "easy": true,
+   "why": "today is day 23 on Clarke"
+  },
+  {
+   "id": "T1 early",
+   "copy": "live rehearsal copy",
+   "call": "take_back",
+   "args": [
+    "T1"
+   ],
+   "expected": "refused C_WAIT",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "T1 back",
+   "copy": "live rehearsal copy",
+   "call": "take_back",
+   "args": [
+    "T1"
+   ],
+   "expected": {
+    "state": "UNFINISHED",
+    "given_back": "1000000000000000000"
+   },
+   "easy": true,
+   "why": "after 3600 seconds"
+  },
+  {
+   "id": "A1P2",
+   "copy": "live rehearsal copy",
+   "call": "open_promise",
+   "args": [
+    "0xe7555f94fa780c740abb0eb07db122e286632d85",
+    3000000000000000001,
+    12,
+    3,
+    0,
+    5,
+    60,
+    50
+   ],
+   "expected": "refused C_PERCENT: the README names this rule",
+   "easy": true,
+   "why": "case P2 of attack 1, same numbers"
+  },
+  {
+   "id": "A1P6",
+   "copy": "live rehearsal copy",
+   "call": "open_promise",
+   "args": [
+    "0xe7555f94fa780c740abb0eb07db122e286632d85",
+    7000000000000000011,
+    16,
+    2,
+    0,
+    0,
+    0,
+    100
+   ],
+   "expected": "refused C_PERCENT: the README names this rule",
+   "easy": true,
+   "why": "case P6 of attack 1, same numbers"
+  },
+  {
+   "id": "MONEY",
+   "copy": "live rehearsal copy",
+   "call": "settle with 0.5 GEN",
+   "args": [
+    "T1"
+   ],
+   "expected": "the call fails and Studio gives the 0.5 GEN back within about two minutes",
+   "easy": false,
+   "why": "README fault 2 of attack 1"
+  },
+  {
+   "id": "M1",
+   "copy": "live real copy",
+   "call": "open_promise by a stranger with a funded balance",
+   "args": [
+    "0x0ff444c2316222e30d1390207e0b40a5a4889637",
+    1000000000000000000,
+    25,
+    2,
+    0,
+    5,
+    10,
+    50
+   ],
+   "expected": "refused C_NOT_YOURS",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M2",
+   "copy": "live real copy",
+   "call": "read_network_day",
+   "args": [
+    22
+   ],
+   "expected": "refused S_NOT_YET: day 24 has not begun",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "M3",
+   "copy": "live real copy",
+   "call": "withdraw",
+   "args": [],
+   "expected": {
+    "sent": "1000000000000000000"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "UA N2",
+   "copy": "own copy UA, real Clarke, with one extra method that runs only the contract's own last look",
+   "call": "read_network_day",
+   "args": [
+    2
+   ],
+   "expected": "active and struck as in attack 2",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "UA N3",
+   "copy": "own copy UA, real Clarke, with one extra method that runs only the contract's own last look",
+   "call": "read_network_day",
+   "args": [
+    3
+   ],
+   "expected": {
+    "active": 47,
+    "struck": 2,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "UA N4",
+   "copy": "own copy UA, real Clarke, with one extra method that runs only the contract's own last look",
+   "call": "read_network_day",
+   "args": [
+    4
+   ],
+   "expected": {
+    "active": 61,
+    "struck": 3,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "UA N5",
+   "copy": "own copy UA, real Clarke, with one extra method that runs only the contract's own last look",
+   "call": "read_network_day",
+   "args": [
+    5
+   ],
+   "expected": "stored, not excused",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "U1",
+   "copy": "own copy UA, real Clarke, with one extra method that runs only the contract's own last look",
+   "call": "read_validator_day",
+   "args": [
+    "0x813ced973883bec03d432e3e6e559591cd27310b",
+    3
+   ],
+   "expected": "refused S_NO_VALIDATOR",
+   "easy": true,
+   "why": "fault 1 of attack 1, U1 of attack 2"
+  },
+  {
+   "id": "U2",
+   "copy": "own copy UA, real Clarke, with one extra method that runs only the contract's own last look",
+   "call": "read_validator_day",
+   "args": [
+    "0x711d111510af2bb35c3929b709677a1e9f8ffce2",
+    3
+   ],
+   "expected": "refused S_NO_VALIDATOR",
+   "easy": true,
+   "why": "U2 of attack 2"
+  },
+  {
+   "id": "U5",
+   "copy": "own copy UA, real Clarke, with one extra method that runs only the contract's own last look",
+   "call": "read_validator_day",
+   "args": [
+    "0xe1c5c0e96bf0f8de3ec36fdca790701a0362b61f",
+    4
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": "U5 of attack 2"
+  },
+  {
+   "id": "U5b",
+   "copy": "own copy UA, real Clarke, with one extra method that runs only the contract's own last look",
+   "call": "read_validator_day",
+   "args": [
+    "0xe1c5c0e96bf0f8de3ec36fdca790701a0362b61f",
+    3
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 3
+   },
+   "easy": true,
+   "why": "needed by U6"
+  },
+  {
+   "id": "U6",
+   "copy": "own copy UA, real Clarke, with one extra method that runs only the contract's own last look",
+   "call": "open(E1, 1 GEN + 1, 3, 2 days, 0 free, 5, 10, 50); settle; check_penalties",
+   "args": [
+    "0xe1c5c0e96bf0f8de3ec36fdca790701a0362b61f",
+    1000000000000000001,
+    3,
+    2,
+    0,
+    5,
+    10,
+    50
+   ],
+   "expected": {
+    "days": {
+     "3": "SUSPENDED",
+     "4": "SUSPENDED"
+    },
+    "serious": [],
+    "given_back": "1000000000000000001"
+   },
+   "easy": true,
+   "why": "U6 of attack 2; a real penalty booked the day before"
+  },
+  {
+   "id": "LL1",
+   "copy": "own copy UA, real Clarke, with one extra method that runs only the contract's own last look",
+   "call": "last look",
+   "args": [
+    "0x920f7892a4dfd1c4b8fdbce43b0ce43f9e3bfdc9",
+    14,
+    20
+   ],
+   "expected": {
+    "serious": []
+   },
+   "easy": true,
+   "why": "undetermined in attack 2"
+  },
+  {
+   "id": "LL2",
+   "copy": "own copy UA, real Clarke, with one extra method that runs only the contract's own last look",
+   "call": "last look",
+   "args": [
+    "0x920f7892a4dfd1c4b8fdbce43b0ce43f9e3bfdc9",
+    3,
+    20
+   ],
+   "expected": {
+    "serious": []
+   },
+   "easy": true,
+   "why": "busy and undetermined in attack 2"
+  },
+  {
+   "id": "LL3",
+   "copy": "own copy UB, the same",
+   "call": "last look",
+   "args": [
+    "0xe1c5c0e96bf0f8de3ec36fdca790701a0362b61f",
+    2,
+    20
+   ],
+   "expected": {
+    "serious": []
+   },
+   "easy": true,
+   "why": "19 days, the longest that Clarke allows; one real penalty on the day before inside"
+  },
+  {
+   "id": "LL4",
+   "copy": "own copy UB, the same",
+   "call": "last look",
+   "args": [
+    "0x05c4e87d6db48a1a80fed26dff83e5a0c6ec94bc",
+    3,
+    20
+   ],
+   "expected": {
+    "serious": []
+   },
+   "easy": true,
+   "why": "four missed duties on days 17 and 21"
+  },
+  {
+   "id": "LL5",
+   "copy": "own copy UB, the same",
+   "call": "last look",
+   "args": [
+    "0x63626704535f85300876db236f428d41ee5fa769",
+    4,
+    20
+   ],
+   "expected": {
+    "serious": []
+   },
+   "easy": true,
+   "why": "four missed duties on the day after"
+  },
+  {
+   "id": "X8",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    14
+   ],
+   "expected": "nothing stored: all event lists come back empty for this sender",
+   "easy": false,
+   "why": "fault 4 of attack 1"
+  },
+  {
+   "id": "PA N11",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    11
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PA N12",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    12
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 2,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PA N13",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    13
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 2,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PA N14",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    14
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 3,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PA N15",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    15
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 4,
+    "excused": true
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PA N16",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    16
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 3,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PA N17",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    17
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PA N21",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    21
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PA N22",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    22
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PA N23",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    23
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PA N24",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    24
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PC N16",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_network_day",
+   "args": [
+    16
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 3,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PC N17",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_network_day",
+   "args": [
+    17
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PC N18",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_network_day",
+   "args": [
+    18
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PC N19",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_network_day",
+   "args": [
+    19
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PC N20",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_network_day",
+   "args": [
+    20
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PC N25",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_network_day",
+   "args": [
+    25
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PC N26",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_network_day",
+   "args": [
+    26
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PC N27",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_network_day",
+   "args": [
+    27
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "PC N28",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_network_day",
+   "args": [
+    28
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q0 D12",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d000",
+    12
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 1,
+    "shares": "7"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q0 D13",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d000",
+    13
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 1,
+    "shares": "7"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q0",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "open_promise; settle; check_penalties",
+   "args": [
+    "0x000000000000000000000000000000000000d000",
+    1000000000000000001,
+    12,
+    2,
+    0,
+    7,
+    20,
+    33
+   ],
+   "expected": {
+    "days": {
+     "12": "MISSED",
+     "13": "MISSED"
+    },
+    "parts": {
+     "12": "70000000000000000",
+     "13": "70000000000000000"
+    },
+    "serious": [],
+    "back": "860000000000000001",
+    "stakers": {
+     "12 DAY": {
+      "s1": "30000000000000000",
+      "s2": "40000000000000000"
+     },
+     "13 DAY": {
+      "s1": "30000000000000000",
+      "s2": "40000000000000000"
+     }
+    }
+   },
+   "easy": true,
+   "why": "three days running moved to the day before, over both edges of a 2-day promise"
+  },
+  {
+   "id": "Q1 D12",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d001",
+    12
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 5,
+    "shares": "2"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q1 D13",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d001",
+    13
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "strikes": 0,
+    "shares": "7"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q1",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "open_promise; settle; check_penalties",
+   "args": [
+    "0x000000000000000000000000000000000000d001",
+    2000000000000000003,
+    12,
+    2,
+    0,
+    5,
+    40,
+    45
+   ],
+   "expected": {
+    "days": {
+     "12": "SUSPENDED",
+     "13": "SUSPENDED"
+    },
+    "parts": {
+     "12": "800000000000000001",
+     "13": "800000000000000001"
+    },
+    "serious": [
+     {
+      "day": 13,
+      "extra": 300,
+      "to_stakers": "400000000000000001"
+     }
+    ],
+    "back": "0",
+    "stakers": {
+     "12 DAY": {
+      "s1": "800000000000000001"
+     },
+     "13 DAY": {
+      "s1": "228571428571428571",
+      "s2": "571428571428571429"
+     },
+     "13 PENALTY": {
+      "s1": "114285714285714286",
+      "s2": "285714285714285715"
+     }
+    }
+   },
+   "easy": false,
+   "why": "suspended validator with five missed duties, two of them booked before the promise; a serious penalty of 5% is partly hidden"
+  },
+  {
+   "id": "Q3 D12",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d003",
+    12
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q3 D13",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d003",
+    13
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 1,
+    "shares": "1"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q3 D14",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d003",
+    14
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 1,
+    "shares": "7"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q3",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "open_promise; settle; check_penalties",
+   "args": [
+    "0x000000000000000000000000000000000000d003",
+    1000000000000000007,
+    12,
+    3,
+    0,
+    3,
+    20,
+    60
+   ],
+   "expected": {
+    "days": {
+     "12": "SERVED",
+     "13": "MISSED",
+     "14": "MISSED"
+    },
+    "parts": {
+     "13": "30000000000000000",
+     "14": "30000000000000000"
+    },
+    "serious": [
+     {
+      "day": 12,
+      "extra": 100,
+      "to_stakers": "600000000000000004"
+     }
+    ],
+    "back": "340000000000000003",
+    "stakers": {
+     "13 DAY": {
+      "s1": "30000000000000000"
+     },
+     "14 DAY": {
+      "s1": "4285714285714285",
+      "s2": "25714285714285714"
+     },
+     "12 PENALTY": {
+      "s1": "600000000000000004"
+     }
+    }
+   },
+   "easy": false,
+   "why": "the serious 1% was booked on day 14; days 13 and 14 moved. My reading of the README gives day 12, two days away"
+  },
+  {
+   "id": "Q4 D15",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d004",
+    15
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "strikes": 3
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q4 D16",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d004",
+    16
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q4",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "open_promise; settle; check_penalties",
+   "args": [
+    "0x000000000000000000000000000000000000d004",
+    3000000000000000001,
+    15,
+    2,
+    0,
+    10,
+    30,
+    55
+   ],
+   "expected": {
+    "days": {
+     "15": "EXCUSED",
+     "16": "EXCUSED"
+    },
+    "parts": {},
+    "serious": [
+     {
+      "day": 15,
+      "extra": 700,
+      "to_stakers": "1650000000000000000"
+     }
+    ],
+    "back": "1350000000000000001",
+    "stakers": {
+     "15 PENALTY": {
+      "s1": "1650000000000000000"
+     }
+    }
+   },
+   "easy": false,
+   "why": "serious penalty on an excused day whose own duties are all booked before the promise"
+  },
+  {
+   "id": "Q6 D22",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d006",
+    22
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q6 D23",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d006",
+    23
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 2,
+    "shares": "1"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q6",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "open_promise; settle; check_penalties",
+   "args": [
+    "0x000000000000000000000000000000000000d006",
+    2000000000000000000,
+    22,
+    2,
+    2,
+    10,
+    30,
+    100
+   ],
+   "expected": {
+    "days": {
+     "22": "SERVED",
+     "23": "MISSED"
+    },
+    "parts": {},
+    "serious": "stops judging: nothing is charged for a serious penalty",
+    "back": "2000000000000000000",
+    "stakers": {}
+   },
+   "easy": false,
+   "why": "Clarke changes the ordinary penalty to 2% for one day and back. Only two ordinary missed duties exist. README: the contract stops judging"
+  },
+  {
+   "id": "P2 D17",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000a002",
+    17
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "P2 D18",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000a002",
+    18
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "P2 D19",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000a002",
+    19
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 1,
+    "shares": "4"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "P2",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "open_promise; settle; check_penalties",
+   "args": [
+    "0x000000000000000000000000000000000000a002",
+    2000000000000000007,
+    17,
+    3,
+    0,
+    11,
+    20,
+    37
+   ],
+   "expected": {
+    "days": {
+     "17": "SERVED",
+     "18": "SERVED",
+     "19": "MISSED"
+    },
+    "parts": {
+     "19": "220000000000000000"
+    },
+    "serious": [],
+    "back": "1780000000000000007",
+    "stakers": {
+     "19 DAY": {
+      "s1": "220000000000000000"
+     }
+    }
+   },
+   "easy": true,
+   "why": "P2 of attack 3 with the same validator, days, deposit, percentages and shares"
+  },
+  {
+   "id": "Q7 D26",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d007",
+    26
+   ],
+   "expected": {
+    "result": "MISSED",
+    "strikes": 1,
+    "shares": "2"
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q7 D27",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x000000000000000000000000000000000000d007",
+    27
+   ],
+   "expected": {
+    "result": "SERVED",
+    "strikes": 0
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "Q7",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "open_promise; give_notice (today is day 20 for this sender); settle; check_penalties",
+   "args": [
+    "0x000000000000000000000000000000000000d007",
+    1000000000000000013,
+    26,
+    10,
+    0,
+    11,
+    22,
+    44
+   ],
+   "expected": {
+    "days": {
+     "26": "MISSED",
+     "27": "SERVED"
+    },
+    "parts": {
+     "26": "110000000000000001"
+    },
+    "serious": [
+     {
+      "day": 26,
+      "extra": 200,
+      "to_stakers": "440000000000000005"
+     }
+    ],
+    "back": "450000000000000007",
+    "stakers": {
+     "26 DAY": {
+      "s1": "110000000000000001"
+     },
+     "26 PENALTY": {
+      "s1": "440000000000000005"
+     }
+    }
+   },
+   "easy": false,
+   "why": "shortened by notice; one duty of the day after moved in, three not; a penalty of 9% that shows only after the last look"
+  },
+  {
+   "id": "Q7 stranger",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "give_notice by a stranger",
+   "args": [
+    "Q7"
+   ],
+   "expected": "refused C_NOT_YOURS",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "K1",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "collect",
+   "args": [
+    "Q1",
+    13,
+    "s1"
+   ],
+   "expected": "342857142857142857 (both parts)",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "K2",
+   "copy": "own copy PA, unchanged code, made-up chain",
+   "call": "collect",
+   "args": [
+    "Q4",
+    15,
+    "s2"
+   ],
+   "expected": "refused C_NOT_STAKED: joined one block after the day began",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "K3",
+   "copy": "own copy PC, the same made-up chain",
+   "call": "collect",
+   "args": [
+    "Q7",
+    26,
+    "s1"
+   ],
+   "expected": "550000000000000006",
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "J1",
+   "copy": "own copy PD, made-up chain with long histories, with the extra method",
+   "call": "last look over 30 days",
+   "args": [
+    "0x000000000000000000000000000000000000d008",
+    20,
+    49
+   ],
+   "expected": {
+    "serious": []
+   },
+   "easy": false,
+   "why": "missed duties only, 60% of them booked the day before"
+  },
+  {
+   "id": "J2",
+   "copy": "own copy PD, made-up chain with long histories, with the extra method",
+   "call": "last look over 30 days",
+   "args": [
+    "0x000000000000000000000000000000000000d009",
+    20,
+    49
+   ],
+   "expected": {
+    "day": 33,
+    "extra": 100
+   },
+   "easy": false,
+   "why": "the same kind of history with one serious penalty of 5%"
+  }
+ ]
+}

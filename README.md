@@ -13,6 +13,11 @@ Brilliant Nodes, December 2026. GenLayer Studio, test GEN only. The chain that i
 
 Both copies run the same code. The records are real in both. The deposits are test GEN.
 
+**Page:** https://brilliantnodes.github.io/validator-uptime-promise/
+
+**Tests before publishing:** five independent live attacks. The first two designs failed and were replaced. The third passed: 122 transactions,
+no wrong result. The whole story is in [ATTACKS.md](ATTACKS.md).
+
 ## Try it first
 
 On the rehearsal copy, from any account. These are real days of Clarke in December 2026.

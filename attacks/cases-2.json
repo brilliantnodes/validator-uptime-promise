@@ -1,0 +1,2396 @@
+{
+ "made_up_chain": {
+  "validators": 130,
+  "active lists that differ": {
+   "15": 99,
+   "17": 99,
+   "21": 129
+  },
+  "missed duties (day, validator, how many, first offset, day of the penalty)": [
+   [
+    11,
+    0,
+    1,
+    0,
+    10
+   ],
+   [
+    12,
+    0,
+    1,
+    999,
+    12
+   ],
+   [
+    13,
+    0,
+    1,
+    0,
+    12
+   ],
+   [
+    13,
+    0,
+    2,
+    500,
+    13
+   ],
+   [
+    15,
+    0,
+    3,
+    300,
+    15
+   ],
+   [
+    16,
+    0,
+    1,
+    300,
+    16
+   ],
+   [
+    22,
+    0,
+    2,
+    0,
+    22
+   ],
+   [
+    18,
+    1,
+    1,
+    0,
+    17
+   ],
+   [
+    18,
+    1,
+    1,
+    600,
+    18
+   ],
+   [
+    11,
+    10,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    11,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    12,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    13,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    14,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    15,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    16,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    17,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    18,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    19,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    20,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    21,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    22,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    23,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    24,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    25,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    26,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    27,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    28,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    29,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    30,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    31,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    32,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    33,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    34,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    35,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    36,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    37,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    38,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    39,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    40,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    41,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    42,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    43,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    44,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    45,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    46,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    47,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    48,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    49,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    50,
+    1,
+    400,
+    11
+   ],
+   [
+    11,
+    51,
+    1,
+    400,
+    11
+   ],
+   [
+    12,
+    10,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    11,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    12,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    13,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    14,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    15,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    16,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    17,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    18,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    19,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    20,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    21,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    22,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    23,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    24,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    25,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    26,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    27,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    28,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    29,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    30,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    31,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    32,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    33,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    34,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    35,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    36,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    37,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    38,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    39,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    40,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    41,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    42,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    43,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    44,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    45,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    46,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    47,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    48,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    49,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    50,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    51,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    52,
+    1,
+    400,
+    12
+   ],
+   [
+    15,
+    10,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    11,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    12,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    13,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    14,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    15,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    16,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    17,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    18,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    19,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    20,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    21,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    22,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    23,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    24,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    25,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    26,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    27,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    28,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    29,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    30,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    31,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    32,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    33,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    34,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    35,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    36,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    37,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    38,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    39,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    40,
+    2,
+    400,
+    15
+   ],
+   [
+    15,
+    41,
+    2,
+    400,
+    15
+   ],
+   [
+    17,
+    10,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    11,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    12,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    13,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    14,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    15,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    16,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    17,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    18,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    19,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    20,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    21,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    22,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    23,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    24,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    25,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    26,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    27,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    28,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    29,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    30,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    31,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    32,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    33,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    34,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    35,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    36,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    37,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    38,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    39,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    40,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    41,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    100,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    101,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    102,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    103,
+    1,
+    400,
+    17
+   ],
+   [
+    17,
+    104,
+    1,
+    400,
+    17
+   ]
+  ],
+  "votes that differ": [
+   [
+    17,
+    0,
+    [
+     999
+    ]
+   ],
+   [
+    18,
+    0,
+    [
+     0
+    ]
+   ],
+   [
+    19,
+    0,
+    [
+     499,
+     500
+    ]
+   ],
+   [
+    20,
+    0,
+    []
+   ],
+   [
+    21,
+    0,
+    []
+   ],
+   [
+    14,
+    0,
+    []
+   ],
+   [
+    13,
+    0,
+    [
+     5
+    ]
+   ]
+  ],
+  "serious penalties (day, validator, day it appears, amount)": [
+   [
+    14,
+    0,
+    16,
+    800
+   ],
+   [
+    15,
+    0,
+    15,
+    500
+   ],
+   [
+    22,
+    0,
+    24,
+    300
+   ],
+   [
+    18,
+    1,
+    19,
+    600
+   ]
+  ],
+  "no validator any more from day": {
+   "5": 20
+  },
+  "shares of V0 (from block, shares)": {
+   "s1": [
+    [
+     0,
+     7
+    ]
+   ],
+   "s2": [
+    [
+     103000,
+     11
+    ]
+   ],
+   "s3": [
+    [
+     103001,
+     13
+    ]
+   ],
+   "op": [
+    [
+     0,
+     5
+    ]
+   ],
+   "own": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  "shares of V1": {
+   "s1": [
+    [
+     0,
+     4
+    ]
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "S1",
+   "copy": "live rehearsal copy",
+   "call": "read_network_day",
+   "args": [
+    18
+   ],
+   "expected": {
+    "active": 85,
+    "struck": 8,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "S2",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    18
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 3,
+    "votes": 2
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "S3",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x492f7bc85627b710740fae21e717479c4d0896a1",
+    18
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 1,
+    "votes": 27
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "S4",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x0ff444c2316222e30d1390207e0b40a5a4889637",
+    18
+   ],
+   "expected": {
+    "result": "SERVED",
+    "missed": 0,
+    "votes": 19
+   },
+   "easy": true,
+   "why": ""
+  },
+  {
+   "id": "S5",
+   "copy": "live rehearsal copy",
+   "call": "get_promise",
+   "args": [
+    1
+   ],
+   "expected": "finished rehearsal promise: 4 days, two suspended, two parts of 10 test GEN",
+   "easy": true
+  },
+  {
+   "id": "S6",
+   "copy": "live rehearsal copy",
+   "call": "next_step",
+   "args": [
+    1
+   ],
+   "expected": "an empty call",
+   "easy": true
+  },
+  {
+   "id": "RN20",
+   "copy": "live rehearsal copy",
+   "call": "read_network_day",
+   "args": [
+    20
+   ],
+   "expected": {
+    "active": 90,
+    "struck": 2,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "RN21",
+   "copy": "live rehearsal copy",
+   "call": "read_network_day",
+   "args": [
+    21
+   ],
+   "expected": {
+    "active": 99,
+    "struck": 16,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "R1",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x05c4e87d6db48a1a80fed26dff83e5a0c6ec94bc",
+    21
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 4,
+    "votes": 0
+   },
+   "easy": true,
+   "why": "4 missed duties"
+  },
+  {
+   "id": "R2",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0xa452b558b1c4c41239660ecd073839c9fe4d4b12",
+    20
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 2,
+    "votes": 23
+   },
+   "easy": true,
+   "why": "2 missed duties after a suspension that ended"
+  },
+  {
+   "id": "R3",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0xcfca72b4b2bd7927dcd311efc2868853d4cda479",
+    20
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 0,
+    "votes": 0
+   },
+   "easy": true,
+   "why": "suspended from the day before"
+  },
+  {
+   "id": "R4",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x85e39d3be31bab0eb243225fcffafb516b7067ac",
+    21
+   ],
+   "expected": {
+    "result": "ABSENT",
+    "missed": 0,
+    "votes": 0
+   },
+   "easy": true,
+   "why": "absent since day 11"
+  },
+  {
+   "id": "R5",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x0ff444c2316222e30d1390207e0b40a5a4889637",
+    21
+   ],
+   "expected": {
+    "result": "SERVED",
+    "missed": 0,
+    "votes": 61
+   },
+   "easy": true,
+   "why": "served"
+  },
+  {
+   "id": "L1",
+   "copy": "live rehearsal copy",
+   "call": "promise on real days: open(0x492f7bc85627b710740fae21e717479c4d0896a1, 10 GEN, 17, 3 days, 0 free, 7, 9, 33); settle; check_penalties; collect(18, the one outside staker 0x0cf28035eb7d7ccaa2b668ca4da83cef17325646); withdraw",
+   "args": [],
+   "expected": {
+    "days": {
+     "17": "SERVED",
+     "18": "MISSED",
+     "19": "SERVED"
+    },
+    "parts": {
+     "18 day": "700000000000000000"
+    },
+    "staker": "700000000000000000",
+    "back": "9300000000000000000"
+   },
+   "easy": true
+  },
+  {
+   "id": "L2",
+   "copy": "live rehearsal copy",
+   "call": "open_promise with first day 8 ahead and 1,000,000,000",
+   "args": [],
+   "expected": "refused; 7 ahead is allowed"
+  },
+  {
+   "id": "M1",
+   "copy": "live real copy",
+   "call": "fund 3 GEN",
+   "args": [],
+   "expected": "balance 3 GEN"
+  },
+  {
+   "id": "M2",
+   "copy": "live real copy",
+   "call": "open_promise by a stranger",
+   "args": [
+    "0x0ff444c2316222e30d1390207e0b40a5a4889637"
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "M3",
+   "copy": "live real copy",
+   "call": "withdraw",
+   "args": [],
+   "expected": "3 GEN back"
+  },
+  {
+   "id": "M4",
+   "copy": "live real copy",
+   "call": "read_network_day(23), the running day",
+   "args": [],
+   "expected": "refused, nothing stored"
+  },
+  {
+   "id": "U1",
+   "copy": "own copy U3, unchanged code, real Clarke",
+   "call": "read_validator_day",
+   "args": [
+    "0x813ced973883bec03d432e3e6e559591cd27310b",
+    3
+   ],
+   "expected": "refused: not a validator (fault 1 of attack 1)"
+  },
+  {
+   "id": "U2",
+   "copy": "own copy U3, unchanged code, real Clarke",
+   "call": "read_validator_day",
+   "args": [
+    "0x711d111510af2bb35c3929b709677a1e9f8ffce2",
+    3
+   ],
+   "expected": "refused: the staking contract itself"
+  },
+  {
+   "id": "U4",
+   "copy": "own copy U3, unchanged code, real Clarke",
+   "call": "read_validator_day",
+   "args": [
+    "0xe1c5c0e96bf0f8de3ec36fdca790701a0362b61f",
+    3
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 3,
+    "votes": 0
+   },
+   "easy": true,
+   "why": "3 missed duties, but one of their penalties is booked on day 2"
+  },
+  {
+   "id": "U5",
+   "copy": "own copy U3, unchanged code, real Clarke",
+   "call": "read_validator_day",
+   "args": [
+    "0xe1c5c0e96bf0f8de3ec36fdca790701a0362b61f",
+    4
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 0,
+    "votes": 0
+   },
+   "easy": true,
+   "why": "the day after"
+  },
+  {
+   "id": "U6",
+   "copy": "own copy U3, unchanged code, real Clarke",
+   "call": "promise on E1: open(E1, 1 GEN + 1, 3, 2 days, 0 free, 5, 10, 50); settle; check_penalties",
+   "args": [],
+   "expected": {
+    "days": {
+     "3": "SUSPENDED",
+     "4": "SUSPENDED"
+    },
+    "end": "CLOSED, no serious penalty; must not get stuck because the list for day 3 has 2 penalties and the counter says 3; nobody outside staked: everything goes back"
+   },
+   "easy": true
+  },
+  {
+   "id": "N10",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    10
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N11",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    11
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 43,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N12",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    12
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 44,
+    "excused": true
+   },
+   "easy": true
+  },
+  {
+   "id": "N13",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    13
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N14",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    14
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N15",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    15
+   ],
+   "expected": {
+    "active": 99,
+    "struck": 33,
+    "excused": true
+   },
+   "easy": true
+  },
+  {
+   "id": "N16",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    16
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N17",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    17
+   ],
+   "expected": {
+    "active": 99,
+    "struck": 32,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N18",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    18
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N19",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    19
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N20",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    20
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N21",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    21
+   ],
+   "expected": {
+    "active": 129,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N22",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    22
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N23",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    23
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N24",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    24
+   ],
+   "expected": {
+    "active": 130,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "D11",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    11
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 1,
+    "votes": 1
+   },
+   "easy": true
+  },
+  {
+   "id": "D12",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    12
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "missed": 1,
+    "votes": 1
+   },
+   "easy": true
+  },
+  {
+   "id": "D13",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    13
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 3,
+    "votes": 1
+   },
+   "easy": true
+  },
+  {
+   "id": "D14",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    14
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 0,
+    "votes": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "D15",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    15
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "missed": 3,
+    "votes": 1
+   },
+   "easy": true
+  },
+  {
+   "id": "D16",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    16
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "missed": 1,
+    "votes": 1
+   },
+   "easy": true
+  },
+  {
+   "id": "D17",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    17
+   ],
+   "expected": {
+    "result": "SERVED",
+    "missed": 0,
+    "votes": 1
+   },
+   "easy": true
+  },
+  {
+   "id": "D18",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    18
+   ],
+   "expected": {
+    "result": "SERVED",
+    "missed": 0,
+    "votes": 1
+   },
+   "easy": true
+  },
+  {
+   "id": "D19",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    19
+   ],
+   "expected": {
+    "result": "SERVED",
+    "missed": 0,
+    "votes": 2
+   },
+   "easy": true
+  },
+  {
+   "id": "D20",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    20
+   ],
+   "expected": {
+    "result": "NO_DUTY",
+    "missed": 0,
+    "votes": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "D21",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    21
+   ],
+   "expected": {
+    "result": "ABSENT",
+    "missed": 0,
+    "votes": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "D22",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    22
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 2,
+    "votes": 1
+   },
+   "easy": true
+  },
+  {
+   "id": "DV1_18",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V1",
+    18
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 2
+   },
+   "easy": true
+  },
+  {
+   "id": "DV1_19",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V1",
+    19
+   ],
+   "expected": {
+    "result": "SERVED",
+    "missed": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "G1",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V5",
+    20
+   ],
+   "expected": "V5 is no validator any more on day 20 (its program is still there). README: stored only when Clarke says it was a validator when the day began, so refused. But then a promise over this day can never be settled: look at the money (G2)"
+  },
+  {
+   "id": "P1",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "open_promise, settle, check_penalties, collect",
+   "args": [
+    "V0",
+    "1234567890123456789",
+    11,
+    6,
+    1,
+    3,
+    17,
+    29
+   ],
+   "expected": {
+    "days": {
+     "11": "MISSED",
+     "12": "EXCUSED",
+     "13": "SUSPENDED",
+     "14": "SUSPENDED",
+     "15": "EXCUSED",
+     "16": "EXCUSED"
+    },
+    "parts": {
+     "13 day": "209876541320987654",
+     "14 day": "209876541320987654",
+     "14 penalty": "358024688135802468",
+     "15 penalty": "358024688135802468"
+    },
+    "back": "98765431209876545",
+    "stakers": {
+     "13 day": {
+      "s1": "81618654958161865",
+      "s2": "128257886362825788"
+     },
+     "14 day": {
+      "s1": "47391477072481083",
+      "s2": "74472321113898844",
+      "s3": "88012743134607725"
+     },
+     "14 penalty": {
+      "s1": "80844284417761847",
+      "s2": "127041018370768617",
+      "s3": "150139385347272002"
+     },
+     "15 penalty": {
+      "s1": "80844284417761847",
+      "s2": "127041018370768617",
+      "s3": "150139385347272002"
+     }
+    }
+   },
+   "easy": true
+  },
+  {
+   "id": "P2",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "open_promise, settle, check_penalties, collect",
+   "args": [
+    "V0",
+    "1000000000000000003",
+    20,
+    3,
+    0,
+    50,
+    50,
+    50
+   ],
+   "expected": {
+    "days": {
+     "20": "NO_DUTY",
+     "21": "ABSENT",
+     "22": "MISSED"
+    },
+    "parts": {
+     "21 day": "500000000000000001",
+     "22 day": "500000000000000001",
+     "22 penalty": "1"
+    },
+    "back": "0",
+    "stakers": {
+     "21 day": {
+      "s1": "112903225806451613",
+      "s2": "177419354838709677",
+      "s3": "209677419354838710"
+     },
+     "22 day": {
+      "s1": "112903225806451613",
+      "s2": "177419354838709677",
+      "s3": "209677419354838710"
+     },
+     "22 penalty": {
+      "s1": "0",
+      "s2": "0",
+      "s3": "0"
+     }
+    }
+   },
+   "easy": true
+  },
+  {
+   "id": "P3",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "open_promise, settle, check_penalties, collect",
+   "args": [
+    "V1",
+    "2000000000000000007",
+    18,
+    2,
+    0,
+    10,
+    20,
+    30
+   ],
+   "expected": {
+    "days": {
+     "18": "MISSED",
+     "19": "SERVED"
+    },
+    "parts": {
+     "18 day": "200000000000000000",
+     "18 penalty": "600000000000000002"
+    },
+    "back": "1200000000000000005",
+    "stakers": {
+     "18 day": {
+      "s1": "200000000000000000"
+     },
+     "18 penalty": {
+      "s1": "600000000000000002"
+     }
+    }
+   },
+   "easy": false,
+   "note": "Hard: V1 missed 2 duties on day 18, one penalty is booked on day 17, and 600 is a serious penalty on day 18. By the README's definition the serious part is due. By 'a shorter list decides nothing' the last look could refuse for ever and lock the deposit until take_back. Either outcome other than the parts above is reported."
+  },
+  {
+   "id": "v1 C2",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "collect on a day without a part",
+   "args": [
+    "P1",
+    12,
+    "s1"
+   ],
+   "expected": "nothing paid"
+  },
+  {
+   "id": "v1 C3",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "collect for a stranger",
+   "args": [
+    "P1",
+    13,
+    "eve"
+   ],
+   "expected": "nothing paid"
+  },
+  {
+   "id": "v1 C5",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "collect for the owner",
+   "args": [
+    "P1",
+    13,
+    "own"
+   ],
+   "expected": "nothing paid"
+  },
+  {
+   "id": "K1",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "collect for s2, who joined in the first block of day 13",
+   "args": [
+    "P1",
+    13,
+    "s2"
+   ],
+   "expected": "paid by 11 of 18"
+  },
+  {
+   "id": "K2",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "collect for s3, who joined one block later",
+   "args": [
+    "P1",
+    13,
+    "s3"
+   ],
+   "expected": "nothing paid; on day 14 paid by 13 of 31"
+  },
+  {
+   "id": "K3",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "collect once for the day's part and the serious part of day 14",
+   "args": [
+    "P1",
+    14,
+    "s3"
+   ],
+   "expected": "both shares"
+  },
+  {
+   "id": "v1 C14",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "open_promise with more than the balance",
+   "args": [],
+   "expected": "refused"
+  },
+  {
+   "id": "v1 W3",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    -1
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "v1 W4",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    "1180591620717411303424"
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "v1 W6",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    null
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "v1 W7",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_network_day",
+   "args": [
+    0
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "v1 WA2",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "zero address",
+    12
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "v1 WA3",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "0x1234",
+    12
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "v1 WA4",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "read_validator_day",
+   "args": [
+    "V0 with a blank behind",
+    12
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "F1",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "open_promise, first day 48 (today is 40)",
+   "args": [],
+   "expected": "refused"
+  },
+  {
+   "id": "F2",
+   "copy": "own copy T3, made-up chain with 130 validators, short waits",
+   "call": "open_promise, first day 47",
+   "args": [],
+   "expected": "accepted"
+  },
+  {
+   "id": "v1 Q12",
+   "copy": "own copy Q3, made-up chain, real rules",
+   "call": "the operator of V1 promises for V0",
+   "args": [],
+   "expected": "refused"
+  },
+  {
+   "id": "X1",
+   "copy": "own copy X3, spoiled answers chosen by the sender",
+   "call": "read_network_day 12",
+   "args": [
+    "the counter question of one validator fails"
+   ],
+   "expected": "nothing stored"
+  },
+  {
+   "id": "X2",
+   "copy": "own copy X3, spoiled answers chosen by the sender",
+   "call": "read_network_day 12",
+   "args": [
+    "both event lists empty (true: struck 44 of 130)"
+   ],
+   "expected": "EXCUSED, 44 of 130, or nothing stored"
+  },
+  {
+   "id": "X3",
+   "copy": "own copy X3, spoiled answers chosen by the sender",
+   "call": "read_validator_day V0 19",
+   "args": [
+    "the whole vote list empty, halves right"
+   ],
+   "expected": "nothing stored"
+  },
+  {
+   "id": "X4",
+   "copy": "own copy X3, spoiled answers chosen by the sender",
+   "call": "read_validator_day V0 19",
+   "args": [
+    "the first half of the votes empty, the whole right"
+   ],
+   "expected": "nothing stored"
+  },
+  {
+   "id": "X5",
+   "copy": "own copy X3, spoiled answers chosen by the sender",
+   "call": "read_validator_day V0 19",
+   "args": [
+    "one vote twice, in the whole and in the half"
+   ],
+   "expected": "nothing stored"
+  },
+  {
+   "id": "X6",
+   "copy": "own copy X3, spoiled answers chosen by the sender",
+   "call": "read_validator_day V0 19",
+   "args": [
+    "Clarke says: not a validator"
+   ],
+   "expected": "nothing stored"
+  },
+  {
+   "id": "X7",
+   "copy": "own copy X3, spoiled answers chosen by the sender",
+   "call": "read_validator_day V0 19",
+   "args": [
+    "answers in another order (harmless)"
+   ],
+   "expected": "SERVED, 2 votes"
+  },
+  {
+   "id": "X8",
+   "copy": "own copy X3, spoiled answers chosen by the sender",
+   "call": "check_penalties V0 15 to 16",
+   "args": [
+    "penalty lists all empty"
+   ],
+   "expected": "nothing stored"
+  },
+  {
+   "id": "X9",
+   "copy": "own copy X3, spoiled answers chosen by the sender",
+   "call": "check_penalties V0 15 to 16",
+   "args": [
+    "last row of every penalty list missing"
+   ],
+   "expected": "nothing stored"
+  },
+  {
+   "id": "X10",
+   "copy": "own copy X3, spoiled answers chosen by the sender",
+   "call": "check_penalties V0 15 to 16",
+   "args": [
+    "no fault"
+   ],
+   "expected": "closed; serious penalty on day 15 only"
+  }
+ ]
+}

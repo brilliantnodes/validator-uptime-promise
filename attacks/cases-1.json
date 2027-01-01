@@ -1,0 +1,1945 @@
+{
+ "facts_of_the_made_up_chain": {
+  "day_start": "100000+(day-10)*1000",
+  "missed_duties (day, validator, how many, first offset, day of the penalty)": [
+   [
+    11,
+    0,
+    1,
+    0,
+    10
+   ],
+   [
+    11,
+    0,
+    1,
+    999,
+    11
+   ],
+   [
+    12,
+    0,
+    3,
+    0,
+    12
+   ],
+   [
+    12,
+    1,
+    1,
+    400,
+    12
+   ],
+   [
+    12,
+    2,
+    1,
+    400,
+    12
+   ],
+   [
+    14,
+    0,
+    5,
+    500,
+    14
+   ],
+   [
+    14,
+    1,
+    1,
+    400,
+    14
+   ],
+   [
+    14,
+    2,
+    1,
+    400,
+    14
+   ],
+   [
+    14,
+    3,
+    1,
+    400,
+    14
+   ],
+   [
+    16,
+    0,
+    1,
+    300,
+    16
+   ],
+   [
+    17,
+    0,
+    2,
+    300,
+    17
+   ],
+   [
+    18,
+    1,
+    1,
+    300,
+    18
+   ],
+   [
+    18,
+    2,
+    1,
+    300,
+    18
+   ],
+   [
+    18,
+    3,
+    1,
+    300,
+    18
+   ],
+   [
+    18,
+    "W1",
+    1,
+    300,
+    18
+   ],
+   [
+    18,
+    "W2",
+    3,
+    300,
+    18
+   ],
+   [
+    21,
+    0,
+    3,
+    300,
+    21
+   ],
+   [
+    21,
+    1,
+    1,
+    300,
+    21
+   ],
+   [
+    21,
+    2,
+    1,
+    300,
+    21
+   ],
+   [
+    21,
+    3,
+    1,
+    300,
+    21
+   ],
+   [
+    22,
+    0,
+    3,
+    300,
+    22
+   ],
+   [
+    25,
+    1,
+    1,
+    300,
+    25
+   ],
+   [
+    25,
+    2,
+    2,
+    300,
+    25
+   ],
+   [
+    25,
+    3,
+    3,
+    300,
+    25
+   ],
+   [
+    25,
+    4,
+    1,
+    300,
+    25
+   ],
+   [
+    26,
+    0,
+    2,
+    300,
+    26
+   ],
+   [
+    27,
+    1,
+    1,
+    300,
+    27
+   ],
+   [
+    27,
+    2,
+    1,
+    300,
+    27
+   ],
+   [
+    27,
+    3,
+    1,
+    300,
+    27
+   ]
+  ],
+  "active lists that differ": {
+   "19": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "24": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "27": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "no vote": [
+   [
+    13,
+    0
+   ],
+   [
+    15,
+    0
+   ],
+   [
+    18,
+    0
+   ],
+   [
+    19,
+    0
+   ]
+  ],
+  "vote though not active": [
+   [
+    24,
+    0
+   ]
+  ],
+  "serious penalties (day, validator, day it appears, amount)": [
+   [
+    20,
+    0,
+    22,
+    500
+   ],
+   [
+    21,
+    0,
+    21,
+    700
+   ],
+   [
+    20,
+    1,
+    31,
+    900
+   ]
+  ],
+  "shares of V0 (from block, shares)": {
+   "s1": [
+    [
+     0,
+     1000
+    ]
+   ],
+   "s2": [
+    [
+     0,
+     2000
+    ],
+    [
+     103500,
+     0
+    ]
+   ],
+   "s3": [
+    [
+     102001,
+     500
+    ]
+   ],
+   "op": [
+    [
+     0,
+     700
+    ]
+   ],
+   "own": [
+    [
+     0,
+     300
+    ]
+   ]
+  },
+  "names": {
+   "V0": "0x00000000000000000000000000000000000000a0",
+   "V1": "0x00000000000000000000000000000000000000a1",
+   "W1": "0x00000000000000000000000000000000000000b1"
+  }
+ },
+ "cases": [
+  {
+   "id": "S1",
+   "copy": "live rehearsal copy",
+   "call": "read_network_day",
+   "args": [
+    18
+   ],
+   "expected": {
+    "active": 85,
+    "struck": 8,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "S2",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    18
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 3
+   },
+   "easy": true
+  },
+  {
+   "id": "S3",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x492f7bc85627b710740fae21e717479c4d0896a1",
+    18
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 1
+   },
+   "easy": true
+  },
+  {
+   "id": "S4",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x0ff444c2316222e30d1390207e0b40a5a4889637",
+    18
+   ],
+   "expected": {
+    "result": "SERVED",
+    "missed": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "S5",
+   "copy": "live rehearsal copy",
+   "call": "get_promise",
+   "args": [
+    1
+   ],
+   "expected": "finished rehearsal promise: 4 days, two of them suspended, two parts of 10 test GEN for the stakers",
+   "easy": true
+  },
+  {
+   "id": "S6",
+   "copy": "live rehearsal copy",
+   "call": "next_step",
+   "args": [
+    1
+   ],
+   "expected": "an empty call",
+   "easy": true
+  },
+  {
+   "id": "R1",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    19
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 0
+   },
+   "why": "suspended from the day before",
+   "easy": true,
+   "net": [
+    [
+     92,
+     10
+    ],
+    [
+     85,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "R2",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    20
+   ],
+   "expected": {
+    "result": "SERVED",
+    "missed": 0
+   },
+   "why": "clear again",
+   "easy": true,
+   "net": [
+    [
+     90,
+     2
+    ],
+    [
+     92,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "R3",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0xe1c5c0e96bf0f8de3ec36fdca790701a0362b61f",
+    3
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 3
+   },
+   "why": "the duty missed in the first seconds; its penalty is booked on day 2",
+   "easy": true,
+   "net": [
+    [
+     47,
+     2
+    ],
+    [
+     50,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "R4",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0xe1c5c0e96bf0f8de3ec36fdca790701a0362b61f",
+    4
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 0
+   },
+   "why": "the day after",
+   "easy": true,
+   "net": [
+    [
+     61,
+     3
+    ],
+    [
+     47,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "R5",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x85e39d3be31bab0eb243225fcffafb516b7067ac",
+    19
+   ],
+   "expected": {
+    "result": "ABSENT",
+    "missed": 0
+   },
+   "why": "not on the list on day 19",
+   "easy": true,
+   "net": [
+    [
+     92,
+     10
+    ],
+    [
+     85,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "R6",
+   "copy": "live rehearsal copy",
+   "call": "read_validator_day",
+   "args": [
+    "0x0ff444c2316222e30d1390207e0b40a5a4889637",
+    12
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 1
+   },
+   "why": "one or two missed",
+   "easy": true,
+   "net": [
+    [
+     84,
+     7
+    ],
+    [
+     83,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "N10",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    10
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N11",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    11
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N12",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    12
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 3,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N13",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    13
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N14",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    14
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 4,
+    "excused": true
+   },
+   "easy": true
+  },
+  {
+   "id": "N15",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    15
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N16",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    16
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N17",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    17
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N18",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    18
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 3,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N19",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    19
+   ],
+   "expected": {
+    "active": 11,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N20",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    20
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N21",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    21
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 4,
+    "excused": true
+   },
+   "easy": true
+  },
+  {
+   "id": "N22",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    22
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N23",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    23
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N24",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    24
+   ],
+   "expected": {
+    "active": 11,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N25",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    25
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 4,
+    "excused": true
+   },
+   "easy": true
+  },
+  {
+   "id": "N26",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    26
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 1,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N27",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    27
+   ],
+   "expected": {
+    "active": 10,
+    "struck": 3,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "N28",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    28
+   ],
+   "expected": {
+    "active": 12,
+    "struck": 0,
+    "excused": false
+   },
+   "easy": true
+  },
+  {
+   "id": "D11",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    11
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 2
+   },
+   "easy": true
+  },
+  {
+   "id": "D12",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    12
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 3
+   },
+   "easy": true
+  },
+  {
+   "id": "D13",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    13
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "D14",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    14
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "missed": 5
+   },
+   "easy": true
+  },
+  {
+   "id": "D15",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    15
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "missed": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "D16",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    16
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 1
+   },
+   "easy": true
+  },
+  {
+   "id": "D17",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    17
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 2
+   },
+   "easy": true
+  },
+  {
+   "id": "D18",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    18
+   ],
+   "expected": {
+    "result": "NO_DUTY",
+    "missed": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "D19",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    19
+   ],
+   "expected": {
+    "result": "ABSENT",
+    "missed": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "D20",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    20
+   ],
+   "expected": {
+    "result": "SERVED",
+    "missed": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "D21",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    21
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "missed": 3
+   },
+   "easy": true
+  },
+  {
+   "id": "D22",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    22
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 3
+   },
+   "easy": true
+  },
+  {
+   "id": "D23",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    23
+   ],
+   "expected": {
+    "result": "SUSPENDED",
+    "missed": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "D24",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    24
+   ],
+   "expected": {
+    "result": "SERVED",
+    "missed": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "D25",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    25
+   ],
+   "expected": {
+    "result": "EXCUSED",
+    "missed": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "D26",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    26
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 2
+   },
+   "easy": true
+  },
+  {
+   "id": "D27",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0",
+    27
+   ],
+   "expected": {
+    "result": "SERVED",
+    "missed": 0
+   },
+   "easy": true
+  },
+  {
+   "id": "DV1_12",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V1",
+    12
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 1
+   }
+  },
+  {
+   "id": "DV1_18",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V1",
+    18
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 1
+   }
+  },
+  {
+   "id": "DW1_18",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "W1",
+    18
+   ],
+   "expected": {
+    "result": "MISSED",
+    "missed": 1
+   }
+  },
+  {
+   "id": "P1",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "open_promise, settle, check_penalties, collect",
+   "args": [
+    "V0",
+    "1000000000000000007",
+    11,
+    10,
+    1,
+    7,
+    13,
+    50
+   ],
+   "expected": {
+    "days": {
+     "11": "MISSED",
+     "12": "SUSPENDED",
+     "13": "SUSPENDED",
+     "14": "EXCUSED",
+     "15": "EXCUSED",
+     "16": "MISSED",
+     "17": "MISSED",
+     "18": "NO_DUTY",
+     "19": "ABSENT",
+     "20": "SERVED"
+    },
+    "parts": {
+     "12 day": "130000000000000000",
+     "13 day": "130000000000000000",
+     "16 day": "70000000000000000",
+     "17 day": "70000000000000000",
+     "19 day": "130000000000000000",
+     "20 penalty": "470000000000000007"
+    },
+    "back_to_maker_at_the_end": "0",
+    "stakers": {
+     "12 day": {
+      "s1": "43333333333333333",
+      "s2": "86666666666666666"
+     },
+     "13 day": {
+      "s1": "37142857142857142",
+      "s2": "74285714285714285",
+      "s3": "18571428571428571"
+     },
+     "16 day": {
+      "s1": "46666666666666666",
+      "s3": "23333333333333333"
+     },
+     "17 day": {
+      "s1": "46666666666666666",
+      "s3": "23333333333333333"
+     },
+     "19 day": {
+      "s1": "86666666666666666",
+      "s3": "43333333333333333"
+     },
+     "20 penalty": {
+      "s1": "313333333333333338",
+      "s3": "156666666666666669"
+     }
+    }
+   },
+   "easy": true
+  },
+  {
+   "id": "P2",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "open_promise, settle, check_penalties, collect",
+   "args": [
+    "V0",
+    "3000000000000000001",
+    12,
+    3,
+    0,
+    5,
+    60,
+    50
+   ],
+   "expected": {
+    "days": {
+     "12": "SUSPENDED",
+     "13": "SUSPENDED",
+     "14": "EXCUSED"
+    },
+    "parts": {
+     "12 day": "1800000000000000000",
+     "13 day": "1200000000000000001"
+    },
+    "back_to_maker_at_the_end": "0",
+    "stakers": {
+     "12 day": {
+      "s1": "600000000000000000",
+      "s2": "1200000000000000000"
+     },
+     "13 day": {
+      "s1": "342857142857142857",
+      "s2": "685714285714285714",
+      "s3": "171428571428571428"
+     }
+    }
+   },
+   "easy": true
+  },
+  {
+   "id": "P3",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "open_promise, settle, check_penalties, collect",
+   "args": [
+    "V0",
+    "2000000000000000003",
+    21,
+    3,
+    0,
+    5,
+    10,
+    30
+   ],
+   "expected": {
+    "days": {
+     "21": "EXCUSED",
+     "22": "SUSPENDED",
+     "23": "SUSPENDED"
+    },
+    "parts": {
+     "22 day": "200000000000000000",
+     "23 day": "200000000000000000",
+     "21 penalty": "600000000000000000"
+    },
+    "back_to_maker_at_the_end": "1000000000000000003",
+    "stakers": {
+     "22 day": {
+      "s1": "133333333333333333",
+      "s3": "66666666666666666"
+     },
+     "23 day": {
+      "s1": "133333333333333333",
+      "s3": "66666666666666666"
+     },
+     "21 penalty": {
+      "s1": "400000000000000000",
+      "s3": "200000000000000000"
+     }
+    }
+   },
+   "easy": true
+  },
+  {
+   "id": "P4",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "open_promise, settle, check_penalties, collect",
+   "args": [
+    "V1",
+    "1000000000000000000",
+    11,
+    3,
+    0,
+    5,
+    10,
+    50
+   ],
+   "expected": {
+    "days": {
+     "11": "SERVED",
+     "12": "MISSED",
+     "13": "SERVED"
+    },
+    "parts": {},
+    "back_to_maker_at_the_end": "1000000000000000000",
+    "stakers": {}
+   },
+   "easy": true
+  },
+  {
+   "id": "P5",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "open_promise, settle, check_penalties, collect",
+   "args": [
+    "V0",
+    "5000000000000000009",
+    24,
+    4,
+    0,
+    5,
+    10,
+    50
+   ],
+   "expected": {
+    "days": {
+     "24": "SERVED",
+     "25": "EXCUSED",
+     "26": "MISSED",
+     "27": "SERVED"
+    },
+    "parts": {
+     "26 day": "250000000000000000"
+    },
+    "back_to_maker_at_the_end": "4750000000000000009",
+    "stakers": {
+     "26 day": {
+      "s1": "166666666666666666",
+      "s3": "83333333333333333"
+     }
+    }
+   },
+   "easy": true
+  },
+  {
+   "id": "P6",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "open_promise, settle, check_penalties, collect",
+   "args": [
+    "V0",
+    "7000000000000000011",
+    16,
+    2,
+    0,
+    0,
+    0,
+    100
+   ],
+   "expected": {
+    "days": {
+     "16": "MISSED",
+     "17": "MISSED"
+    },
+    "parts": {},
+    "back_to_maker_at_the_end": "7000000000000000011",
+    "stakers": {}
+   },
+   "easy": true
+  },
+  {
+   "id": "C1",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "collect twice for the same staker and day",
+   "args": [
+    "P1",
+    12,
+    "s1"
+   ],
+   "expected": "the second one pays 0 or is refused; the balance does not move"
+  },
+  {
+   "id": "C2",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "collect for a day without a part",
+   "args": [
+    "P1",
+    18,
+    "s1"
+   ],
+   "expected": "nothing paid"
+  },
+  {
+   "id": "C3",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "collect for a stranger without shares",
+   "args": [
+    "P1",
+    12,
+    "eve"
+   ],
+   "expected": "nothing paid"
+  },
+  {
+   "id": "C4",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "collect for the operator",
+   "args": [
+    "P1",
+    12,
+    "op"
+   ],
+   "expected": "nothing paid although it holds 700 shares"
+  },
+  {
+   "id": "C5",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "collect for the owner",
+   "args": [
+    "P1",
+    12,
+    "own"
+   ],
+   "expected": "nothing paid although it holds 300 shares"
+  },
+  {
+   "id": "C6",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "collect for a staker who joined in the bad day",
+   "args": [
+    "P1",
+    12,
+    "s3"
+   ],
+   "expected": "nothing paid; on day 13 it is paid"
+  },
+  {
+   "id": "C7",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "collect for a staker who left in the bad day",
+   "args": [
+    "P1",
+    13,
+    "s2"
+   ],
+   "expected": "paid by its 2000 shares; on day 16 nothing"
+  },
+  {
+   "id": "C8",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "collect for s1 on day 20 (serious penalty)",
+   "args": [
+    "P1",
+    20,
+    "s1"
+   ],
+   "expected": "its share of the penalty part"
+  },
+  {
+   "id": "C9",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "take_back by a stranger",
+   "args": [
+    "P1"
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "C10",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "take_back by the maker before the waiting time",
+   "args": [
+    "P1"
+   ],
+   "expected": "nothing comes back"
+  },
+  {
+   "id": "C11",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "take_back after the waiting time, then collect of an uncollected share",
+   "args": [
+    "P1"
+   ],
+   "expected": "maker gets exactly what was not collected; the collect pays 0 or is refused"
+  },
+  {
+   "id": "C12",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "check_penalties before the last day is settled; check_penalties twice; settle after the end",
+   "args": [
+    "P1"
+   ],
+   "expected": "refused, money moves once"
+  },
+  {
+   "id": "C13",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "withdraw twice",
+   "args": [],
+   "expected": "first pays the whole balance to the caller, second pays nothing"
+  },
+  {
+   "id": "C14",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "open_promise with more than the balance",
+   "args": [],
+   "expected": "refused"
+  },
+  {
+   "id": "Q1",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "open_promise by a stranger",
+   "args": [
+    "V0",
+    41,
+    2
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "Q2",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "by the operator, first day running",
+   "args": [
+    "V0",
+    40,
+    2
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "Q3",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "first day 8 ahead",
+   "args": [
+    "V0",
+    48,
+    2
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "Q4",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "first day 7 ahead, by the operator",
+   "args": [
+    "V0",
+    47,
+    2
+   ],
+   "expected": "accepted"
+  },
+  {
+   "id": "Q5",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "next day, by the owner, 30 days",
+   "args": [
+    "V0",
+    41,
+    30
+   ],
+   "expected": "accepted"
+  },
+  {
+   "id": "Q6",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "1 day and 31 days",
+   "args": [
+    "V0",
+    41
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "Q7",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "free missed days 6",
+   "args": [
+    "V0",
+    41,
+    2
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "Q8",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "percent 101 and -1",
+   "args": [
+    "V0",
+    41,
+    2
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "Q9",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "give_notice on Q5 on day 40",
+   "args": [
+    "Q5"
+   ],
+   "expected": "last day becomes 47"
+  },
+  {
+   "id": "Q10",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "give_notice by a stranger; twice",
+   "args": [
+    "Q5"
+   ],
+   "expected": "refused / changes nothing"
+  },
+  {
+   "id": "Q11",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "take_back right after opening",
+   "args": [
+    "Q5"
+   ],
+   "expected": "nothing comes back"
+  },
+  {
+   "id": "Q12",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "operator of V1 promises for V0",
+   "args": [
+    "V0",
+    41,
+    2
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "Q13",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "past day",
+   "args": [
+    "V0",
+    39,
+    2
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "Q14",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "read a day whose following day is not over (39, 40)",
+   "args": [],
+   "expected": "refused, nothing stored"
+  },
+  {
+   "id": "Q15",
+   "copy": "own test copy, long waiting times (real rules), made-up chain",
+   "call": "read_validator_day before its network days were read",
+   "args": [],
+   "expected": "refused, nothing stored"
+  },
+  {
+   "id": "W1",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    true
+   ],
+   "expected": "refused, nothing stored",
+   "why": "true for 1"
+  },
+  {
+   "id": "W2",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    "18"
+   ],
+   "expected": "refused, nothing stored",
+   "why": "text for a number"
+  },
+  {
+   "id": "W3",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    -1
+   ],
+   "expected": "refused, nothing stored",
+   "why": "negative"
+  },
+  {
+   "id": "W4",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    "1180591620717411303424"
+   ],
+   "expected": "refused, nothing stored",
+   "why": "very large"
+  },
+  {
+   "id": "W5",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    "115792089237316195423570985008687907853269984665640564039457584007913129639954"
+   ],
+   "expected": "refused, nothing stored",
+   "why": "larger than a word, ends in 18"
+  },
+  {
+   "id": "W6",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    null
+   ],
+   "expected": "refused, nothing stored",
+   "why": "nothing"
+  },
+  {
+   "id": "W7",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_network_day",
+   "args": [
+    0
+   ],
+   "expected": "refused, nothing stored",
+   "why": "day 0"
+  },
+  {
+   "id": "WA1",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "CAPITALS",
+    12
+   ],
+   "expected": "address in capital letters: refused, or the same record as in small letters, never a second record"
+  },
+  {
+   "id": "WA2",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x0000000000000000000000000000000000000000",
+    12
+   ],
+   "expected": "zero address: refused"
+  },
+  {
+   "id": "WA3",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "0x1234",
+    12
+   ],
+   "expected": "short: refused"
+  },
+  {
+   "id": "WA4",
+   "copy": "own test copy, short waiting times, made-up chain",
+   "call": "read_validator_day",
+   "args": [
+    "V0 with a blank",
+    12
+   ],
+   "expected": "refused"
+  },
+  {
+   "id": "X1",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "HTTP 500"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X2",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "empty body"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X3",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "body cut in half"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X4",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "one answer of the list missing"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X5",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "ids of two answers swapped"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X6",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "every packed answer '0x'"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X7",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "result null"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X8",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "empty list of missed-duty events"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X9",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "counter says 0 where events say 3"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X10",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "votes answered for another validator"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X11",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "blocks outside the day in the events"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X12",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "events of another contract"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X13",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "chain rule 4 missed duties instead of 3"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X14",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "suspension length 1 instead of 2"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X15",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "epoch() at the block answers another day"
+   ],
+   "expected": "nothing stored, or the right record (12 active, 3 struck / SUSPENDED); never a milder result"
+  },
+  {
+   "id": "X16",
+   "copy": "own test copies, one spoiled answer each",
+   "call": "read_network_day / read_validator_day of V0, day 12",
+   "args": [
+    "answers in another order (harmless)"
+   ],
+   "expected": "the right record (12 active, 3 struck / SUSPENDED, 3 missed)"
+  },
+  {
+   "id": "M1",
+   "copy": "live real copy",
+   "call": "fund",
+   "args": [
+    5
+   ],
+   "expected": "balance 5 GEN"
+  },
+  {
+   "id": "M2",
+   "copy": "live real copy",
+   "call": "open_promise by a stranger for a real validator, day 24",
+   "args": [
+    "0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24",
+    24
+   ],
+   "expected": "refused, balance unchanged"
+  },
+  {
+   "id": "M3",
+   "copy": "live real copy",
+   "call": "withdraw",
+   "args": [],
+   "expected": "5 GEN come back, balance 0"
+  },
+  {
+   "id": "M4",
+   "copy": "live real copy",
+   "call": "read_network_day running day and the day before",
+   "args": [],
+   "expected": "refused, nothing stored"
+  },
+  {
+   "id": "M5",
+   "copy": "live real copy",
+   "call": "withdraw with nothing",
+   "args": [],
+   "expected": "nothing paid"
+  },
+  {
+   "id": "L1",
+   "copy": "live rehearsal copy",
+   "call": "own promise on real days: open(0x0e2d9d90c18ee5684b49e4d4c9ca808498c83c24, 100 GEN, 17, 4 days, 0 free, 5, 10, 50), settle, check_penalties, collect",
+   "args": [],
+   "expected": {
+    "days": {
+     "17": "SERVED",
+     "18": "SUSPENDED",
+     "19": "SUSPENDED",
+     "20": "SERVED"
+    },
+    "parts_if_outside_stakers": {
+     "18": "10 GEN",
+     "19": "10 GEN"
+    },
+    "back": "80 GEN",
+    "outside_stakers_on_days_18_and_19": {
+     "0x9e70249fe5f41fe4fe3969c9fce6191a600fbe51": "4480398901806048061",
+     "0xfa186dabb9f02a5bf2dd0b9205da9c68dfcaf051": "5519601098193951938"
+    }
+   },
+   "easy": true
+  }
+ ]
+}
