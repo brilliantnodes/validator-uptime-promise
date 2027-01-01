@@ -1,7 +1,7 @@
 # How we attacked it before publishing
 
 Before anything was published, an independent attacker tried to break the live contract five times. The attacker was an Artificial
-Intelligence Agent that had not written the contract. It saved its cases and expected answers before its first transaction, and sent each case once.
+Intelligence Agent that had not written the contract. It saved its cases and expected answers before its first transaction, and sent each case once (the few slips are named in the reports).
 One wrong record or one wrong payment was a fail.
 
 | Attack | Design | Live cases | Transactions | Verdict | What was found |
